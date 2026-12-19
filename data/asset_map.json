@@ -1,0 +1,14 @@
+{
+  "generated": "initial",
+  "note": "Bu dosya AssetCatalog tarafından res://assets/library/ tarandığında otomatik üretilir. Şu an kütüphane boştur; proje fallback ile çalışır.",
+  "models": {},
+  "portraits": {},
+  "music": [],
+  "sfx": [],
+  "slots": [
+    "wall", "arch", "pillar", "column", "floor", "ceiling", "vault", "door", "double_door", "window", "fireplace", "curtain", "rug", "carpet", "pedestal",
+    "desk", "office_chair", "armchair", "sofa", "chesterfield", "ottoman", "coffee_table", "round_table", "end_table", "credenza", "console", "bookshelf", "bookcase", "table_lamp", "floor_lamp", "wall_sconce", "chandelier", "book", "open_book", "globe", "inkwell", "bowl", "tray", "frame", "statue", "bust", "firewood_rack", "basket",
+    "kilic_kalkan_migfer", "sahi_topu", "fetih_haritasi", "kadirga_maketi", "usturlap", "iznik_cini_panosu", "kulliye_kubbe_maketi", "ferman_rahlesi", "dunya_kuresi", "nisan_kutusu", "divit_takimi", "matbaa_baski", "hilafet_sancagi", "hat_levhasi"
+  ],
+  "front_yaw_deg": {}
+}
