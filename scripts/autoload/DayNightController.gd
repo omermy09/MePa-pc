@@ -50,17 +50,17 @@ func _apply_to_environment(env: Environment, preset: String) -> void:
 	match preset:
 		"evening":
 			env.ambient_light_color = Color("#181C28")
-			env.ambient_light_energy = 0.08
+			env.ambient_light_energy = 0.30
 			env.background_color = Color("#0A0E18")
-			env.tonemap_exposure = 1.0
+			env.tonemap_exposure = 1.12
 		"night":
 			env.ambient_light_color = Color("#0C1220")
-			env.ambient_light_energy = 0.05
+			env.ambient_light_energy = 0.22
 			env.background_color = Color("#05070D")
-			env.tonemap_exposure = 0.92
+			env.tonemap_exposure = 1.05
 		"morning":
 			env.ambient_light_color = Color("#2A3040")
-			env.ambient_light_energy = 0.22
+			env.ambient_light_energy = 0.32
 			env.background_color = Color("#1A2438")
 			env.tonemap_exposure = 1.05
 		"day":

@@ -94,7 +94,7 @@ func try_interact() -> void:
 	ray.force_raycast_update()
 	if not ray.is_colliding():
 		return
-	var collider := ray.get_collider()
+	var collider: Object = ray.get_collider()
 	if collider is Interactable:
 		var dist := global_position.distance_to((collider as Node3D).global_position)
 		if dist <= INTERACT_RANGE + 1.5:
@@ -102,11 +102,11 @@ func try_interact() -> void:
 
 
 func _update_prompt() -> void:
-	var ui := get_tree().get_first_node_in_group("ui")
+	var ui: Node = get_tree().get_first_node_in_group("ui")
 	if ui == null or not ui.has_method("show_prompt"):
 		return
 	if ray != null and ray.is_colliding():
-		var collider := ray.get_collider()
+		var collider: Object = ray.get_collider()
 		if collider is Interactable:
 			ui.call("show_prompt", (collider as Interactable).get_prompt())
 			return

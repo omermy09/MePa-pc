@@ -81,13 +81,29 @@ def check_tscn(fname, required_nodes, required_types):
             err("%s: ExtResource(%s) tanımsız" % (fname, r))
     if len(sub_ids) != len(sub):
         err("%s: yinelenen sub_resource id" % fname)
-    # Parent zinciri (parent="." kökün çocuğu demektir).
-    paths = set()
-    for name, typ, parent, inst in nodes:
-        full = name if not parent else parent + "/" + name
-        if parent and parent != "." and parent not in paths:
-            err("%s: parent bulunamadı: %s (düğüm %s)" % (fname, parent, name))
-        paths.add(full)
+    if not nodes:
+        err("%s: sahne düğümü yok" % fname)
+        return nodes
+    root_name = nodes[0][0]
+    paths = {root_name: nodes[0][1]}
+    relative_paths = set()
+    for index, (name, typ, parent, inst) in enumerate(nodes):
+        if index == 0:
+            continue
+        if not parent:
+            err("%s: kök dışı düğümün parent yolu boş: %s" % (fname, name))
+            continue
+        if parent == ".":
+            full = name
+        else:
+            if parent == root_name or parent.startswith(root_name + "/"):
+                err("%s: root önekli parent kaldı: %s" % (fname, parent))
+                parent = parent[len(root_name):].lstrip("/")
+            if parent not in relative_paths:
+                err("%s: parent bulunamadı: %s (düğüm %s)" % (fname, parent, name))
+            full = parent + "/" + name
+        relative_paths.add(full)
+        paths[full] = typ
     names = [n[0] for n in nodes]
     for rn in required_nodes:
         if rn not in names:
@@ -96,17 +112,32 @@ def check_tscn(fname, required_nodes, required_types):
     for rt in required_types:
         if rt not in types:
             err("%s: gerekli tip yok: %s" % (fname, rt))
-    for typ, p, eid in ext:
-        if p.startswith("res://"):
-            disk = os.path.join(ROOT, p[len("res://"):])
+    for typ, resource_path, eid in ext:
+        if resource_path.startswith("res://"):
+            disk = os.path.join(ROOT, resource_path[len("res://"):])
             if not os.path.exists(disk):
-                err("%s: ext_resource yok: %s" % (fname, p))
-    m = re.search(r'load_steps=(\d+)', text)
-    if m and int(m.group(1)) != len(ext) + len(sub) + 1:
-        err("%s: load_steps %s, beklenen %d" % (fname, m.group(1), len(ext) + len(sub) + 1))
-    ok("%s: %d düğüm, %d alt, %d dış kaynak doğrulandı" % (fname, len(nodes), len(sub), len(ext)))
+                err("%s: ext_resource yok: %s" % (fname, resource_path))
+    load_steps = re.search(r'load_steps=(\d+)', text)
+    if load_steps and int(load_steps.group(1)) != len(ext) + len(sub) + 1:
+        err("%s: load_steps %s, beklenen %d" % (fname, load_steps.group(1), len(ext) + len(sub) + 1))
+    node_sections = re.split(r'(?=^\[node )', text, flags=re.M)
+    orphan_shapes = 0
+    for section in node_sections:
+        header = re.match(r'\[node name="([^"]+)"(?: type="([^"]+)")?(?: parent="([^"]+)")?', section)
+        if not header or header.group(2) != "CollisionShape3D":
+            continue
+        parent = header.group(3) or ""
+        parent_path = root_name if parent == "." else parent
+        if parent.startswith(root_name + "/"):
+            parent_path = parent[len(root_name) + 1:]
+        parent_type = paths.get(parent_path, "")
+        has_shape = re.search(r'^shape\s*=\s*(?:SubResource|ExtResource)\(', section, re.M) is not None
+        if parent_type not in {"StaticBody3D", "CharacterBody3D", "RigidBody3D", "Area3D"} or not has_shape:
+            orphan_shapes += 1
+    if orphan_shapes:
+        err("%s: %d orphan/shape'siz CollisionShape3D" % (fname, orphan_shapes))
+    ok("%s: %d düğüm, %d alt, %d dış kaynak, %d orphan shape" % (fname, len(nodes), len(sub), len(ext), orphan_shapes))
     return nodes
-
 
 check_tscn("GrandStudyRoom.tscn",
            ["GrandStudyRoom", "WorldEnvironment", "ReflectionProbe", "Architecture", "Floor",
@@ -219,7 +250,26 @@ for path in sorted(gd_files):
             disk = os.path.join(ROOT, p[len("res://"):])
             if not os.path.exists(disk):
                 err("%s: load yolu yok: %s" % (rel, p))
-ok("GDScript dosyaları tarandı: %d" % len(gd_files))
+# Variant-typed sources must not be inferred with :=, and banned APIs must stay absent.
+variant_inference = re.compile(
+    r'\bvar\s+\w+\s*:=\s*(?:JSON\.parse_string|[A-Za-z_]\w*\[[^]]+\]|'
+    r'[A-Za-z_]\w*\.get\(|load\(|ResourceLoader\.load\(|[A-Za-z_]\w*\.duplicate\(\))'
+)
+api_errors = re.compile(r'load_ogg_from_buffer|\bbox_size\s*=')
+for path in sorted(gd_files):
+    rel = os.path.relpath(path, ROOT)
+    text = open(path, encoding="utf-8").read()
+    for match in variant_inference.finditer(text):
+        line = text.count("\n", 0, match.start()) + 1
+        err("%s:%d Variant kaynaklı := çıkarımı" % (rel, line))
+    for match in api_errors.finditer(text):
+        line = text.count("\n", 0, match.start()) + 1
+        err("%s:%d Godot 4.2 uyumsuz API/property" % (rel, line))
+    for match in re.finditer(r'turbulence_noise_speed\s*=\s*([^\n]+)', text):
+        if not match.group(1).lstrip().startswith("Vector3("):
+            line = text.count("\n", 0, match.start()) + 1
+            err("%s:%d turbulence_noise_speed Vector3 olmalı" % (rel, line))
+ok("Variant := riskleri ve Godot 4.2 uyumsuz API tarandı")
 
 # --- 5. project.godot ---
 with open(os.path.join(ROOT, "project.godot"), encoding="utf-8") as fh:
@@ -235,6 +285,12 @@ for autoload in ["MaterialLibrary", "AssetCatalog", "LociManager", "AudioManager
         disk = os.path.join(ROOT, m.group(1))
         if not os.path.exists(disk):
             err("autoload yok: %s" % m.group(1))
+autoload_order = ["MaterialLibrary", "AssetCatalog", "LociManager", "AudioManager", "DayNightController", "GameManager"]
+autoload_positions = [pg.find(name + '=') for name in autoload_order]
+if any(pos < 0 for pos in autoload_positions) or autoload_positions != sorted(autoload_positions):
+    err("project.godot autoload sırası beklenen sırayla uyuşmuyor")
+else:
+    ok("Autoload isimleri, yolları ve sırası doğrulandı")
 ok("project.godot doğrulandı")
 
 # --- 6. Manifest durumu ---

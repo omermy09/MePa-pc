@@ -113,8 +113,6 @@ SLOT_MATS = {
     "marble_cream_baroque": ("#E8E0D0", 0.33, 0.0, False, 0.0, 0.0, {}),
     "marble_dark_bronze": ("#3A3630", 0.30, 0.0, False, 0.0, 0.0, {}),
     "emerald_plaster_late": ("#203B34", 0.88, 0.0, False, 0.0, 0.0, {}),
-    "book_leather_atlas": ("#6B2E2E", 0.55, 0.0, False, 0.0, 0.0, {}),
-    "book_paper_edges": ("#D8C9A8", 0.80, 0.0, False, 0.0, 0.0, {}),
     "pedestal_marble": ("#D8D2C4", 0.40, 0.0, False, 0.0, 0.0, {}),
     "pedestal_bronze": ("#4A4038", 0.45, 0.60, False, 0.0, 0.0, {}),
     "parchment": ("#D8C9A8", 0.85, 0.0, False, 0.0, 0.0, {"uv1_scale": (1, 1, 1)}),
@@ -215,11 +213,17 @@ class Scene:
             lines.append('[sub_resource type="%s" id="%s"]' % (typ, sid))
             for k, v in props:
                 lines.append("%s = %s" % (k, v))
+        root_name = self.nodes[0][0] if self.nodes else self.name
         for name, typ, parent, props, meta, instance in self.nodes:
+            relative_parent = parent
+            if parent == root_name:
+                relative_parent = "."
+            elif parent and parent.startswith(root_name + "/"):
+                relative_parent = parent[len(root_name) + 1:]
             if instance:
-                header = '[node name="%s" parent="%s" instance=ExtResource("%s")]' % (name, parent, instance)
+                header = '[node name="%s" parent="%s" instance=ExtResource("%s")]' % (name, relative_parent, instance)
             elif parent:
-                header = '[node name="%s" type="%s" parent="%s"]' % (name, typ, parent)
+                header = '[node name="%s" type="%s" parent="%s"]' % (name, typ, relative_parent)
             else:
                 header = '[node name="%s" type="%s"]' % (name, typ)
             lines.append(header)
@@ -236,9 +240,9 @@ def environment_props():
         ("background_color", col("#0A0E18")),
         ("ambient_light_source", "2"),
         ("ambient_light_color", col("#181C28")),
-        ("ambient_light_energy", f(0.08)),
+        ("ambient_light_energy", f(0.32)),
         ("tonemap_mode", "3"),
-        ("tonemap_exposure", f(1.0)),
+        ("tonemap_exposure", f(1.12)),
         ("tonemap_white", f(5.5)),
         ("ssao_enabled", "true"),
         ("ssao_radius", f(0.85)),
@@ -263,13 +267,13 @@ def add_environment(scene, parent=".", name="WorldEnvironment"):
     scene.node(name, "WorldEnvironment", parent, [("environment", 'SubResource("%s")' % env)])
 
 
-def add_probe(scene, parent, pos, box_size, name="ReflectionProbe"):
+def add_probe(scene, parent, pos, probe_size, name="ReflectionProbe"):
     scene.node(name, "ReflectionProbe", parent, [
         ("transform", tr(pos)),
         ("interior", "true"),
         ("update_mode", "0"),
         ("box_projection", "true"),
-        ("box_size", vec3(box_size)),
+        ("size", vec3(probe_size)),
     ])
 
 
@@ -822,7 +826,7 @@ def build_corridor(sultans):
                             ("RightLamp", (right_x, 1.15, zc + 0.5))):
             sph = s.sub_resource("SphereMesh", [("radius", f(0.06)), ("height", f(0.12)), ("material", 'SubResource("%s")' % s.mat("pedestal_bronze"))], "SphereMesh")
             s.node(lname, "MeshInstance3D", N, [("transform", tr(lpos)), ("mesh", 'SubResource("%s")' % sph)])
-        add_omni(s, N, "NicheLight", (6.2 * sgn, 4.2, zc), "#FFA84E", 1.5, 6.0, False)
+        add_omni(s, N, "NicheLight", (6.2 * sgn, 4.2, zc), "#FFA84E", 2.0, 8.0, False)
     # Koridor isiklari.
     s.node("CorridorLights", "Node3D", "SultanCorridor", [])
     li = 0

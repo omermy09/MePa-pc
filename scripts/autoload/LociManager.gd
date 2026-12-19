@@ -51,11 +51,11 @@ func load_save() -> void:
 	var parsed: Variant = JSON.parse_string(f.get_as_text())
 	f.close()
 	if parsed is Dictionary:
-		var saved := parsed as Dictionary
+		var saved: Dictionary = parsed as Dictionary
 		for id in saved.keys():
 			if points.has(id):
-				var sp := saved[id] as Dictionary
-				var p := points[id] as Dictionary
+				var sp: Dictionary = saved[id] as Dictionary
+				var p: Dictionary = points[id] as Dictionary
 				p["keyword"] = String(sp.get("keyword", p["keyword"]))
 				p["note"] = String(sp.get("note", ""))
 				p["status"] = int(sp.get("status", 0))
@@ -92,7 +92,7 @@ func all_points() -> Array:
 func set_note(id: String, keyword: String, note: String) -> void:
 	if not points.has(id):
 		return
-	var p := points[id] as Dictionary
+	var p: Dictionary = points[id] as Dictionary
 	p["keyword"] = keyword
 	p["note"] = note
 	if keyword.strip_edges() != "" or note.strip_edges() != "":
@@ -114,8 +114,8 @@ func set_status(id: String, status: int) -> void:
 func record_review(id: String, grade: int) -> void:
 	if not points.has(id):
 		return
-	var p := points[id] as Dictionary
-	var step := int(p["step"])
+	var p: Dictionary = points[id] as Dictionary
+	var step: int = int(p["step"])
 	var days := 1
 	match grade:
 		0:
@@ -148,8 +148,8 @@ func _today() -> String:
 func is_due(id: String) -> bool:
 	if not points.has(id):
 		return false
-	var p := points[id] as Dictionary
-	var due := String(p["due"])
+	var p: Dictionary = points[id] as Dictionary
+	var due: String = String(p["due"])
 	if due == "":
 		return int(p["status"]) != 0
 	return due <= _today()
@@ -166,7 +166,7 @@ func get_due_points() -> Array:
 func get_with_notes() -> Array:
 	var out: Array = []
 	for p in points.values():
-		var d := p as Dictionary
+		var d: Dictionary = p as Dictionary
 		if String(d["note"]).strip_edges() != "":
 			out.append(d)
 	return out
@@ -175,8 +175,8 @@ func get_with_notes() -> Array:
 func get_by_period(period: String) -> Array:
 	var out: Array = []
 	for p in points.values():
-		var d := p as Dictionary
-		var id := String(d["id"])
+		var d: Dictionary = p as Dictionary
+		var id: String = String(d["id"])
 		if id.length() >= 2:
 			var code := id.substr(0, 2)
 			var sultan := AssetCatalog.get_sultan_by_code(code)
@@ -190,7 +190,7 @@ func progress() -> Dictionary:
 	var learned := 0
 	var assigned := 0
 	for p in points.values():
-		var st := int((p as Dictionary)["status"])
+		var st: int = int((p as Dictionary)["status"])
 		if st == 2:
 			learned += 1
 		elif st == 1:

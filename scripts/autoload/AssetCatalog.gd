@@ -122,8 +122,8 @@ func scan_library() -> void:
 		print("[AssetCatalog] Kutuphane yok, bos katalog: ", LIBRARY_ROOT)
 		return
 	_scan_dir(LIBRARY_ROOT, "")
-	_write_asset_map()
-	print("[AssetCatalog] Tarama bitti: ", models.size(), " slot, ",
+	# Runtime catalog taraması salt-okunurdur; asset_map.json kirletilmez.
+	print("[AssetCatalog] Tarama bitti: ", models.size(), " slot,",
 		portraits.size(), " portre, ", music_files.size(), " muz ik, ",
 		sfx_files.size(), " sfx.")
 
@@ -261,26 +261,9 @@ func get_front_yaw(slot: String) -> float:
 			var parsed: Variant = JSON.parse_string(f.get_as_text())
 			f.close()
 			if parsed is Dictionary:
-				var d := parsed as Dictionary
+				var d: Dictionary = parsed as Dictionary
 				if d.has("front_yaw_deg") and d["front_yaw_deg"] is Dictionary:
-					var fy := d["front_yaw_deg"] as Dictionary
+					var fy: Dictionary = d["front_yaw_deg"] as Dictionary
 					if fy.has(slot):
 						return float(fy[slot])
 	return 0.0
-
-
-func _write_asset_map() -> void:
-	var data := {
-		"generated": "runtime",
-		"models": models,
-		"portraits": portraits,
-		"music": music_files,
-		"sfx": sfx_files,
-	}
-	var text := JSON.stringify(data, "\t")
-	var f := FileAccess.open(ASSET_MAP_PATH, FileAccess.WRITE)
-	if f == null:
-		# Export edilmis oyunda res:// salt-okunur olabilir; sessizce atla.
-		return
-	f.store_string(text)
-	f.close()

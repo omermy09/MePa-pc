@@ -38,7 +38,7 @@ func play_music() -> void:
 	var tracks: Array = AssetCatalog.list_music()
 	if tracks.is_empty():
 		return
-	var path := String(tracks[0])
+	var path: String = String(tracks[0])
 	if path == _current_track and _music_player.playing:
 		return
 	var stream := _load_audio_stream(path)
@@ -99,28 +99,28 @@ func set_master_volume(db: float) -> void:
 
 
 func _load_audio_stream(path: String) -> AudioStream:
-	# 1) Import edilmis kaynak.
-	if ResourceLoader.exists(path):
-		var res := ResourceLoader.load(path)
+	# Imported res:// stream first; raw data fallback remains Godot 4.2-safe.
+	if path.begins_with("res://") and ResourceLoader.exists(path):
+		var res: Resource = ResourceLoader.load(path)
 		if res is AudioStream:
 			return res as AudioStream
-	# 2) Runtime buffer fallback (.ogg/.wav).
-	var global := ProjectSettings.globalize_path(path)
-	if not FileAccess.file_exists(global):
+	var global_path: String = ProjectSettings.globalize_path(path) if path.begins_with("res://") else path
+	if not FileAccess.file_exists(global_path):
 		return null
-	var bytes := FileAccess.get_file_as_bytes(global)
+	var bytes: PackedByteArray = FileAccess.get_file_as_bytes(global_path)
 	if bytes.is_empty():
 		return null
-	var lower := path.to_lower()
-	if lower.ends_with(".ogg"):
-		var ogg := AudioStreamOggVorbis.new()
-		var err := ogg.load_ogg_from_buffer(bytes)
-		if err == OK:
-			return ogg
-		return null
+	var lower: String = path.to_lower()
 	if lower.ends_with(".wav"):
-		var wav := AudioStreamWAV.new()
+		var wav: AudioStreamWAV = AudioStreamWAV.new()
 		wav.data = bytes
 		return wav
-	# .mp3 icin runtime cozucu yok; import gerekir.
+	if lower.ends_with(".mp3"):
+		var mp3: AudioStreamMP3 = AudioStreamMP3.new()
+		mp3.data = bytes
+		return mp3
+	if lower.ends_with(".ogg"):
+		# Godot 4.2 OGG stream decoding differs by import/platform. Do not
+		# call APIs that do not exist in 4.2; return silent fallback safely.
+		push_warning("[AudioManager] Ham OGG desteklenmiyor; import edilen res:// kaynağı kullanılmalı: " + path)
 	return null

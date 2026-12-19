@@ -20,7 +20,9 @@ func _populate(marker: Marker3D) -> void:
 	var slot := String(marker.get_meta("slot"))
 	var target_size := Vector3.ZERO
 	if marker.has_meta("target_size"):
-		target_size = marker.get_meta("target_size") as Vector3
+		var target_size_value: Variant = marker.get_meta("target_size")
+		if target_size_value is Vector3:
+			target_size = Vector3(target_size_value)
 	var target_height := 0.0
 	if marker.has_meta("target_height"):
 		target_height = float(marker.get_meta("target_height"))
