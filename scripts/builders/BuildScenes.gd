@@ -67,9 +67,61 @@ func _solid(parent: Node, name: String, size: Vector3, pos: Vector3, mat: Materi
 	return mi
 
 
-func _slot_of(_mat: Material) -> String:
+func _slot_of(material: Material) -> String:
+	if not material is StandardMaterial3D:
+		return ""
+	var albedo: Color = (material as StandardMaterial3D).albedo_color
+	if albedo == Color("#6B4A2F"):
+		return "wall_wooden_planks"
+	if albedo == Color("#3E2A1A"):
+		return "walnut_panel_dark"
+	if albedo == Color("#5A3D22"):
+		return "walnut_tabletop"
+	if albedo == Color("#7A5A38"):
+		return "wood_floor_parquet"
+	if albedo == Color("#C9B99A"):
+		return "plaster_vault_warm"
+	if albedo == Color("#4A4440"):
+		return "slate_stone_fireplace"
+	if albedo == Color("#8B5A2B"):
+		return "leather_cognac"
+	if albedo == Color("#4A2E1B"):
+		return "leather_espresso"
+	if albedo == Color("#7A2E2E"):
+		return "rug_persian"
+	if albedo == Color("#8B2323"):
+		return "corridor_carpet_runner"
+	if albedo == Color("#5B4F43"):
+		return "curtain_taupe"
+	if albedo == Color("#9A3B3B"):
+		return "pillow_damask"
+	if albedo == Color("#8A6D3B"):
+		return "brass_antique"
+	if albedo == Color("#2A2A2E"):
+		return "iron_blackened"
+	if albedo == Color("#B8963E"):
+		return "gilt_frame"
+	if albedo == Color("#B8A078"):
+		return "sandstone_kurulus"
+	if albedo == Color("#2E6B7A"):
+		return "iznik_tile"
+	if albedo == Color("#E8E0D0"):
+		return "marble_cream_baroque"
+	if albedo == Color("#3A3630"):
+		return "marble_dark_bronze"
+	if albedo == Color("#203B34"):
+		return "emerald_plaster_late"
+	if albedo == Color("#D8D2C4"):
+		return "pedestal_marble"
+	if albedo == Color("#4A4038"):
+		return "pedestal_bronze"
+	if albedo == Color("#D8C9A8"):
+		return "parchment"
+	if albedo == Color("#FFB562"):
+		return "lamp_shade"
+	if albedo == Color("#FFC978"):
+		return "candle_bulb"
 	return ""
-
 
 func _mesh(parent: Node, name: String, size: Vector3, pos: Vector3, mat: Material, rot: Vector3 = Vector3.ZERO) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
@@ -78,6 +130,7 @@ func _mesh(parent: Node, name: String, size: Vector3, pos: Vector3, mat: Materia
 	box.size = size
 	box.material = mat
 	mi.mesh = box
+	mi.set_meta("pbr_slot", _slot_of(mat))
 	mi.position = pos
 	mi.rotation = rot
 	parent.add_child(mi)
@@ -103,9 +156,9 @@ func _environment() -> Environment:
 	env.background_color = Color("#0A0E18")
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color("#181C28")
-	env.ambient_light_energy = 0.08
+	env.ambient_light_energy = 0.32
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
-	env.tonemap_exposure = 1.0
+	env.tonemap_exposure = 1.12
 	env.tonemap_white = 5.5
 	env.ssao_enabled = true
 	env.ssao_radius = 0.85
@@ -179,9 +232,16 @@ func _slot(parent: Node, name: String, pos: Vector3, rot_y: float, slot: String,
 	return marker
 
 
+func _set_scene_owner(node: Node, root: Node) -> void:
+	for child: Node in node.get_children():
+		child.owner = root
+		_set_scene_owner(child, root)
+
+
 func _save(root: Node, path: String) -> void:
+	_set_scene_owner(root, root)
 	var packed := PackedScene.new()
-	var err := packed.pack(root)
+	var err: Error = packed.pack(root)
 	if err != OK:
 		print("[BuildScenes] Pack hatasi: ", path)
 		return
@@ -207,7 +267,7 @@ func _build_study_room() -> void:
 	probe.interior = true
 	probe.update_mode = ReflectionProbe.UPDATE_ONCE
 	probe.box_projection = true
-	probe.box_size = Vector3(10, 5, 13)
+	probe.size = Vector3(10, 5, 13)
 	probe.position = Vector3(0, 2.0, 0)
 	root.add_child(probe)
 	var arch := StaticBody3D.new()
@@ -324,7 +384,7 @@ func _build_study_room() -> void:
 	_slot(slots, "hearth_coffee_table", Vector3(0, 0, -4.35), 0.0, "coffee_table", Vector3(1.55, 0.45, 0.85), 0.0, "", "", "")
 	_slot(slots, "armchair_left", Vector3(-1.75, 0, -4.75), deg_to_rad(38.0), "armchair", Vector3(0.95, 0.88, 0.92), 0.0, "", "", "")
 	_slot(slots, "armchair_right", Vector3(1.65, 0, -3.85), deg_to_rad(-125.0), "armchair", Vector3(1.05, 0.88, 0.96), 0.0, "", "", "")
-	_slot(slots, "chesterfield_sofa", Vector3(3.45, 0, 1.20), deg_to_rad(-90.0), "sofa", Vector3(2.40, 0.80, 0.98), 0.0, "", "", "")
+	_slot(slots, "chesterfield_sofa", Vector3(-3.45, 0, 1.20), deg_to_rad(90.0), "sofa", Vector3(2.40, 0.80, 0.98), 0.0, "", "", "")
 	_slot(slots, "leather_ottoman", Vector3(2.45, 0, 3.05), 0.0, "ottoman", Vector3(0.95, 0.43, 0.95), 0.0, "", "", "")
 	_slot(slots, "round_coffee_table", Vector3(1.35, 0, 1.55), 0.0, "round_table", Vector3(1.16, 0.46, 1.16), 0.0, "", "", "")
 	_slot(slots, "round_end_table", Vector3(2.95, 0, -1.35), 0.0, "end_table", Vector3(0.70, 0.64, 0.70), 0.0, "", "", "")
@@ -488,7 +548,7 @@ func _build_corridor() -> void:
 		probe.interior = true
 		probe.update_mode = ReflectionProbe.UPDATE_ONCE
 		probe.box_projection = true
-		probe.box_size = Vector3(6, 5, 80)
+		probe.size = Vector3(6, 5, 80)
 		probe.position = Vector3(0, 2.5, pz)
 		root.add_child(probe)
 	var arch := StaticBody3D.new()
@@ -538,7 +598,7 @@ func _build_corridor() -> void:
 	decor.add_child(hall_carpet)
 	# Odaciklar.
 	for s in _sultans:
-		var d := s as Dictionary
+		var d: Dictionary = s as Dictionary
 		_build_niche(root, arch, d)
 	# Koridor isiklari.
 	var lights := Node3D.new()
@@ -576,8 +636,8 @@ func _build_corridor_wall(arch: Node, side: float, mat: Material) -> void:
 	# Acliklar: tek id sol (-X), cift id sag (+X). Aclik 3.4 genislik, 3.8 yukseklik.
 	var openings: Array = []
 	for s in _sultans:
-		var d := s as Dictionary
-		var id := int(d.get("id", 0))
+		var d: Dictionary = s as Dictionary
+		var id: int = int(d.get("id", 0))
 		var is_left := id % 2 == 1
 		if (side < 0.0 and is_left) or (side > 0.0 and not is_left):
 			var zc := -float(id - 1) * 6.8 - 3.4
@@ -615,10 +675,10 @@ func _period_material(period: String) -> Material:
 
 
 func _build_niche(root: Node, arch: Node, sultan: Dictionary) -> void:
-	var id := int(sultan.get("id", 0))
-	var code := String(sultan.get("code", "%02d" % id))
-	var side := String(sultan.get("corridor_side", "left"))
-	var period := String(sultan.get("period", "kurulus"))
+	var id: int = int(sultan.get("id", 0))
+	var code: String = String(sultan.get("code", "%02d" % id))
+	var side: String = String(sultan.get("corridor_side", "left"))
+	var period: String = String(sultan.get("period", "kurulus"))
 	var sgn := -1.0 if side == "left" else 1.0
 	var zc := -float(id - 1) * 6.8 - 3.4
 	var niche := Node3D.new()
@@ -698,7 +758,7 @@ func _build_niche(root: Node, arch: Node, sultan: Dictionary) -> void:
 	_lamp(niche, "LeftLamp", Vector3(left_x, 1.15, zc + 0.5))
 	_lamp(niche, "RightLamp", Vector3(right_x, 1.15, zc + 0.5))
 	# Odacik isigi (gölgesiz yardimci).
-	_omni(niche, "NicheLight", Vector3(6.2 * sgn, 4.2, zc), Color("#FFA84E"), 1.5, 6.0, false)
+	_omni(niche, "NicheLight", Vector3(6.2 * sgn, 4.2, zc), Color("#FFA84E"), 2.0, 8.0, false)
 
 
 func _lamp(parent: Node, name: String, pos: Vector3) -> void:

@@ -92,7 +92,7 @@ func load_manifest() -> void:
 func _normalize_manifest(parsed: Variant) -> Dictionary:
 	var out: Dictionary = {}
 	if parsed is Dictionary:
-		var d := parsed as Dictionary
+		var d: Dictionary = parsed as Dictionary
 		if d.has("textures") and d["textures"] is Dictionary:
 			d = d["textures"] as Dictionary
 		elif d.has("slots"):
@@ -102,8 +102,8 @@ func _normalize_manifest(parsed: Variant) -> Dictionary:
 			elif slots is Array:
 				for item in slots as Array:
 					if item is Dictionary:
-						var e := item as Dictionary
-						var slot_name := String(e.get("slot", e.get("name", "")))
+						var e: Dictionary = item as Dictionary
+						var slot_name: String = String(e.get("slot", e.get("name", "")))
 						if not slot_name.is_empty():
 							out[slot_name] = e
 				return out
@@ -112,8 +112,8 @@ func _normalize_manifest(parsed: Variant) -> Dictionary:
 	elif parsed is Array:
 		for item in (parsed as Array):
 			if item is Dictionary:
-				var e := item as Dictionary
-				var slot_name := String(e.get("name", e.get("slot", "")))
+				var e: Dictionary = item as Dictionary
+				var slot_name: String = String(e.get("name", e.get("slot", "")))
 				if not slot_name.is_empty():
 					out[slot_name] = e
 	return out
@@ -140,7 +140,7 @@ func has_real_textures(slot: String) -> bool:
 	if entry is String:
 		return _load_texture(String(entry)) != null
 	if entry is Dictionary:
-		var e := entry as Dictionary
+		var e: Dictionary = entry as Dictionary
 		return _first_texture(e, ["albedo", "albedo_path", "albedo_file", "diffuse", "map"]) != null
 	return false
 
@@ -159,7 +159,7 @@ func get_material(slot: String) -> StandardMaterial3D:
 
 func get_fallback_color(slot: String) -> Color:
 	if FALLBACK_COLORS.has(slot):
-		return FALLBACK_COLORS[slot] as Color
+		return Color(FALLBACK_COLORS[slot])
 	return Color("#8A7A66")
 
 
@@ -202,23 +202,23 @@ func _build_from_entry(slot: String, entry: Variant) -> StandardMaterial3D:
 		if tex != null:
 			mat.albedo_texture = tex
 	elif entry is Dictionary:
-		var e := entry as Dictionary
-		var albedo := _first_texture(e, ["albedo", "albedo_path", "albedo_file", "diffuse", "map"])
+		var e: Dictionary = entry as Dictionary
+		var albedo: Texture2D = _first_texture(e, ["albedo", "albedo_path", "albedo_file", "diffuse", "map"])
 		if albedo != null:
 			mat.albedo_texture = albedo
-		var normal := _first_texture(e, ["normal", "normal_path", "normal_map", "normal_file"])
+		var normal: Texture2D = _first_texture(e, ["normal", "normal_path", "normal_map", "normal_file", "normal_gl"])
 		if normal != null:
 			mat.normal_enabled = true
 			mat.normal_texture = normal
-		var rough := _first_texture(e, ["roughness", "roughness_path", "roughness_map"])
+		var rough: Texture2D = _first_texture(e, ["roughness", "roughness_path", "roughness_map"])
 		if rough != null:
 			mat.roughness_texture = rough
-		var metal := _first_texture(e, ["metallic", "metallic_path", "metalness", "metallic_map"])
+		var metal: Texture2D = _first_texture(e, ["metallic", "metallic_path", "metalness", "metallic_map"])
 		if metal != null:
 			mat.metallic_texture = metal
 		if e.has("albedo_color_tint"):
-			var tint := _parse_color(String(e["albedo_color_tint"]))
-			if tint != null:
+			var tint: Color = _parse_color(e["albedo_color_tint"])
+			if tint.a > 0.0:
 				mat.albedo_color = tint
 	_apply_slot_rules(mat, slot)
 	return mat
@@ -257,7 +257,7 @@ func _fallback_material(slot: String) -> StandardMaterial3D:
 
 func _apply_slot_rules(mat: StandardMaterial3D, slot: String) -> void:
 	# Varsayilan: mimari yuzeylerde world triplanar (uzama onlenir).
-	var planar := slot in ["rug_persian", "corridor_carpet_runner", "iznik_tile", "parchment", "glass_window", "backdrop_sky", "backdrop_trees"]
+	var planar: bool = slot in ["rug_persian", "corridor_carpet_runner", "iznik_tile", "parchment", "glass_window", "backdrop_sky", "backdrop_trees"]
 	if not planar:
 		mat.uv1_triplanar = true
 		mat.uv1_world_triplanar = true
@@ -277,6 +277,7 @@ func _apply_slot_rules(mat: StandardMaterial3D, slot: String) -> void:
 			mat.clearcoat = 0.48
 			mat.clearcoat_roughness = 0.25
 		"wood_floor_parquet":
+			mat.albedo_color = Color(0.62, 0.50, 0.42)
 			mat.roughness = 0.41
 			mat.clearcoat_enabled = true
 			mat.clearcoat = 0.38
@@ -301,7 +302,7 @@ func _apply_slot_rules(mat: StandardMaterial3D, slot: String) -> void:
 			mat.roughness = 0.92
 			mat.metallic = 0.0
 		"curtain_taupe":
-			mat.albedo_color = Color("#5B4F43")
+			mat.albedo_color = Color(0.55, 0.48, 0.42)
 			mat.roughness = 0.90
 		"pillow_damask":
 			mat.normal_enabled = false
@@ -323,7 +324,7 @@ func _apply_slot_rules(mat: StandardMaterial3D, slot: String) -> void:
 		"marble_dark_bronze":
 			mat.roughness = 0.30
 		"emerald_plaster_late":
-			mat.albedo_color = Color("#203B34")
+			mat.albedo_color = Color(0.55, 0.78, 0.62)
 			mat.roughness = 0.88
 		"book_page_cream":
 			mat.albedo_color = Color("#D8C9A8")
@@ -358,13 +359,13 @@ func _apply_slot_rules(mat: StandardMaterial3D, slot: String) -> void:
 func _first_texture(entry: Dictionary, keys: Array) -> Texture2D:
 	for key in keys:
 		if entry.has(key):
-			var tex := _load_texture(String(entry[key]))
+			var tex: Texture2D = _load_texture(String(entry[key]))
 			if tex != null:
 				return tex
 	# Imported manifest records store maps under files, keyed by filename
 	# (for example normal_gl.jpg), rather than direct albedo/normal fields.
 	if entry.get("files") is Dictionary:
-		var files := entry["files"] as Dictionary
+		var files: Dictionary = entry["files"] as Dictionary
 		var candidates: Array[String] = []
 		for key in keys:
 			match String(key):
@@ -378,7 +379,7 @@ func _first_texture(entry: Dictionary, keys: Array) -> Texture2D:
 					candidates.append_array(["metallic.jpg", "metallic.png"])
 		for filename in candidates:
 			if files.has(filename):
-				var tex := _load_texture(String(files[filename]))
+				var tex: Texture2D = _load_texture(String(files[filename]))
 				if tex != null:
 					return tex
 	return null
@@ -417,9 +418,14 @@ func _load_texture(rel: String) -> Texture2D:
 		return null
 	# 1) Import edilmis kaynak olarak dene.
 	if ResourceLoader.exists(path):
-		var res := ResourceLoader.load(path)
+		var res: Resource = ResourceLoader.load(path)
 		if res is Texture2D:
-			return res as Texture2D
+			var imported: Texture2D = res as Texture2D
+			if invert_normal_y and _looks_like_normal(rel):
+				var imported_image: Image = imported.get_image()
+				if imported_image != null:
+					return ImageTexture.create_from_image(_flip_green_channel(imported_image, path))
+			return imported
 	# 2) Runtime fallback: Image.load_from_file.
 	var global := ProjectSettings.globalize_path(path)
 	if not FileAccess.file_exists(global):
@@ -442,7 +448,7 @@ func _looks_like_normal(rel: String) -> bool:
 func _flip_green_channel(img: Image, cache_key: String) -> Image:
 	if _normal_flip_cache.has(cache_key):
 		return _normal_flip_cache[cache_key] as Image
-	var copy := img.duplicate() as Image
+	var copy: Image = img.duplicate() as Image
 	if copy == null:
 		return img
 	copy.convert(Image.FORMAT_RGBA8)
@@ -469,22 +475,25 @@ func _make_noise_bump() -> NoiseTexture2D:
 	return nt
 
 
-func _parse_color(s: String) -> Variant:
-	var t := s.strip_edges()
-	if t == "":
-		return null
+func _parse_color(value: Variant) -> Color:
+	if value is Array:
+		var channels: Array = value as Array
+		if channels.size() >= 3:
+			return Color(float(channels[0]), float(channels[1]), float(channels[2]), 1.0)
+	var t: String = String(value).strip_edges()
+	if t.is_empty():
+		return Color.TRANSPARENT
 	if t.begins_with("#"):
 		return Color(t)
 	if t.begins_with("Color(") or t.begins_with("Color "):
-		# "Color(r, g, b, a)" metnini guvenli ayristir.
-		var inner := t.trim_prefix("Color(").trim_suffix(")").trim_prefix("Color ").strip_edges()
-		var parts := inner.split(",")
+		var inner: String = t.trim_prefix("Color(").trim_suffix(")").trim_prefix("Color ").strip_edges()
+		var parts: PackedStringArray = inner.split(",")
 		if parts.size() >= 3:
-			var r := float(parts[0].strip_edges())
-			var g := float(parts[1].strip_edges())
-			var b := float(parts[2].strip_edges())
-			var a := 1.0
+			var r: float = float(parts[0].strip_edges())
+			var g: float = float(parts[1].strip_edges())
+			var b: float = float(parts[2].strip_edges())
+			var a: float = 1.0
 			if parts.size() >= 4:
 				a = float(parts[3].strip_edges())
 			return Color(r, g, b, a)
-	return null
+	return Color.TRANSPARENT

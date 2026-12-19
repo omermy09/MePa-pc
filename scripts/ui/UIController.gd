@@ -49,6 +49,7 @@ var _pomo_seconds: float = 25.0 * 60.0
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	add_to_group("ui")
 	_style_all()
 	_wire_buttons()
@@ -100,7 +101,7 @@ func _style_buttons(node: Node) -> void:
 		normal.content_margin_right = 12.0
 		normal.content_margin_top = 8.0
 		normal.content_margin_bottom = 8.0
-		var hover := normal.duplicate() as StyleBoxFlat
+		var hover: StyleBoxFlat = normal.duplicate() as StyleBoxFlat
 		hover.bg_color = Color("#4A3824")
 		b.add_theme_stylebox_override("normal", normal)
 		b.add_theme_stylebox_override("hover", hover)
@@ -215,19 +216,25 @@ func _show_panel(panel: PanelContainer) -> void:
 	_open_panel = panel
 	panel.visible = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	var player := get_tree().get_first_node_in_group("player")
+	var player: Node = get_tree().get_first_node_in_group("player")
 	if player != null and player.has_method("set_controls_locked"):
 		player.call("set_controls_locked", true)
 
 
+func _close_all_panels() -> void:
+	close_all_panels()
+
+
 func close_all_panels() -> void:
-	for p in [index_panel, quiz_panel, desk_panel, loci_panel, pause_panel, settings_panel]:
-		(p as PanelContainer).visible = false
+	for panel: Variant in [index_panel, quiz_panel, desk_panel, loci_panel, pause_panel, settings_panel]:
+		if is_instance_valid(panel) and panel is Control:
+			(panel as Control).visible = false
 	_open_panel = null
-	get_tree().paused = false
+	if is_inside_tree():
+		get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	var player := get_tree().get_first_node_in_group("player")
-	if player != null and player.has_method("set_controls_locked"):
+	var player: Node = get_tree().get_first_node_in_group("player") if is_inside_tree() else null
+	if is_instance_valid(player) and player.has_method("set_controls_locked"):
 		player.call("set_controls_locked", false)
 
 
@@ -266,7 +273,8 @@ func _quiz_pool() -> Array:
 		1:
 			return LociManager.get_due_points()
 		2:
-			var period := ["kurulus", "yukselme", "duraklama", "gerileme", "dagilma"][randi() % 5]
+			var periods: PackedStringArray = ["kurulus", "yukselme", "duraklama", "gerileme", "dagilma"]
+			var period: String = periods[randi() % periods.size()]
 			return LociManager.get_by_period(period)
 		3:
 			return LociManager.get_with_notes()
@@ -283,9 +291,9 @@ func _next_quiz_question() -> void:
 		return
 	_quiz_point = pool[randi() % pool.size()] as Dictionary
 	_quiz_mode = randi() % 2
-	var title := String(_quiz_point.get("title", ""))
-	var keyword := String(_quiz_point.get("keyword", ""))
-	var note := String(_quiz_point.get("note", ""))
+	var title: String = String(_quiz_point.get("title", ""))
+	var keyword: String = String(_quiz_point.get("keyword", ""))
+	var note: String = String(_quiz_point.get("note", ""))
 	if _quiz_mode == 0:
 		question_label.text = "Mekân: " + title
 		answer_label.text = "Anahtar kelime: " + (keyword if keyword != "" else "(henüz yok)")
@@ -357,7 +365,7 @@ func open_loci(id: String) -> void:
 	loci_title.text = "Loci: " + String(p.get("title", id))
 	keyword_edit.text = String(p.get("keyword", ""))
 	note_edit.text = String(p.get("note", ""))
-	var status := int(p.get("status", 0))
+	var status: int = int(p.get("status", 0))
 	status_label.text = "Durum: " + ["Boş", "Atandı", "Öğrenildi"][clampi(status, 0, 2)]
 	_show_panel(loci_panel)
 
@@ -424,7 +432,7 @@ func _on_quality_changed(index: int) -> void:
 
 
 func _on_time_changed(index: int) -> void:
-	var preset := DayNightController.PRESETS[clampi(index, 0, DayNightController.PRESETS.size() - 1)]
+	var preset: String = DayNightController.PRESETS[clampi(index, 0, DayNightController.PRESETS.size() - 1)]
 	GameManager.settings["time_preset"] = preset
 	GameManager.save_settings()
 	GameManager.apply_settings()

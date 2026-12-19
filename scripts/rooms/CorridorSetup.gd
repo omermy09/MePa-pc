@@ -87,7 +87,9 @@ func _setup_exhibit(niche: Node3D, loci_id: String, slot_node_name: String) -> v
 	var slot := String(marker.get_meta("slot"))
 	var target_size := Vector3.ZERO
 	if marker.has_meta("target_size"):
-		target_size = marker.get_meta("target_size") as Vector3
+		var target_size_value: Variant = marker.get_meta("target_size")
+		if target_size_value is Vector3:
+			target_size = Vector3(target_size_value)
 	var target_height := 0.0
 	if marker.has_meta("target_height"):
 		target_height = float(marker.get_meta("target_height"))
@@ -135,15 +137,16 @@ func _update_lamp(point_id: String) -> void:
 	var p := LociManager.get_point(point_id)
 	if p.is_empty():
 		return
-	var status := clampi(int(p.get("status", 0)), 0, 2)
-	var mat := _lamp_materials[point_id] as StandardMaterial3D
-	mat.albedo_color = LAMP_COLORS[status] as Color
-	mat.emission = LAMP_COLORS[status] as Color
+	var status: int = clampi(int(p.get("status", 0)), 0, 2)
+	var mat: StandardMaterial3D = _lamp_materials[point_id] as StandardMaterial3D
+	var lamp_color: Color = Color(LAMP_COLORS[status])
+	mat.albedo_color = lamp_color
+	mat.emission = lamp_color
 
 
 func _load_texture(path: String) -> Texture2D:
 	if ResourceLoader.exists(path):
-		var res := ResourceLoader.load(path)
+		var res: Resource = ResourceLoader.load(path)
 		if res is Texture2D:
 			return res as Texture2D
 	var global := ProjectSettings.globalize_path(path)

@@ -11,7 +11,7 @@ var _flames: GPUParticles3D
 var _embers: GPUParticles3D
 var _smoke: GPUParticles3D
 var _light: OmniLight3D
-var _base_energy: float = 4.2
+var _base_energy: float = 5.0
 var _base_pos: Vector3 = Vector3.ZERO
 var _fade_tween: Tween
 
@@ -78,8 +78,8 @@ func _ramp(colors: Array, offsets: Array) -> GradientTexture1D:
 	for o in offsets:
 		off.append(float(o))
 	var cols := PackedColorArray()
-	for c in colors:
-		cols.append(c as Color)
+	for c: Variant in colors:
+		cols.append(Color(c))
 	grad.offsets = off
 	grad.colors = cols
 	var tex := GradientTexture1D.new()
@@ -119,7 +119,7 @@ func _make_flames() -> GPUParticles3D:
 	pm.turbulence_enabled = true
 	pm.turbulence_noise_strength = 0.35
 	pm.turbulence_noise_scale = 0.8
-	pm.turbulence_noise_speed = 1.2
+	pm.turbulence_noise_speed = Vector3(0.0, 1.2, 0.0)
 	pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
 	pm.emission_box_extents = Vector3(0.45, 0.08, 0.25)
 	var quad := QuadMesh.new()
@@ -150,7 +150,7 @@ func _make_embers() -> GPUParticles3D:
 	pm.turbulence_enabled = true
 	pm.turbulence_noise_strength = 0.5
 	pm.turbulence_noise_scale = 1.2
-	pm.turbulence_noise_speed = 1.5
+	pm.turbulence_noise_speed = Vector3(0.0, 1.5, 0.0)
 	pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
 	pm.emission_box_extents = Vector3(0.4, 0.05, 0.2)
 	var quad := QuadMesh.new()
@@ -197,7 +197,7 @@ func _make_light() -> OmniLight3D:
 	var l := OmniLight3D.new()
 	l.light_color = Color("#FF852B")
 	l.light_energy = _base_energy
-	l.omni_range = 8.5
+	l.omni_range = 10.5
 	l.omni_attenuation = 1.8
 	l.shadow_enabled = true
 	l.position = Vector3(0, 0.55, 0.1)

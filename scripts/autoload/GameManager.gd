@@ -97,7 +97,7 @@ func apply_settings() -> void:
 	AudioManager.set_music_volume(float(settings.get("music_volume_db", 0.0)))
 	DayNightController.apply_preset(String(settings.get("time_preset", "evening")))
 	_apply_quality(String(settings.get("quality", "high")))
-	var player := get_tree().get_first_node_in_group("player")
+	var player: Node = get_tree().get_first_node_in_group("player")
 	if player != null and player.has_method("apply_settings"):
 		player.call("apply_settings")
 
@@ -168,10 +168,10 @@ func _do_change_scene(path: String, spawn_id: String) -> void:
 		return
 	for c in container.get_children():
 		c.queue_free()
-	var packed := load(path) as PackedScene
+	var packed: PackedScene = ResourceLoader.load(path) as PackedScene
 	if packed == null:
 		return
-	var inst := packed.instantiate()
+	var inst: Node = packed.instantiate()
 	container.add_child(inst)
 	current_scene_name = path.get_file().get_basename()
 	current_spawn = _find_spawn(inst, spawn_id)
@@ -185,10 +185,10 @@ func _do_change_scene(path: String, spawn_id: String) -> void:
 func _validate_scene(path: String) -> bool:
 	if not ResourceLoader.exists(path):
 		return false
-	var packed := ResourceLoader.load(path) as PackedScene
+	var packed: PackedScene = ResourceLoader.load(path) as PackedScene
 	if packed == null:
 		return false
-	var inst := packed.instantiate()
+	var inst: Node = packed.instantiate()
 	var ok := _has_layer1_body(inst)
 	inst.free()
 	return ok
@@ -196,9 +196,11 @@ func _validate_scene(path: String) -> bool:
 
 func _has_layer1_body(node: Node) -> bool:
 	if node is StaticBody3D:
-		var body := node as StaticBody3D
+		var body: StaticBody3D = node as StaticBody3D
 		if (body.collision_layer & 1) != 0:
-			return true
+			for child: Node in body.get_children():
+				if child is CollisionShape3D and (child as CollisionShape3D).shape != null:
+					return true
 	for c in node.get_children():
 		if _has_layer1_body(c):
 			return true
@@ -247,30 +249,40 @@ func _get_fade_rect() -> ColorRect:
 
 
 func _teleport_player_to_spawn() -> void:
-	var player := get_tree().get_first_node_in_group("player")
+	var player: Node = get_tree().get_first_node_in_group("player")
 	if player == null or current_spawn == null:
 		return
-	var pos := current_spawn.global_position
-	var safe := _find_safe_ground(pos)
-	if safe != null:
-		pos = safe
+	var pos: Vector3 = current_spawn.global_position
+	var safe: Dictionary = _find_safe_ground(pos)
+	if safe.has("position"):
+		var safe_position: Variant = safe.get("position")
+		if safe_position is Vector3:
+			pos = Vector3(safe_position)
 	if player is Node3D:
-		(player as Node3D).global_position = pos + Vector3(0, 0.1, 0)
-		(player as Node3D).rotation = Vector3.ZERO
+		var player_3d: Node3D = player as Node3D
+		player_3d.global_position = pos + Vector3(0, 0.1, 0)
+		player_3d.rotation = Vector3.ZERO
 	if player.has_method("reset_velocity"):
 		player.call("reset_velocity")
 
 
-## Y+1.5'ten -4.0'a Layer 1 raycast; zemin yoksa null.
-func _find_safe_ground(from_pos: Vector3) -> Variant:
-	var space := get_tree().root.get_world_3d().direct_space_state
-	var params := PhysicsRayQueryParameters3D.create(
+## Y+1.5'ten -4.0'a Layer 1 raycast; zemin yoksa boş Dictionary.
+func _find_safe_ground(from_pos: Vector3) -> Dictionary:
+	var world: World3D = get_tree().root.get_world_3d()
+	if world == null:
+		return {}
+	var space: PhysicsDirectSpaceState3D = world.direct_space_state
+	var params: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
 		from_pos + Vector3(0, 1.5, 0), from_pos + Vector3(0, -4.0, 0), 1)
-	var hit := space.intersect_ray(params)
+	var hit: Dictionary = space.intersect_ray(params)
 	if hit.is_empty():
 		print("[GameManager] Spawn altinda zemin yok, yedek SpawnPoint kullaniliyor.")
-		return null
-	return (hit["position"] as Vector3) + Vector3(0, 0.05, 0)
+		return {}
+	var hit_position: Vector3 = from_pos
+	var position_value: Variant = hit.get("position", from_pos)
+	if position_value is Vector3:
+		hit_position = Vector3(position_value)
+	return {"position": hit_position + Vector3(0, 0.05, 0)}
 
 
 func teleport_to_sultan(id: int) -> void:
@@ -281,22 +293,24 @@ func teleport_to_sultan(id: int) -> void:
 		change_scene(CORRIDOR_SCENE, "SpawnPoint")
 		# Sahne gecisi async; kisa bekleme sonrasi isinlanir.
 		await get_tree().create_timer(0.8).timeout
-	var code := String(sultan.get("code", "%02d" % id))
-	var side := String(sultan.get("corridor_side", "left"))
+	var side: String = String(sultan.get("corridor_side", "left"))
 	var x := -1.2 if side == "left" else 1.2
 	var z := -float(id - 1) * 6.8 - 3.4
-	var player := get_tree().get_first_node_in_group("player")
+	var player: Node = get_tree().get_first_node_in_group("player")
 	if player == null:
 		return
 	var target := Vector3(x, 0.1, z)
-	var safe := _find_safe_ground(target)
-	if safe != null:
-		target = safe
+	var safe: Dictionary = _find_safe_ground(target)
+	if safe.has("position"):
+		var safe_position: Variant = safe.get("position")
+		if safe_position is Vector3:
+			target = Vector3(safe_position)
 	if player is Node3D:
-		(player as Node3D).global_position = target
+		var player_3d: Node3D = player as Node3D
+		player_3d.global_position = target
 		# Odaciga donuk bakis: sol odacik +X, sag odacik -X.
-		var yaw := -PI / 2.0 if side == "left" else PI / 2.0
-		(player as Node3D).rotation = Vector3(0, yaw, 0)
+		var yaw: float = -PI / 2.0 if side == "left" else PI / 2.0
+		player_3d.rotation = Vector3(0, yaw, 0)
 	if player.has_method("reset_velocity"):
 		player.call("reset_velocity")
 
@@ -312,12 +326,12 @@ func door_cooldown_active() -> bool:
 func on_interact(interactable: Node) -> void:
 	if interactable == null:
 		return
-	var anchor := String(interactable.get("anchor_id")) if interactable.get("anchor_id") != null else ""
-	var itype := String(interactable.get("interact_type")) if interactable.get("interact_type") != null else ""
-	var ui := get_tree().get_first_node_in_group("ui")
+	var anchor: String = String(interactable.get("anchor_id")) if interactable.get("anchor_id") != null else ""
+	var itype: String = String(interactable.get("interact_type")) if interactable.get("interact_type") != null else ""
+	var ui: Node = get_tree().get_first_node_in_group("ui")
 	match itype:
 		"fireplace":
-			var fire := get_tree().get_first_node_in_group("fireplace_fire")
+			var fire: Node = get_tree().get_first_node_in_group("fireplace_fire")
 			if fire != null and fire.has_method("toggle"):
 				fire.call("toggle")
 		"desk":

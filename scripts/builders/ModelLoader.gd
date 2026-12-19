@@ -18,7 +18,7 @@ static func load_model(path: String, target_size: Vector3, target_height: float,
 	if not bool(result[1]):
 		model.free()
 		return null
-	var aabb := result[0] as AABB
+	var aabb: AABB = result[0]
 	var size := aabb.size
 	var s := 1.0
 	if target_height > 0.0 and size.y > 0.001:
@@ -61,22 +61,28 @@ static func load_model(path: String, target_size: Vector3, target_height: float,
 
 
 static func _load_scene(path: String) -> Node3D:
+	if path.is_empty():
+		return null
 	if ResourceLoader.exists(path):
-		var res := ResourceLoader.load(path)
+		var res: Resource = ResourceLoader.load(path)
 		if res is PackedScene:
-			return (res as PackedScene).instantiate() as Node3D
-		if res is Node3D:
-			return res as Node3D
-	# Runtime fallback.
-	var doc := GLTFDocument.new()
-	var state := GLTFState.new()
-	var err := doc.append_from_file(path, state)
+			var inst: Node = (res as PackedScene).instantiate()
+			if inst is Node3D:
+				return inst as Node3D
+			inst.queue_free()
+			return null
+	# Runtime GLTF parser returns Node; verify before using it as Node3D.
+	var doc: GLTFDocument = GLTFDocument.new()
+	var state: GLTFState = GLTFState.new()
+	var err: Error = doc.append_from_file(path, state)
 	if err != OK:
 		print("[ModelLoader] GLB yuklenemedi: ", path, " err=", err)
 		return null
-	var scene := doc.generate_scene(state)
+	var scene: Node = doc.generate_scene(state)
 	if scene is Node3D:
 		return scene as Node3D
+	if scene != null:
+		scene.queue_free()
 	return null
 
 
@@ -85,12 +91,13 @@ static func _collect_aabb(node: Node3D, parent_xform: Transform3D, result: Array
 	if node is MeshInstance3D:
 		var mi := node as MeshInstance3D
 		if mi.mesh != null:
-			var a := local_xform * mi.mesh.get_aabb()
+			var a: AABB = local_xform * mi.mesh.get_aabb()
 			if not bool(result[1]):
 				result[0] = a
 				result[1] = true
 			else:
-				result[0] = (result[0] as AABB).merge(a)
+				var merged_aabb: AABB = result[0]
+				result[0] = merged_aabb.merge(a)
 	for c in node.get_children():
 		if c is Node3D:
 			_collect_aabb(c as Node3D, local_xform, result)

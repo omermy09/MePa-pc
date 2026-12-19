@@ -4,7 +4,7 @@
 layer = 5
 process_mode = 3
 script = ExtResource("1")
-[node name="HUD" type="Control" parent="UI"]
+[node name="HUD" type="Control" parent="."]
 anchor_left = 0.0
 anchor_top = 0.0
 anchor_right = 1.0
@@ -14,7 +14,7 @@ offset_top = 0.0
 offset_right = 0.0
 offset_bottom = 0.0
 mouse_filter = 2
-[node name="Crosshair" type="ColorRect" parent="UI/HUD"]
+[node name="Crosshair" type="ColorRect" parent="HUD"]
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
@@ -25,7 +25,7 @@ offset_right = 3.0
 offset_bottom = 3.0
 color = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
 mouse_filter = 2
-[node name="PromptLabel" type="Label" parent="UI/HUD"]
+[node name="PromptLabel" type="Label" parent="HUD"]
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
@@ -37,7 +37,7 @@ offset_bottom = -95.0
 text = ""
 horizontal_alignment = 1
 mouse_filter = 2
-[node name="ToastLabel" type="Label" parent="UI/HUD"]
+[node name="ToastLabel" type="Label" parent="HUD"]
 anchor_left = 0.5
 anchor_top = 0.0
 anchor_right = 0.5
@@ -49,7 +49,7 @@ offset_bottom = 64.0
 text = ""
 horizontal_alignment = 1
 mouse_filter = 2
-[node name="HintLabel" type="Label" parent="UI/HUD"]
+[node name="HintLabel" type="Label" parent="HUD"]
 anchor_left = 0.0
 anchor_top = 1.0
 anchor_right = 0.0
@@ -60,7 +60,7 @@ offset_right = 560.0
 offset_bottom = -32.0
 text = "WASD Hareket - Shift Kos - E Etkilesim - Tab Indeks - Q Quiz - T Isik - M Ses - Esc Menu"
 mouse_filter = 2
-[node name="IndexPanel" type="PanelContainer" parent="UI"]
+[node name="IndexPanel" type="PanelContainer" parent="."]
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
@@ -70,9 +70,9 @@ offset_top = -310.0
 offset_right = 260.0
 offset_bottom = 310.0
 visible = false
-[node name="VBox" type="VBoxContainer" parent="UI/IndexPanel"]
+[node name="VBox" type="VBoxContainer" parent="IndexPanel"]
 theme_override_constants/separation = 10
-[node name="QuizPanel" type="PanelContainer" parent="UI"]
+[node name="QuizPanel" type="PanelContainer" parent="."]
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
@@ -82,9 +82,9 @@ offset_top = -250.0
 offset_right = 260.0
 offset_bottom = 250.0
 visible = false
-[node name="VBox" type="VBoxContainer" parent="UI/QuizPanel"]
+[node name="VBox" type="VBoxContainer" parent="QuizPanel"]
 theme_override_constants/separation = 10
-[node name="DeskPanel" type="PanelContainer" parent="UI"]
+[node name="DeskPanel" type="PanelContainer" parent="."]
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
@@ -94,9 +94,9 @@ offset_top = -270.0
 offset_right = 280.0
 offset_bottom = 270.0
 visible = false
-[node name="VBox" type="VBoxContainer" parent="UI/DeskPanel"]
+[node name="VBox" type="VBoxContainer" parent="DeskPanel"]
 theme_override_constants/separation = 10
-[node name="LociPanel" type="PanelContainer" parent="UI"]
+[node name="LociPanel" type="PanelContainer" parent="."]
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
@@ -106,9 +106,9 @@ offset_top = -270.0
 offset_right = 280.0
 offset_bottom = 270.0
 visible = false
-[node name="VBox" type="VBoxContainer" parent="UI/LociPanel"]
+[node name="VBox" type="VBoxContainer" parent="LociPanel"]
 theme_override_constants/separation = 10
-[node name="PausePanel" type="PanelContainer" parent="UI"]
+[node name="PausePanel" type="PanelContainer" parent="."]
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
@@ -118,9 +118,9 @@ offset_top = -210.0
 offset_right = 210.0
 offset_bottom = 210.0
 visible = false
-[node name="VBox" type="VBoxContainer" parent="UI/PausePanel"]
+[node name="VBox" type="VBoxContainer" parent="PausePanel"]
 theme_override_constants/separation = 10
-[node name="SettingsPanel" type="PanelContainer" parent="UI"]
+[node name="SettingsPanel" type="PanelContainer" parent="."]
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
@@ -130,19 +130,19 @@ offset_top = -350.0
 offset_right = 300.0
 offset_bottom = 350.0
 visible = false
-[node name="VBox" type="VBoxContainer" parent="UI/SettingsPanel"]
+[node name="VBox" type="VBoxContainer" parent="SettingsPanel"]
 theme_override_constants/separation = 10
-[node name="TitleLabel" type="Label" parent="UI/IndexPanel/VBox"]
+[node name="TitleLabel" type="Label" parent="IndexPanel/VBox"]
 text = "Sultan Indeksi"
 horizontal_alignment = 1
-[node name="SultanList" type="ItemList" parent="UI/IndexPanel/VBox"]
+[node name="SultanList" type="ItemList" parent="IndexPanel/VBox"]
 custom_minimum_size = Vector2(0.0, 420.0)
-[node name="CloseIndexButton" type="Button" parent="UI/IndexPanel/VBox"]
+[node name="CloseIndexButton" type="Button" parent="IndexPanel/VBox"]
 text = "Kapat"
-[node name="QuizTitle" type="Label" parent="UI/QuizPanel/VBox"]
+[node name="QuizTitle" type="Label" parent="QuizPanel/VBox"]
 text = "Hafiza Quiz"
 horizontal_alignment = 1
-[node name="FilterOption" type="OptionButton" parent="UI/QuizPanel/VBox"]
+[node name="FilterOption" type="OptionButton" parent="QuizPanel/VBox"]
 item_count = 4
 selected = 0
 popup/item_0/text = "Tumu"
@@ -153,112 +153,112 @@ popup/item_2/text = "Doneme Gore"
 popup/item_2/id = 2
 popup/item_3/text = "Not Eklenenler"
 popup/item_3/id = 3
-[node name="QuestionLabel" type="Label" parent="UI/QuizPanel/VBox"]
+[node name="QuestionLabel" type="Label" parent="QuizPanel/VBox"]
 text = "Soru"
 autowrap_mode = 2
-[node name="AnswerLabel" type="Label" parent="UI/QuizPanel/VBox"]
+[node name="AnswerLabel" type="Label" parent="QuizPanel/VBox"]
 text = ""
 autowrap_mode = 2
-[node name="GradeRow" type="HBoxContainer" parent="UI/QuizPanel/VBox"]
+[node name="GradeRow" type="HBoxContainer" parent="QuizPanel/VBox"]
 theme_override_constants/separation = 8
-[node name="GradeAgainButton" type="Button" parent="UI/QuizPanel/VBox/GradeRow"]
+[node name="GradeAgainButton" type="Button" parent="QuizPanel/VBox/GradeRow"]
 text = "Tekrar"
-[node name="GradeHardButton" type="Button" parent="UI/QuizPanel/VBox/GradeRow"]
+[node name="GradeHardButton" type="Button" parent="QuizPanel/VBox/GradeRow"]
 text = "Zor"
-[node name="GradeKnowButton" type="Button" parent="UI/QuizPanel/VBox/GradeRow"]
+[node name="GradeKnowButton" type="Button" parent="QuizPanel/VBox/GradeRow"]
 text = "Biliyorum"
-[node name="CloseQuizButton" type="Button" parent="UI/QuizPanel/VBox"]
+[node name="CloseQuizButton" type="Button" parent="QuizPanel/VBox"]
 text = "Kapat"
-[node name="DeskTitle" type="Label" parent="UI/DeskPanel/VBox"]
+[node name="DeskTitle" type="Label" parent="DeskPanel/VBox"]
 text = "Calisma Merkezi"
 horizontal_alignment = 1
-[node name="SummaryLabel" type="Label" parent="UI/DeskPanel/VBox"]
+[node name="SummaryLabel" type="Label" parent="DeskPanel/VBox"]
 text = ""
 autowrap_mode = 2
-[node name="StartQuizButton" type="Button" parent="UI/DeskPanel/VBox"]
+[node name="StartQuizButton" type="Button" parent="DeskPanel/VBox"]
 text = "Quiz Baslat"
-[node name="PomodoroLabel" type="Label" parent="UI/DeskPanel/VBox"]
+[node name="PomodoroLabel" type="Label" parent="DeskPanel/VBox"]
 text = "Pomodoro: 25:00"
 horizontal_alignment = 1
-[node name="PomodoroRow" type="HBoxContainer" parent="UI/DeskPanel/VBox"]
+[node name="PomodoroRow" type="HBoxContainer" parent="DeskPanel/VBox"]
 theme_override_constants/separation = 8
-[node name="PomoStartButton" type="Button" parent="UI/DeskPanel/VBox/PomodoroRow"]
+[node name="PomoStartButton" type="Button" parent="DeskPanel/VBox/PomodoroRow"]
 text = "Baslat"
-[node name="PomoPauseButton" type="Button" parent="UI/DeskPanel/VBox/PomodoroRow"]
+[node name="PomoPauseButton" type="Button" parent="DeskPanel/VBox/PomodoroRow"]
 text = "Duraklat"
-[node name="PomoResetButton" type="Button" parent="UI/DeskPanel/VBox/PomodoroRow"]
+[node name="PomoResetButton" type="Button" parent="DeskPanel/VBox/PomodoroRow"]
 text = "Sifirla"
-[node name="LightButton" type="Button" parent="UI/DeskPanel/VBox"]
+[node name="LightButton" type="Button" parent="DeskPanel/VBox"]
 text = "Isik: Aksam/Somine"
-[node name="CloseDeskButton" type="Button" parent="UI/DeskPanel/VBox"]
+[node name="CloseDeskButton" type="Button" parent="DeskPanel/VBox"]
 text = "Kapat"
-[node name="LociTitle" type="Label" parent="UI/LociPanel/VBox"]
+[node name="LociTitle" type="Label" parent="LociPanel/VBox"]
 text = "Loci Noktasi"
 horizontal_alignment = 1
-[node name="KeywordEdit" type="LineEdit" parent="UI/LociPanel/VBox"]
+[node name="KeywordEdit" type="LineEdit" parent="LociPanel/VBox"]
 placeholder_text = "Anahtar kelime"
 text = ""
-[node name="NoteEdit" type="TextEdit" parent="UI/LociPanel/VBox"]
+[node name="NoteEdit" type="TextEdit" parent="LociPanel/VBox"]
 placeholder_text = "Kisisel not"
 custom_minimum_size = Vector2(0.0, 100.0)
-[node name="StatusLabel" type="Label" parent="UI/LociPanel/VBox"]
+[node name="StatusLabel" type="Label" parent="LociPanel/VBox"]
 text = "Durum: Bos"
-[node name="SaveLociButton" type="Button" parent="UI/LociPanel/VBox"]
+[node name="SaveLociButton" type="Button" parent="LociPanel/VBox"]
 text = "Kaydet"
-[node name="CloseLociButton" type="Button" parent="UI/LociPanel/VBox"]
+[node name="CloseLociButton" type="Button" parent="LociPanel/VBox"]
 text = "Kapat"
-[node name="PauseTitle" type="Label" parent="UI/PausePanel/VBox"]
+[node name="PauseTitle" type="Label" parent="PausePanel/VBox"]
 text = "Duraklatildi"
 horizontal_alignment = 1
-[node name="ResumeButton" type="Button" parent="UI/PausePanel/VBox"]
+[node name="ResumeButton" type="Button" parent="PausePanel/VBox"]
 text = "Devam Et"
-[node name="SettingsButton" type="Button" parent="UI/PausePanel/VBox"]
+[node name="SettingsButton" type="Button" parent="PausePanel/VBox"]
 text = "Ayarlar"
-[node name="QuitButton" type="Button" parent="UI/PausePanel/VBox"]
+[node name="QuitButton" type="Button" parent="PausePanel/VBox"]
 text = "Calisma Odasina Don"
-[node name="SettingsTitle" type="Label" parent="UI/SettingsPanel/VBox"]
+[node name="SettingsTitle" type="Label" parent="SettingsPanel/VBox"]
 text = "Ayarlar"
 horizontal_alignment = 1
-[node name="SensLabel" type="Label" parent="UI/SettingsPanel/VBox"]
+[node name="SensLabel" type="Label" parent="SettingsPanel/VBox"]
 text = "Fare Hassasiyeti"
-[node name="SensSlider" type="HSlider" parent="UI/SettingsPanel/VBox"]
+[node name="SensSlider" type="HSlider" parent="SettingsPanel/VBox"]
 min_value = 0.0005
 max_value = 0.006
 step = 0.0001
 value = 0.0022
-[node name="FovLabel" type="Label" parent="UI/SettingsPanel/VBox"]
+[node name="FovLabel" type="Label" parent="SettingsPanel/VBox"]
 text = "Gorus Acisi (FOV)"
-[node name="FovSlider" type="HSlider" parent="UI/SettingsPanel/VBox"]
+[node name="FovSlider" type="HSlider" parent="SettingsPanel/VBox"]
 min_value = 40.0
 max_value = 90.0
 step = 1.0
 value = 60.0
-[node name="MasterLabel" type="Label" parent="UI/SettingsPanel/VBox"]
+[node name="MasterLabel" type="Label" parent="SettingsPanel/VBox"]
 text = "Ana Ses"
-[node name="MasterSlider" type="HSlider" parent="UI/SettingsPanel/VBox"]
+[node name="MasterSlider" type="HSlider" parent="SettingsPanel/VBox"]
 min_value = -24.0
 max_value = 6.0
 step = 0.5
 value = 0.0
-[node name="MusicLabel" type="Label" parent="UI/SettingsPanel/VBox"]
+[node name="MusicLabel" type="Label" parent="SettingsPanel/VBox"]
 text = "Muzik Sesi"
-[node name="MusicSlider" type="HSlider" parent="UI/SettingsPanel/VBox"]
+[node name="MusicSlider" type="HSlider" parent="SettingsPanel/VBox"]
 min_value = -24.0
 max_value = 6.0
 step = 0.5
 value = 0.0
-[node name="QualityLabel" type="Label" parent="UI/SettingsPanel/VBox"]
+[node name="QualityLabel" type="Label" parent="SettingsPanel/VBox"]
 text = "Grafik Kalitesi"
-[node name="QualityOption" type="OptionButton" parent="UI/SettingsPanel/VBox"]
+[node name="QualityOption" type="OptionButton" parent="SettingsPanel/VBox"]
 item_count = 2
 selected = 0
 popup/item_0/text = "Yuksek"
 popup/item_0/id = 0
 popup/item_1/text = "Orta"
 popup/item_1/id = 1
-[node name="TimeLabel" type="Label" parent="UI/SettingsPanel/VBox"]
+[node name="TimeLabel" type="Label" parent="SettingsPanel/VBox"]
 text = "Zaman/Isik"
-[node name="TimeOption" type="OptionButton" parent="UI/SettingsPanel/VBox"]
+[node name="TimeOption" type="OptionButton" parent="SettingsPanel/VBox"]
 item_count = 4
 selected = 0
 popup/item_0/text = "Aksam/Somine"
@@ -269,12 +269,12 @@ popup/item_2/text = "Sabah"
 popup/item_2/id = 2
 popup/item_3/text = "Gunduz"
 popup/item_3/id = 3
-[node name="InvertCheck" type="CheckBox" parent="UI/SettingsPanel/VBox"]
+[node name="InvertCheck" type="CheckBox" parent="SettingsPanel/VBox"]
 text = "Duvar Normal Y Cevir"
 button_pressed = false
-[node name="ResetButton" type="Button" parent="UI/SettingsPanel/VBox"]
+[node name="ResetButton" type="Button" parent="SettingsPanel/VBox"]
 text = "Kayitlari Sifirla"
-[node name="ExportButton" type="Button" parent="UI/SettingsPanel/VBox"]
+[node name="ExportButton" type="Button" parent="SettingsPanel/VBox"]
 text = "Kaydi Disa Aktar"
-[node name="CloseSettingsButton" type="Button" parent="UI/SettingsPanel/VBox"]
+[node name="CloseSettingsButton" type="Button" parent="SettingsPanel/VBox"]
 text = "Kapat"
