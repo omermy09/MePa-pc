@@ -1,0 +1,810 @@
+{
+  "project": "Osmanli Hafiza Sarayi - PBR Texture Library",
+  "generated_at": "2026-12-19 09:27:45 +03:00",
+  "target_root": "assets/library/textures/",
+  "notes": [
+    "All file paths are relative to textures/ root for portability to Godot res://assets/library/textures/.",
+    "All requested 11 slots now replaced with real photo/scan/CC0/PD textures (no procedural drawing). Good existing slots were not modified.",
+    "Combined download total ~50.4 MB (session 1 ~18.1 MB + session 2 ~28.7 MB + session 3 ~3.6 MB). Well under 200 MB.",
+    "Book-cover leather uses leather_cognac or leather_espresso; no separate book leather or procedural page-edge texture slots are used. Page edges use the plain cream material fallback."
+  ],
+  "slots": [
+    {
+      "slot": "wall_wooden_planks",
+      "tier": 1,
+      "status": "existing_user_asset_extracted",
+      "source": "existing_user_asset",
+      "source_detail": "Extracted from existing local zip: C:\\Users\\Ãƒâ€“mer\\Desktop\\Rastgele Dosyalar\\modeller\\wooden_planks_wall.zip (original zip kept). Internal asset id: wczjegqs (Wooden_Planks / Quixel-style naming).",
+      "license": "Existing user asset (license not re-verified by this tool; original zip retained)",
+      "url": "N/A (local zip)",
+      "resolution": "1K",
+      "format": "JPG",
+      "downloaded_bytes": 0,
+      "files": {
+        "albedo.jpg": "wall_wooden_planks/albedo.jpg",
+        "normal_gl.jpg": "wall_wooden_planks/normal_gl.jpg",
+        "roughness.jpg": "wall_wooden_planks/roughness.jpg",
+        "ao.jpg": "wall_wooden_planks/ao.jpg"
+      },
+      "slot_bytes": 2850654,
+      "normal_convention": "unverified_check_in_godot (source file named Normal without DX/GL suffix; copied as normal_gl.jpg without channel flip)",
+      "tileable_warning": false,
+      "godot": {
+        "albedo_color_tint": [
+          1,
+          1,
+          1
+        ],
+        "roughness": 0.65,
+        "metallic": 0,
+        "normal_scale": 1,
+        "clearcoat": 0,
+        "uv_scale": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "slot": "walnut_panel_dark",
+      "tier": 1,
+      "status": "downloaded",
+      "source": "polyhaven",
+      "source_detail": "Poly Haven asset: dark_wood (Dark Wood)",
+      "license": "CC0 (Poly Haven)",
+      "url": "https://polyhaven.com/a/dark_wood",
+      "download_urls": {
+        "albedo": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dark_wood/dark_wood_diff_1k.jpg",
+        "normal_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dark_wood/dark_wood_nor_gl_1k.jpg",
+        "roughness": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dark_wood/dark_wood_rough_1k.jpg",
+        "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dark_wood/dark_wood_ao_1k.jpg"
+      },
+      "resolution": "1K",
+      "format": "JPG",
+      "downloaded_bytes": 2102800,
+      "files": {
+        "albedo.jpg": "walnut_panel_dark/albedo.jpg",
+        "normal_gl.jpg": "walnut_panel_dark/normal_gl.jpg",
+        "roughness.jpg": "walnut_panel_dark/roughness.jpg",
+        "ao.jpg": "walnut_panel_dark/ao.jpg"
+      },
+      "slot_bytes": 2102800,
+      "normal_convention": "OpenGL (+Y) from Poly Haven nor_gl",
+      "tileable_warning": false,
+      "godot": {
+        "albedo_color_tint": [
+          0.82,
+          0.78,
+          0.74
+        ],
+        "roughness": 0.62,
+        "metallic": 0,
+        "normal_scale": 1,
+        "clearcoat": 0,
+        "uv_scale": [
+          1,
+          1
+        ]
+      },
+      "notes": "Dark walnut/mahogany paneling. Tint slightly warms toward wall_wooden_planks reference."
+    },
+    {
+      "slot": "walnut_tabletop",
+      "tier": 1,
+      "status": "downloaded",
+      "source": "polyhaven",
+      "source_detail": "Poly Haven asset: wood_table_001 (Wood Table 001)",
+      "license": "CC0 (Poly Haven)",
+      "url": "https://polyhaven.com/a/wood_table_001",
+      "download_urls": {
+        "albedo": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_table_001/wood_table_001_diff_1k.jpg",
+        "normal_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_table_001/wood_table_001_nor_gl_1k.jpg",
+        "roughness": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_table_001/wood_table_001_rough_1k.jpg",
+        "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_table_001/wood_table_001_ao_1k.jpg"
+      },
+      "resolution": "1K",
+      "format": "JPG",
+      "downloaded_bytes": 668581,
+      "files": {
+        "albedo.jpg": "walnut_tabletop/albedo.jpg",
+        "normal_gl.jpg": "walnut_tabletop/normal_gl.jpg",
+        "roughness.jpg": "walnut_tabletop/roughness.jpg",
+        "ao.jpg": "walnut_tabletop/ao.jpg"
+      },
+      "slot_bytes": 668581,
+      "normal_convention": "OpenGL (+Y) from Poly Haven nor_gl",
+      "tileable_warning": false,
+      "godot": {
+        "albedo_color_tint": [
+          0.78,
+          0.62,
+          0.55
+        ],
+        "roughness": 0.35,
+        "metallic": 0,
+        "normal_scale": 0.8,
+        "clearcoat": 0.25,
+        "uv_scale": [
+          1,
+          1
+        ]
+      },
+      "notes": "Varnished tabletop; clearcoat recommended in Godot. Tint nudges toward dark walnut."
+    },
+    {
+      "slot": "wood_floor_parquet",
+      "tier": 1,
+      "status": "downloaded",
+      "source": "polyhaven",
+      "source_detail": "Poly Haven asset: herringbone_parquet (Herringbone Parquet)",
+      "license": "CC0 (Poly Haven)",
+      "url": "https://polyhaven.com/a/herringbone_parquet",
+      "download_urls": {
+        "albedo": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/herringbone_parquet/herringbone_parquet_diff_1k.jpg",
+        "normal_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/herringbone_parquet/herringbone_parquet_nor_gl_1k.jpg",
+        "roughness": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/herringbone_parquet/herringbone_parquet_rough_1k.jpg",
+        "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/herringbone_parquet/herringbone_parquet_ao_1k.jpg"
+      },
+      "resolution": "1K",
+      "format": "JPG",
+      "downloaded_bytes": 2112167,
+      "files": {
+        "albedo.jpg": "wood_floor_parquet/albedo.jpg",
+        "normal_gl.jpg": "wood_floor_parquet/normal_gl.jpg",
+        "roughness.jpg": "wood_floor_parquet/roughness.jpg",
+        "ao.jpg": "wood_floor_parquet/ao.jpg"
+      },
+      "slot_bytes": 2112167,
+      "normal_convention": "OpenGL (+Y) from Poly Haven nor_gl",
+      "tileable_warning": false,
+      "godot": {
+        "albedo_color_tint": [
+          0.62,
+          0.5,
+          0.42
+        ],
+        "roughness": 0.45,
+        "metallic": 0,
+        "normal_scale": 1,
+        "clearcoat": 0.15,
+        "uv_scale": [
+          2,
+          2
+        ]
+      },
+      "notes": "Herringbone parquet. Average color is lighter than wall reference; tint darkens/warm-matches to walnut study."
+    },
+    {
+      "slot": "plaster_vault_warm",
+      "tier": 1,
+      "status": "downloaded_replaced",
+      "source": "polyhaven",
+      "source_detail": "Poly Haven asset: white_stucco (White Stucco) - replaced procedural with real CC0 photo-scan.",
+      "license": "CC0 (Poly Haven)",
+      "url": "https://polyhaven.com/a/white_stucco",
+      "download_urls": {
+        "albedo": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_stucco/white_stucco_diff_1k.jpg",
+        "normal_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_stucco/white_stucco_nor_gl_1k.jpg",
+        "roughness": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_stucco/white_stucco_rough_1k.jpg",
+        "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_stucco/white_stucco_ao_1k.jpg"
+      },
+      "resolution": "1K",
+      "format": "JPG",
+      "downloaded_bytes": 2314644,
+      "files": {
+        "albedo.jpg": "plaster_vault_warm/albedo.jpg",
+        "normal_gl.jpg": "plaster_vault_warm/normal_gl.jpg",
+        "roughness.jpg": "plaster_vault_warm/roughness.jpg",
+        "ao.jpg": "plaster_vault_warm/ao.jpg"
+      },
+      "slot_bytes": 2314644,
+      "normal_convention": "OpenGL (+Y) from Poly Haven nor_gl",
+      "tileable_warning": false,
+      "godot": {
+        "albedo_color_tint": [
+          0.92,
+          0.86,
+          0.76
+        ],
+        "roughness": 0.88,
+        "metallic": 0,
+        "normal_scale": 0.8,
+        "clearcoat": 0,
+        "uv_scale": [
+          2,
+          2
+        ]
+      },
+      "notes": "Real stucco/plaster. Tint warmed to cream for Ottoman study vault."
+    },
+    {
+      "slot": "slate_stone_fireplace",
+      "tier": 1,
+      "status": "downloaded",
+      "source": "polyhaven",
+      "source_detail": "Poly Haven asset: slate_floor (Slate Floor)",
+      "license": "CC0 (Poly Haven)",
+      "url": "https://polyhaven.com/a/slate_floor",
+      "download_urls": {
+        "albedo": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/slate_floor/slate_floor_diff_1k.jpg",
+        "normal_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/slate_floor/slate_floor_nor_gl_1k.jpg",
+        "roughness": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/slate_floor/slate_floor_rough_1k.jpg",
+        "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/slate_floor/slate_floor_ao_1k.jpg"
+      },
+      "resolution": "1K",
+      "format": "JPG",
+      "downloaded_bytes": 3181619,
+      "files": {
+        "albedo.jpg": "slate_stone_fireplace/albedo.jpg",
+        "normal_gl.jpg": "slate_stone_fireplace/normal_gl.jpg",
+        "roughness.jpg": "slate_stone_fireplace/roughness.jpg",
+        "ao.jpg": "slate_stone_fireplace/ao.jpg"
+      },
+      "slot_bytes": 3181619,
+      "normal_convention": "OpenGL (+Y) from Poly Haven nor_gl",
+      "tileable_warning": false,
+      "godot": {
+        "albedo_color_tint": [
+          0.72,
+          0.68,
+          0.66
+        ],
+        "roughness": 0.75,
+        "metallic": 0,
+        "normal_scale": 1.2,
+        "clearcoat": 0,
+        "uv_scale": [
+          1.5,
+          1.5
+        ]
+      },
+      "notes": "Dark slate; tint keeps it warm-anthracite (not blue)."
+    },
+    {
+      "slot": "leather_cognac",
+      "tier": 1,
+      "status": "downloaded",
+      "source": "polyhaven",
+      "source_detail": "Poly Haven asset: fabric_leather_02 (Fabric Leather 02)",
+      "license": "CC0 (Poly Haven)",
+      "url": "https://polyhaven.com/a/fabric_leather_02",
+      "download_urls": {
+        "albedo": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/fabric_leather_02/fabric_leather_02_diff_1k.jpg",
+        "normal_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/fabric_leather_02/fabric_leather_02_nor_gl_1k.jpg",
+        "roughness": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/fabric_leather_02/fabric_leather_02_rough_1k.jpg",
+        "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/fabric_leather_02/fabric_leather_02_ao_1k.jpg"
+      },
+      "resolution": "1K",
+      "format": "JPG",
+      "downloaded_bytes": 1828589,
+      "files": {
+        "albedo.jpg": "leather_cognac/albedo.jpg",
+        "normal_gl.jpg": "leather_cognac/normal_gl.jpg",
+        "roughness.jpg": "leather_cognac/roughness.jpg",
+        "ao.jpg": "leather_cognac/ao.jpg"
+      },
+      "slot_bytes": 1828589,
+      "normal_convention": "OpenGL (+Y) from Poly Haven nor_gl",
+      "tileable_warning": false,
+      "godot": {
+        "albedo_color_tint": [
+          1,
+          0.9,
+          0.8
+        ],
+        "roughness": 0.55,
+        "metallic": 0,
+        "normal_scale": 1,
+        "clearcoat": 0.05,
+        "uv_scale": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "slot": "leather_espresso",
+      "tier": 1,
+      "status": "downloaded",
+      "source": "polyhaven",
+      "source_detail": "Poly Haven asset: brown_leather (Brown Leather)",
+      "license": "CC0 (Poly Haven)",
+      "url": "https://polyhaven.com/a/brown_leather",
+      "download_urls": {
+        "albedo": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_leather/brown_leather_diff_1k.jpg",
+        "normal_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_leather/brown_leather_nor_gl_1k.jpg",
+        "roughness": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_leather/brown_leather_rough_1k.jpg",
+        "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_leather/brown_leather_ao_1k.jpg"
+      },
+      "resolution": "1K",
+      "format": "JPG",
+      "downloaded_bytes": 2474089,
+      "files": {
+        "albedo.jpg": "leather_espresso/albedo.jpg",
+        "normal_gl.jpg": "leather_espresso/normal_gl.jpg",
+        "roughness.jpg": "leather_espresso/roughness.jpg",
+        "ao.jpg": "leather_espresso/ao.jpg"
+      },
+      "slot_bytes": 2474089,
+      "normal_convention": "OpenGL (+Y) from Poly Haven nor_gl",
+      "tileable_warning": false,
+      "godot": {
+        "albedo_color_tint": [
+          0.72,
+          0.55,
+          0.45
+        ],
+        "roughness": 0.6,
+        "metallic": 0,
+        "normal_scale": 1,
+        "clearcoat": 0.05,
+        "uv_scale": [
+          1,
+          1
+        ]
+      },
+      "notes": "Tint darkens toward espresso."
+    },
+    {
+      "slot": "rug_persian",
+      "tier": 1,
+      "status": "downloaded_replaced",
+      "source": "wikimedia_commons",
+      "source_detail": "Wikimedia Commons photo: \"Small pattern Holbein carpet Anatolia 16th century.jpg\" (real Anatolian/Ottoman-period carpet photo). 1024px thumbnail downloaded as albedo; normal/roughness derived from photo.",
+      "license": "Public domain (historic artwork/photo as per Wikimedia Commons file page) - verify on file page before redistribution.",
+      "url": "https://commons.wikimedia.org/wiki/File:Small_pattern_Holbein_carpet_Anatolia_16th_century.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Small_pattern_Holbein_carpet_Anatolia_16th_century.jpg/1280px-Small_pattern_Holbein_carpet_Anatolia_16th_century.jpg",
+      "resolution": "1024px thumb (source 1532x2953)",
+      "format": "JPG",
+      "downloaded_bytes": 1129548,
+      "files": {
+        "albedo.jpg": "rug_persian/albedo.jpg",
+        "normal_gl.jpg": "rug_persian/normal_gl.jpg",
+        "roughness.jpg": "rug_persian/roughness.jpg"
+      },
+      "slot_bytes": 4590886,
+      "normal_convention": "OpenGL (+Y) derived from real photo grayscale (Sobel)",
+      "tileable_warning": false,
+      "godot": {
+        "albedo_color_tint": [
+          1,
+          0.98,
+          0.95
+        ],
+        "roughness": 0.9,
+        "metallic": 0,
+        "normal_scale": 0.5,
+        "clearcoat": 0,
+        "uv_scale": [
+          1,
+          1
+        ]
+      },
+      "notes": "Real carpet photo (not seamless). Use planar UV for rug placement."
+    },
+    {
+      "slot": "curtain_taupe",
+      "tier": 1,
+      "status": "downloaded_replaced",
+      "source": "polyhaven",
+      "source_detail": "Poly Haven asset: velour_velvet (Velour Velvet) - real velvet fabric. Red source tinted to warm taupe via albedo_color_tint.",
+      "license": "CC0 (Poly Haven)",
+      "url": "https://polyhaven.com/a/velour_velvet",
+      "download_urls": {
+        "albedo": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/velour_velvet/velour_velvet_diff_1k.jpg",
+        "normal_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/velour_velvet/velour_velvet_nor_gl_1k.jpg",
+        "roughness": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/velour_velvet/velour_velvet_rough_1k.jpg",
+        "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/velour_velvet/velour_velvet_ao_1k.jpg"
+      },
+      "resolution": "1K",
+      "format": "JPG",
+      "downloaded_bytes": 3093467,
+      "files": {
+        "albedo.jpg": "curtain_taupe/albedo.jpg",
+        "normal_gl.jpg": "curtain_taupe/normal_gl.jpg",
+        "roughness.jpg": "curtain_taupe/roughness.jpg",
+        "ao.jpg": "curtain_taupe/ao.jpg"
+      },
+      "slot_bytes": 3093467,
+      "normal_convention": "OpenGL (+Y) from Poly Haven nor_gl",
+      "tileable_warning": false,
+      "godot": {
+        "albedo_color_tint": [
+          0.55,
+          0.48,
+          0.42
+        ],
+        "roughness": 0.85,
+        "metallic": 0,
+        "normal_scale": 0.9,
+        "clearcoat": 0,
+        "uv_scale": [
+          2,
+          2
+        ]
+      },
+      "notes": "Real velvet. Red base; tint targets dark taupe (#5B4F43 feel)."
+    },
+    {
+      "slot": "pillow_damask",
+      "tier": 1,
+      "status": "downloaded_replaced",
+      "source": "wikimedia_commons",
+      "source_detail": "Wikimedia Commons: \"Gfp-golden-chinese-fabric-texture.jpg\" (real patterned golden fabric photo). Downloaded as 1024px thumbnail albedo only.",
+      "license": "Public Domain (Wikimedia Commons / GFP)",
+      "url": "https://commons.wikimedia.org/wiki/File:Gfp-golden-chinese-fabric-texture.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Gfp-golden-chinese-fabric-texture.jpg/1280px-Gfp-golden-chinese-fabric-texture.jpg",
+      "resolution": "1024px thumb",
+      "format": "JPG",
+      "downloaded_bytes": 520634,
+      "files": {
+        "albedo.jpg": "pillow_damask/albedo.jpg"
+      },
+      "slot_bytes": 520634,
+      "normal_convention": "missing",
+      "tileable_warning": false,
+      "normal_roughness": "missing_set_in_godot",
+      "godot": {
+        "albedo_color_tint": [
+          0.9,
+          0.78,
+          0.62
+        ],
+        "roughness": 0.65,
+        "metallic": 0,
+        "normal_scale": 1,
+        "clearcoat": 0,
+        "uv_scale": [
+          2,
+          2
+        ]
+      },
+      "notes": "Real PD fabric photo (albedo only). Normal/roughness missing; set in Godot or derive later. Tint warms toward gold/burgundy damask feel."
+    },
+    {
+      "slot": "brass_antique",
+      "tier": 1,
+      "status": "downloaded_replaced",
+      "source": "ambientcg",
+      "source_detail": "ambientCG asset: Metal034 (metal) - replaced procedural. Real metal photo-scan; color may read more steel/neutral than warm brass.",
+      "license": "CC0 (ambientCG)",
+      "url": "https://ambientcg.com/view?id=Metal034",
+      "download_url": "https://ambientcg.com/get?file=Metal034_1K-JPG.zip",
+      "resolution": "1K",
+      "format": "JPG",
+      "downloaded_bytes": 3038830,
+      "files": {
+        "albedo.jpg": "brass_antique/albedo.jpg",
+        "normal_gl.jpg": "brass_antique/normal_gl.jpg",
+        "roughness.jpg": "brass_antique/roughness.jpg",
+        "metallic.jpg": "brass_antique/metallic.jpg"
+      },
+      "slot_bytes": 629554,
+      "normal_convention": "OpenGL (+Y) from ambientCG NormalGL",
+      "tileable_warning": false,
+      "godot": {
+        "albedo_color_tint": [
+          1,
+          0.86,
+          0.55
+        ],
+        "roughness": 0.4,
+        "metallic": 1,
+        "normal_scale": 0.7,
+        "clearcoat": 0,
+        "uv_scale": [
+          1,
+          1
+        ]
+      },
+      "notes": "Real metal scan. Warm brass tint applied in Godot recommendation to push toward antique brass; verify in-engine."
+    },
+    {
+      "slot": "iron_blackened",
+      "tier": 1,
+      "status": "downloaded_replaced",
+      "source": "ambientcg",
+      "source_detail": "ambientCG asset: Metal052C (iron, metal, rough/impure) - replaced procedural.",
+      "license": "CC0 (ambientCG)",
+      "url": "https://ambientcg.com/view?id=Metal052C",
+      "download_url": "https://ambientcg.com/get?file=Metal052C_1K-JPG.zip",
+      "resolution": "1K",
+      "format": "JPG",
+      "downloaded_bytes": 5094841,
+      "files": {
+        "albedo.jpg": "iron_blackened/albedo.jpg",
+        "normal_gl.jpg": "iron_blackened/normal_gl.jpg",
+        "roughness.jpg": "iron_blackened/roughness.jpg",
+        "metallic.jpg": "iron_blackened/metallic.jpg"
+      },
+      "slot_bytes": 2614171,
+      "normal_convention": "OpenGL (+Y) from ambientCG NormalGL",
+      "tileable_warning": false,
+      "godot": {
+        "albedo_color_tint": [
+          0.55,
+          0.55,
+          0.58
+        ],
+        "roughness": 0.6,
+        "metallic": 1,
+        "normal_scale": 1,
+        "clearcoat": 0,
+        "uv_scale": [
+          1,
+          1
+        ]
+      },
+      "notes": "Real rough iron. Darken via tint for blackened wrought-iron look."
+    },
+    {
+      "slot": "gilt_frame",
+      "tier": 1,
+      "status": "downloaded_replaced",
+      "source": "ambientcg",
+      "source_detail": "ambientCG asset: Metal048A (gold, clean, smooth metal) - replaced procedural.",
+      "license": "CC0 (ambientCG)",
+      "url": "https://ambientcg.com/view?id=Metal048A",
+      "download_url": "https://ambientcg.com/get?file=Metal048A_1K-JPG.zip",
+      "resolution": "1K",
+      "format": "JPG",
+      "downloaded_bytes": 2595307,
+      "files": {
+        "albedo.jpg": "gilt_frame/albedo.jpg",
+        "normal_gl.jpg": "gilt_frame/normal_gl.jpg",
+        "roughness.jpg": "gilt_frame/roughness.jpg",
+        "metallic.jpg": "gilt_frame/metallic.jpg"
+      },
+      "slot_bytes": 996467,
+      "normal_convention": "OpenGL (+Y) from ambientCG NormalGL",
+      "tileable_warning": false,
+      "godot": {
+        "albedo_color_tint": [
+          1,
+          0.95,
+          0.82
+        ],
+        "roughness": 0.32,
+        "metallic": 1,
+        "normal_scale": 0.6,
+        "clearcoat": 0,
+        "uv_scale": [
+          1,
+          1
+        ]
+      },
+      "notes": "Real gold metal. For warmer gilt frame look, keep tint slightly warm."
+    },
+    {
+      "slot": "sandstone_kurulus",
+      "tier": 2,
+      "status": "downloaded",
+      "source": "polyhaven",
+      "source_detail": "Poly Haven asset: sandstone_blocks_05 (Sandstone Blocks 05)",
+      "license": "CC0 (Poly Haven)",
+      "url": "https://polyhaven.com/a/sandstone_blocks_05",
+      "download_urls": {
+        "albedo": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sandstone_blocks_05/sandstone_blocks_05_diff_1k.jpg",
+        "normal_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sandstone_blocks_05/sandstone_blocks_05_nor_gl_1k.jpg",
+        "roughness": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sandstone_blocks_05/sandstone_blocks_05_rough_1k.jpg",
+        "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sandstone_blocks_05/sandstone_blocks_05_ao_1k.jpg"
+      },
+      "resolution": "1K",
+      "format": "JPG",
+      "downloaded_bytes": 2527472,
+      "files": {
+        "albedo.jpg": "sandstone_kurulus/albedo.jpg",
+        "normal_gl.jpg": "sandstone_kurulus/normal_gl.jpg",
+        "roughness.jpg": "sandstone_kurulus/roughness.jpg",
+        "ao.jpg": "sandstone_kurulus/ao.jpg"
+      },
+      "slot_bytes": 2527472,
+      "normal_convention": "OpenGL (+Y) from Poly Haven nor_gl",
+      "tileable_warning": false,
+      "godot": {
+        "albedo_color_tint": [
+          0.95,
+          0.9,
+          0.82
+        ],
+        "roughness": 0.85,
+        "metallic": 0,
+        "normal_scale": 1,
+        "clearcoat": 0,
+        "uv_scale": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "slot": "iznik_tile",
+      "tier": 2,
+      "status": "downloaded_replaced",
+      "source": "wikimedia_commons",
+      "source_detail": "Wikimedia Commons photo: \"Unknown, Turkey, 1560 - Iznik Tile - Google Art Project.jpg\" (real Ottoman Iznik tile photo). 1024px thumbnail downloaded as albedo; normal/roughness derived from photo (no procedural drawing).",
+      "license": "Public domain (artwork PD-old; Google Art Project image on Wikimedia Commons) - verify on file page before redistribution.",
+      "url": "https://commons.wikimedia.org/wiki/File:Unknown,_Turkey,_1560_-_Iznik_Tile_-_Google_Art_Project.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Unknown%2C_Turkey%2C_1560_-_Iznik_Tile_-_Google_Art_Project.jpg/1280px-Unknown%2C_Turkey%2C_1560_-_Iznik_Tile_-_Google_Art_Project.jpg",
+      "resolution": "1024px thumb (source 4289x4081)",
+      "format": "JPG",
+      "downloaded_bytes": 359365,
+      "files": {
+        "albedo.jpg": "iznik_tile/albedo.jpg",
+        "normal_gl.jpg": "iznik_tile/normal_gl.jpg",
+        "roughness.jpg": "iznik_tile/roughness.jpg"
+      },
+      "slot_bytes": 1769284,
+      "normal_convention": "OpenGL (+Y) derived from real photo grayscale (Sobel)",
+      "tileable_warning": false,
+      "godot": {
+        "albedo_color_tint": [
+          1,
+          1,
+          1
+        ],
+        "roughness": 0.28,
+        "metallic": 0,
+        "normal_scale": 0.6,
+        "clearcoat": 0.08,
+        "uv_scale": [
+          1,
+          1
+        ]
+      },
+      "notes": "Real Iznik tile photo (not a seamless pattern). Use as decal/panel or crop; seam may be visible if tiled."
+    },
+    {
+      "slot": "marble_dark_bronze",
+      "tier": 2,
+      "status": "downloaded_replaced",
+      "source": "ambientcg",
+      "source_detail": "ambientCG asset: Marble006 (black,dark,gray,grey,marble,stone) - replaced grey_cartago_03 tile texture with real dark marble slab.",
+      "license": "CC0 (ambientCG)",
+      "url": "https://ambientcg.com/view?id=Marble006",
+      "download_url": "https://ambientcg.com/get?file=Marble006_1K-JPG.zip",
+      "resolution": "1K",
+      "format": "JPG",
+      "downloaded_bytes": 4682587,
+      "files": {
+        "albedo.jpg": "marble_dark_bronze/albedo.jpg",
+        "normal_gl.jpg": "marble_dark_bronze/normal_gl.jpg",
+        "roughness.jpg": "marble_dark_bronze/roughness.jpg"
+      },
+      "slot_bytes": 2099444,
+      "normal_convention": "OpenGL (+Y) from ambientCG NormalGL",
+      "tileable_warning": false,
+      "godot": {
+        "albedo_color_tint": [
+          0.85,
+          0.72,
+          0.6
+        ],
+        "roughness": 0.28,
+        "metallic": 0,
+        "normal_scale": 0.5,
+        "clearcoat": 0.15,
+        "uv_scale": [
+          1,
+          1
+        ]
+      },
+      "notes": "Real dark marble slab (no grout/tile). Tint nudges toward warm bronze-brown."
+    },
+    {
+      "slot": "marble_cream_baroque",
+      "tier": 2,
+      "status": "downloaded",
+      "source": "polyhaven",
+      "source_detail": "Poly Haven asset: marble_01 (Marble 01)",
+      "license": "CC0 (Poly Haven)",
+      "url": "https://polyhaven.com/a/marble_01",
+      "download_urls": {
+        "albedo": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/marble_01/marble_01_diff_1k.jpg",
+        "normal_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/marble_01/marble_01_nor_gl_1k.jpg",
+        "roughness": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/marble_01/marble_01_rough_1k.jpg",
+        "ao": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/marble_01/marble_01_ao_1k.jpg"
+      },
+      "resolution": "1K",
+      "format": "JPG",
+      "downloaded_bytes": 703651,
+      "files": {
+        "albedo.jpg": "marble_cream_baroque/albedo.jpg",
+        "normal_gl.jpg": "marble_cream_baroque/normal_gl.jpg",
+        "roughness.jpg": "marble_cream_baroque/roughness.jpg",
+        "ao.jpg": "marble_cream_baroque/ao.jpg"
+      },
+      "slot_bytes": 703651,
+      "normal_convention": "OpenGL (+Y) from Poly Haven nor_gl",
+      "tileable_warning": false,
+      "godot": {
+        "albedo_color_tint": [
+          0.96,
+          0.92,
+          0.84
+        ],
+        "roughness": 0.25,
+        "metallic": 0,
+        "normal_scale": 0.6,
+        "clearcoat": 0.2,
+        "uv_scale": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "slot": "emerald_plaster_late",
+      "tier": 2,
+      "status": "local_copy_tinted_replaced",
+      "source": "local_copy_from_plaster_vault_warm",
+      "source_detail": "Local copy of real plaster_vault_warm (Poly Haven white_stucco) with albedo tinted toward dark emerald (#203B34 direction).",
+      "license": "Derived from CC0 Poly Haven white_stucco (copied locally)",
+      "url": "https://polyhaven.com/a/white_stucco",
+      "downloaded_bytes": 0,
+      "files": {
+        "albedo.jpg": "emerald_plaster_late/albedo.jpg",
+        "normal_gl.jpg": "emerald_plaster_late/normal_gl.jpg",
+        "roughness.jpg": "emerald_plaster_late/roughness.jpg",
+        "ao.jpg": "emerald_plaster_late/ao.jpg"
+      },
+      "slot_bytes": 1867428,
+      "normal_convention": "OpenGL (+Y) (copied from Poly Haven nor_gl)",
+      "tileable_warning": false,
+      "godot": {
+        "albedo_color_tint": [
+          0.55,
+          0.78,
+          0.62
+        ],
+        "roughness": 0.9,
+        "metallic": 0,
+        "normal_scale": 0.8,
+        "clearcoat": 0,
+        "uv_scale": [
+          2,
+          2
+        ]
+      },
+      "notes": "Real plaster base + emerald tint applied to albedo (0 MB)."
+    },
+    {
+      "slot": "corridor_carpet_runner",
+      "tier": 2,
+      "status": "downloaded_replaced_compromise",
+      "source": "ambientcg",
+      "source_detail": "ambientCG asset: Carpet015 (carpet,fabric,red) - real CC0 carpet texture. Used as practical red carpet/runner base; not an Ottoman-classic runner pattern.",
+      "license": "CC0 (ambientCG)",
+      "url": "https://ambientcg.com/view?id=Carpet015",
+      "download_url": "https://ambientcg.com/get?file=Carpet015_1K-JPG.zip",
+      "resolution": "1K",
+      "format": "JPG",
+      "downloaded_bytes": 9930000,
+      "files": {
+        "albedo.jpg": "corridor_carpet_runner/albedo.jpg",
+        "normal_gl.jpg": "corridor_carpet_runner/normal_gl.jpg",
+        "roughness.jpg": "corridor_carpet_runner/roughness.jpg",
+        "ao.jpg": "corridor_carpet_runner/ao.jpg"
+      },
+      "slot_bytes": 5348233,
+      "normal_convention": "OpenGL (+Y) from ambientCG NormalGL",
+      "tileable_warning": false,
+      "godot": {
+        "albedo_color_tint": [
+          0.85,
+          0.75,
+          0.72
+        ],
+        "roughness": 0.92,
+        "metallic": 0,
+        "normal_scale": 0.8,
+        "clearcoat": 0,
+        "uv_scale": [
+          1,
+          2
+        ]
+      },
+      "notes": "Real red carpet texture (CC0) but not Ottoman/classic runner motif. Wikimedia Ottoman carpet attempts hit 429 rate limit; this was used as real fallback."
+    }
+  ]
+}

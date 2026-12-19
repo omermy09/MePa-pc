@@ -95,18 +95,27 @@ func _normalize_manifest(parsed: Variant) -> Dictionary:
 		var d := parsed as Dictionary
 		if d.has("textures") and d["textures"] is Dictionary:
 			d = d["textures"] as Dictionary
-		elif d.has("slots") and d["slots"] is Dictionary:
-			d = d["slots"] as Dictionary
+		elif d.has("slots"):
+			var slots: Variant = d["slots"]
+			if slots is Dictionary:
+				d = slots as Dictionary
+			elif slots is Array:
+				for item in slots as Array:
+					if item is Dictionary:
+						var e := item as Dictionary
+						var slot_name := String(e.get("slot", e.get("name", "")))
+						if not slot_name.is_empty():
+							out[slot_name] = e
+				return out
 		for key in d.keys():
 			out[String(key)] = d[key]
 	elif parsed is Array:
 		for item in (parsed as Array):
 			if item is Dictionary:
 				var e := item as Dictionary
-				if e.has("name"):
-					out[String(e["name"])] = e
-				elif e.has("slot"):
-					out[String(e["slot"])] = e
+				var slot_name := String(e.get("name", e.get("slot", "")))
+				if not slot_name.is_empty():
+					out[slot_name] = e
 	return out
 
 
@@ -132,9 +141,7 @@ func has_real_textures(slot: String) -> bool:
 		return _load_texture(String(entry)) != null
 	if entry is Dictionary:
 		var e := entry as Dictionary
-		for key in ["albedo", "albedo_path", "albedo_file", "diffuse", "map"]:
-			if e.has(key):
-				return _load_texture(String(e[key])) != null
+		return _first_texture(e, ["albedo", "albedo_path", "albedo_file", "diffuse", "map"]) != null
 	return false
 
 
@@ -354,6 +361,26 @@ func _first_texture(entry: Dictionary, keys: Array) -> Texture2D:
 			var tex := _load_texture(String(entry[key]))
 			if tex != null:
 				return tex
+	# Imported manifest records store maps under files, keyed by filename
+	# (for example normal_gl.jpg), rather than direct albedo/normal fields.
+	if entry.get("files") is Dictionary:
+		var files := entry["files"] as Dictionary
+		var candidates: Array[String] = []
+		for key in keys:
+			match String(key):
+				"albedo", "albedo_path", "albedo_file", "diffuse", "map":
+					candidates.append_array(["albedo.jpg", "albedo.png", "diffuse.jpg"])
+				"normal", "normal_path", "normal_map", "normal_file", "normal_gl":
+					candidates.append_array(["normal_gl.jpg", "normal.jpg", "normal.png"])
+				"roughness", "roughness_path", "roughness_map":
+					candidates.append_array(["roughness.jpg", "roughness.png"])
+				"metallic", "metallic_path", "metalness", "metallic_map":
+					candidates.append_array(["metallic.jpg", "metallic.png"])
+		for filename in candidates:
+			if files.has(filename):
+				var tex := _load_texture(String(files[filename]))
+				if tex != null:
+					return tex
 	return null
 
 
