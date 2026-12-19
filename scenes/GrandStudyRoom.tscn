@@ -1,0 +1,1657 @@
+[gd_scene load_steps=153 format=3]
+[ext_resource type="Script" path="res://scripts/rooms/StudyRoomSetup.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/vfx/FireplaceFire.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/interactables/Interactable.gd" id="3"]
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 1
+background_color = Color(0.0392156862745098, 0.054901960784313725, 0.09411764705882353, 1.0)
+ambient_light_source = 2
+ambient_light_color = Color(0.09411764705882353, 0.10980392156862745, 0.1568627450980392, 1.0)
+ambient_light_energy = 0.08
+tonemap_mode = 3
+tonemap_exposure = 1.0
+tonemap_white = 5.5
+ssao_enabled = true
+ssao_radius = 0.85
+ssao_intensity = 1.85
+ssao_power = 1.5
+ssil_enabled = true
+sdfgi_enabled = true
+glow_enabled = true
+glow_intensity = 0.42
+glow_bloom = 0.08
+glow_hdr_threshold = 1.15
+glow_blend_mode = 0
+adjustment_enabled = true
+adjustment_contrast = 1.07
+adjustment_saturation = 1.08
+adjustment_brightness = 1.0
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(0.47843137254901963, 0.35294117647058826, 0.2196078431372549, 1.0)
+roughness = 0.41
+metallic = 0.0
+clearcoat_enabled = true
+clearcoat = 0.38
+clearcoat_roughness = 0.32
+uv1_scale = Vector3(0.66, 0.66, 0.66)
+uv1_triplanar = true
+uv1_world_triplanar = true
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+size = Vector3(12.0, 0.5, 15.0)
+material = SubResource("StandardMaterial3D_1")
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(12.0, 0.5, 15.0)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
+albedo_color = Color(0.4196078431372549, 0.2901960784313726, 0.1843137254901961, 1.0)
+roughness = 0.65
+metallic = 0.0
+uv1_scale = Vector3(0.62, 0.62, 0.62)
+uv1_triplanar = true
+uv1_world_triplanar = true
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+size = Vector3(2.6, 3.4, 0.35)
+material = SubResource("StandardMaterial3D_2")
+[sub_resource type="BoxShape3D" id="BoxShape3D_2"]
+size = Vector3(2.6, 3.4, 0.35)
+[sub_resource type="BoxMesh" id="BoxMesh_3"]
+size = Vector3(1.5, 3.4, 0.35)
+material = SubResource("StandardMaterial3D_2")
+[sub_resource type="BoxShape3D" id="BoxShape3D_3"]
+size = Vector3(1.5, 3.4, 0.35)
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(1.5, 3.4, 0.35)
+material = SubResource("StandardMaterial3D_2")
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(0.9, 3.4, 0.35)
+material = SubResource("StandardMaterial3D_2")
+[sub_resource type="BoxShape3D" id="BoxShape3D_4"]
+size = Vector3(0.9, 3.4, 0.35)
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+size = Vector3(0.9, 3.4, 0.35)
+material = SubResource("StandardMaterial3D_2")
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+size = Vector3(1.3, 1.2, 0.35)
+material = SubResource("StandardMaterial3D_2")
+[sub_resource type="BoxShape3D" id="BoxShape3D_5"]
+size = Vector3(1.3, 1.2, 0.35)
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+size = Vector3(1.3, 1.2, 0.35)
+material = SubResource("StandardMaterial3D_2")
+[sub_resource type="BoxMesh" id="BoxMesh_9"]
+size = Vector3(3.9, 3.4, 0.35)
+material = SubResource("StandardMaterial3D_2")
+[sub_resource type="BoxShape3D" id="BoxShape3D_6"]
+size = Vector3(3.9, 3.4, 0.35)
+[sub_resource type="BoxMesh" id="BoxMesh_10"]
+size = Vector3(3.9, 3.4, 0.35)
+material = SubResource("StandardMaterial3D_2")
+[sub_resource type="BoxMesh" id="BoxMesh_11"]
+size = Vector3(2.2, 0.2, 0.35)
+material = SubResource("StandardMaterial3D_2")
+[sub_resource type="BoxShape3D" id="BoxShape3D_7"]
+size = Vector3(2.2, 0.2, 0.35)
+[sub_resource type="BoxMesh" id="BoxMesh_12"]
+size = Vector3(0.35, 3.4, 13.7)
+material = SubResource("StandardMaterial3D_2")
+[sub_resource type="BoxShape3D" id="BoxShape3D_8"]
+size = Vector3(0.35, 3.4, 13.7)
+[sub_resource type="BoxMesh" id="BoxMesh_13"]
+size = Vector3(0.35, 3.4, 13.7)
+material = SubResource("StandardMaterial3D_2")
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3"]
+albedo_color = Color(0.788235294117647, 0.7254901960784313, 0.6039215686274509, 1.0)
+roughness = 0.91
+metallic = 0.0
+uv1_scale = Vector3(0.45, 0.45, 0.45)
+uv1_triplanar = true
+uv1_world_triplanar = true
+[sub_resource type="BoxMesh" id="BoxMesh_14"]
+size = Vector3(6.15, 0.15, 13.7)
+material = SubResource("StandardMaterial3D_3")
+[sub_resource type="BoxShape3D" id="BoxShape3D_9"]
+size = Vector3(6.15, 0.15, 13.7)
+[sub_resource type="BoxMesh" id="BoxMesh_15"]
+size = Vector3(6.15, 0.15, 13.7)
+material = SubResource("StandardMaterial3D_3")
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4"]
+albedo_color = Color(0.24313725490196078, 0.16470588235294117, 0.10196078431372549, 1.0)
+roughness = 0.47
+metallic = 0.0
+uv1_scale = Vector3(0.58, 0.58, 0.58)
+uv1_triplanar = true
+uv1_world_triplanar = true
+[sub_resource type="BoxMesh" id="BoxMesh_16"]
+size = Vector3(10.0, 0.25, 0.3)
+material = SubResource("StandardMaterial3D_4")
+[sub_resource type="BoxShape3D" id="BoxShape3D_10"]
+size = Vector3(10.0, 0.25, 0.3)
+[sub_resource type="BoxMesh" id="BoxMesh_17"]
+size = Vector3(10.0, 0.25, 0.3)
+material = SubResource("StandardMaterial3D_4")
+[sub_resource type="BoxMesh" id="BoxMesh_18"]
+size = Vector3(10.0, 0.25, 0.3)
+material = SubResource("StandardMaterial3D_4")
+[sub_resource type="BoxMesh" id="BoxMesh_19"]
+size = Vector3(10.0, 0.25, 0.3)
+material = SubResource("StandardMaterial3D_4")
+[sub_resource type="BoxMesh" id="BoxMesh_20"]
+size = Vector3(10.0, 0.25, 0.3)
+material = SubResource("StandardMaterial3D_4")
+[sub_resource type="BoxMesh" id="BoxMesh_21"]
+size = Vector3(10.0, 0.25, 0.3)
+material = SubResource("StandardMaterial3D_4")
+[sub_resource type="BoxMesh" id="BoxMesh_22"]
+size = Vector3(10.0, 0.25, 0.3)
+material = SubResource("StandardMaterial3D_4")
+[sub_resource type="BoxMesh" id="BoxMesh_23"]
+size = Vector3(10.0, 1.1, 0.06)
+material = SubResource("StandardMaterial3D_4")
+[sub_resource type="BoxShape3D" id="BoxShape3D_11"]
+size = Vector3(10.0, 1.1, 0.06)
+[sub_resource type="BoxMesh" id="BoxMesh_24"]
+size = Vector3(3.9, 1.1, 0.06)
+material = SubResource("StandardMaterial3D_4")
+[sub_resource type="BoxShape3D" id="BoxShape3D_12"]
+size = Vector3(3.9, 1.1, 0.06)
+[sub_resource type="BoxMesh" id="BoxMesh_25"]
+size = Vector3(3.9, 1.1, 0.06)
+material = SubResource("StandardMaterial3D_4")
+[sub_resource type="BoxMesh" id="BoxMesh_26"]
+size = Vector3(0.06, 1.1, 13.0)
+material = SubResource("StandardMaterial3D_4")
+[sub_resource type="BoxShape3D" id="BoxShape3D_13"]
+size = Vector3(0.06, 1.1, 13.0)
+[sub_resource type="BoxMesh" id="BoxMesh_27"]
+size = Vector3(0.06, 1.1, 13.0)
+material = SubResource("StandardMaterial3D_4")
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5"]
+albedo_color = Color(0.2901960784313726, 0.26666666666666666, 0.25098039215686274, 1.0)
+roughness = 0.87
+metallic = 0.0
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+[sub_resource type="BoxMesh" id="BoxMesh_28"]
+size = Vector3(0.6, 3.65, 0.95)
+material = SubResource("StandardMaterial3D_5")
+[sub_resource type="BoxShape3D" id="BoxShape3D_14"]
+size = Vector3(0.6, 3.65, 0.95)
+[sub_resource type="BoxMesh" id="BoxMesh_29"]
+size = Vector3(0.6, 3.65, 0.95)
+material = SubResource("StandardMaterial3D_5")
+[sub_resource type="BoxMesh" id="BoxMesh_30"]
+size = Vector3(2.6, 2.55, 0.95)
+material = SubResource("StandardMaterial3D_5")
+[sub_resource type="BoxShape3D" id="BoxShape3D_15"]
+size = Vector3(2.6, 2.55, 0.95)
+[sub_resource type="BoxMesh" id="BoxMesh_31"]
+size = Vector3(1.4, 1.1, 0.1)
+material = SubResource("StandardMaterial3D_5")
+[sub_resource type="BoxShape3D" id="BoxShape3D_16"]
+size = Vector3(1.4, 1.1, 0.1)
+[sub_resource type="BoxMesh" id="BoxMesh_32"]
+size = Vector3(2.0, 0.12, 0.6)
+material = SubResource("StandardMaterial3D_5")
+[sub_resource type="BoxShape3D" id="BoxShape3D_17"]
+size = Vector3(2.0, 0.12, 0.6)
+[sub_resource type="BoxMesh" id="BoxMesh_33"]
+size = Vector3(2.8, 0.1, 0.35)
+material = SubResource("StandardMaterial3D_4")
+[sub_resource type="BoxShape3D" id="BoxShape3D_18"]
+size = Vector3(2.8, 0.1, 0.35)
+[sub_resource type="BoxMesh" id="BoxMesh_34"]
+size = Vector3(1.08, 3.2, 0.12)
+material = SubResource("StandardMaterial3D_4")
+[sub_resource type="BoxShape3D" id="BoxShape3D_19"]
+size = Vector3(1.08, 3.2, 0.12)
+[sub_resource type="BoxMesh" id="BoxMesh_35"]
+size = Vector3(1.08, 3.2, 0.12)
+material = SubResource("StandardMaterial3D_4")
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6"]
+albedo_color = Color(0.7215686274509804, 0.5882352941176471, 0.24313725490196078, 1.0)
+roughness = 0.3
+metallic = 0.9
+[sub_resource type="BoxMesh" id="BoxMesh_36"]
+size = Vector3(1.18, 0.94, 0.08)
+material = SubResource("StandardMaterial3D_6")
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7"]
+albedo_color = Color(0.8470588235294118, 0.788235294117647, 0.6588235294117647, 1.0)
+roughness = 0.85
+metallic = 0.0
+uv1_scale = Vector3(1.0, 1.0, 1.0)
+[sub_resource type="QuadMesh" id="QuadMesh_1"]
+size = Vector2(1.02, 0.78)
+material = SubResource("StandardMaterial3D_7")
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8"]
+albedo_color = Color(0.47843137254901963, 0.1803921568627451, 0.1803921568627451, 1.0)
+roughness = 0.92
+metallic = 0.0
+uv1_scale = Vector3(1.0, 1.0, 1.0)
+[sub_resource type="PlaneMesh" id="PlaneMesh_1"]
+size = Vector2(8.6, 11.8)
+material = SubResource("StandardMaterial3D_8")
+[sub_resource type="BoxMesh" id="BoxMesh_37"]
+size = Vector3(0.12, 3.0, 0.25)
+material = SubResource("StandardMaterial3D_4")
+[sub_resource type="BoxMesh" id="BoxMesh_38"]
+size = Vector3(0.12, 3.0, 0.25)
+material = SubResource("StandardMaterial3D_4")
+[sub_resource type="BoxMesh" id="BoxMesh_39"]
+size = Vector3(1.3, 0.12, 0.3)
+material = SubResource("StandardMaterial3D_4")
+[sub_resource type="BoxMesh" id="BoxMesh_40"]
+size = Vector3(1.3, 0.12, 0.25)
+material = SubResource("StandardMaterial3D_4")
+[sub_resource type="BoxMesh" id="BoxMesh_41"]
+size = Vector3(0.06, 2.88, 0.08)
+material = SubResource("StandardMaterial3D_4")
+[sub_resource type="BoxMesh" id="BoxMesh_42"]
+size = Vector3(1.18, 0.06, 0.08)
+material = SubResource("StandardMaterial3D_4")
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_9"]
+albedo_color = Color(0.08, 0.12, 0.18, 0.28)
+transparency = 1
+roughness = 0.05
+metallic = 0.1
+[sub_resource type="QuadMesh" id="QuadMesh_2"]
+size = Vector2(1.18, 2.88)
+material = SubResource("StandardMaterial3D_9")
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_10"]
+albedo_color = Color(0.08627450980392157, 0.1607843137254902, 0.2901960784313726, 1.0)
+shading_mode = 0
+[sub_resource type="QuadMesh" id="QuadMesh_3"]
+size = Vector2(3.0, 3.4)
+material = SubResource("StandardMaterial3D_10")
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_11"]
+albedo_color = Color(0.0392156862745098, 0.06274509803921569, 0.09411764705882353, 1.0)
+shading_mode = 0
+[sub_resource type="QuadMesh" id="QuadMesh_4"]
+size = Vector2(3.0, 1.0)
+material = SubResource("StandardMaterial3D_11")
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_12"]
+albedo_color = Color(0.3568627450980392, 0.30980392156862746, 0.2627450980392157, 1.0)
+roughness = 0.9
+metallic = 0.0
+[sub_resource type="BoxMesh" id="BoxMesh_43"]
+size = Vector3(0.25, 3.2, 0.15)
+material = SubResource("StandardMaterial3D_12")
+[sub_resource type="BoxMesh" id="BoxMesh_44"]
+size = Vector3(0.12, 3.0, 0.25)
+material = SubResource("StandardMaterial3D_4")
+[sub_resource type="BoxMesh" id="BoxMesh_45"]
+size = Vector3(0.12, 3.0, 0.25)
+material = SubResource("StandardMaterial3D_4")
+[sub_resource type="BoxMesh" id="BoxMesh_46"]
+size = Vector3(1.3, 0.12, 0.3)
+material = SubResource("StandardMaterial3D_4")
+[sub_resource type="BoxMesh" id="BoxMesh_47"]
+size = Vector3(1.3, 0.12, 0.25)
+material = SubResource("StandardMaterial3D_4")
+[sub_resource type="BoxMesh" id="BoxMesh_48"]
+size = Vector3(0.06, 2.88, 0.08)
+material = SubResource("StandardMaterial3D_4")
+[sub_resource type="BoxMesh" id="BoxMesh_49"]
+size = Vector3(1.18, 0.06, 0.08)
+material = SubResource("StandardMaterial3D_4")
+[sub_resource type="QuadMesh" id="QuadMesh_5"]
+size = Vector2(1.18, 2.88)
+material = SubResource("StandardMaterial3D_9")
+[sub_resource type="QuadMesh" id="QuadMesh_6"]
+size = Vector2(3.0, 3.4)
+material = SubResource("StandardMaterial3D_10")
+[sub_resource type="QuadMesh" id="QuadMesh_7"]
+size = Vector2(3.0, 1.0)
+material = SubResource("StandardMaterial3D_11")
+[sub_resource type="BoxMesh" id="BoxMesh_50"]
+size = Vector3(0.25, 3.2, 0.15)
+material = SubResource("StandardMaterial3D_12")
+[sub_resource type="BoxShape3D" id="BoxShape3D_20"]
+size = Vector3(2.6, 2.0, 1.0)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_13"]
+albedo_color = Color(0.5411764705882353, 0.42745098039215684, 0.23137254901960785, 1.0)
+roughness = 0.35
+metallic = 0.92
+[sub_resource type="CylinderMesh" id="CylinderMesh_1"]
+top_radius = 0.02
+bottom_radius = 0.02
+height = 1.6
+material = SubResource("StandardMaterial3D_13")
+[sub_resource type="TorusMesh" id="TorusMesh_1"]
+inner_radius = 0.45
+outer_radius = 0.55
+material = SubResource("StandardMaterial3D_13")
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_14"]
+albedo_color = Color(1.0, 0.788235294117647, 0.47058823529411764, 1.0)
+roughness = 0.4
+metallic = 0.0
+emission_enabled = true
+emission = Color(1.0, 0.788235294117647, 0.47058823529411764, 1.0)
+emission_energy_multiplier = 2.0
+[sub_resource type="SphereMesh" id="SphereMesh_1"]
+radius = 0.05
+height = 0.1
+material = SubResource("StandardMaterial3D_14")
+[sub_resource type="SphereMesh" id="SphereMesh_2"]
+radius = 0.05
+height = 0.1
+material = SubResource("StandardMaterial3D_14")
+[sub_resource type="SphereMesh" id="SphereMesh_3"]
+radius = 0.05
+height = 0.1
+material = SubResource("StandardMaterial3D_14")
+[sub_resource type="SphereMesh" id="SphereMesh_4"]
+radius = 0.05
+height = 0.1
+material = SubResource("StandardMaterial3D_14")
+[sub_resource type="SphereMesh" id="SphereMesh_5"]
+radius = 0.05
+height = 0.1
+material = SubResource("StandardMaterial3D_14")
+[sub_resource type="SphereMesh" id="SphereMesh_6"]
+radius = 0.05
+height = 0.1
+material = SubResource("StandardMaterial3D_14")
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+top_radius = 0.02
+bottom_radius = 0.02
+height = 1.6
+material = SubResource("StandardMaterial3D_13")
+[sub_resource type="TorusMesh" id="TorusMesh_2"]
+inner_radius = 0.45
+outer_radius = 0.55
+material = SubResource("StandardMaterial3D_13")
+[sub_resource type="SphereMesh" id="SphereMesh_7"]
+radius = 0.05
+height = 0.1
+material = SubResource("StandardMaterial3D_14")
+[sub_resource type="SphereMesh" id="SphereMesh_8"]
+radius = 0.05
+height = 0.1
+material = SubResource("StandardMaterial3D_14")
+[sub_resource type="SphereMesh" id="SphereMesh_9"]
+radius = 0.05
+height = 0.1
+material = SubResource("StandardMaterial3D_14")
+[sub_resource type="SphereMesh" id="SphereMesh_10"]
+radius = 0.05
+height = 0.1
+material = SubResource("StandardMaterial3D_14")
+[sub_resource type="SphereMesh" id="SphereMesh_11"]
+radius = 0.05
+height = 0.1
+material = SubResource("StandardMaterial3D_14")
+[sub_resource type="SphereMesh" id="SphereMesh_12"]
+radius = 0.05
+height = 0.1
+material = SubResource("StandardMaterial3D_14")
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_15"]
+albedo_color = Color(0.2901960784313726, 0.25098039215686274, 0.2196078431372549, 1.0)
+roughness = 0.45
+metallic = 0.6
+[sub_resource type="BoxMesh" id="BoxMesh_51"]
+size = Vector3(2.35, 0.5, 1.12)
+material = SubResource("StandardMaterial3D_15")
+[sub_resource type="BoxShape3D" id="BoxShape3D_21"]
+size = Vector3(2.35, 0.5, 1.12)
+[sub_resource type="BoxShape3D" id="BoxShape3D_22"]
+size = Vector3(2.35, 1.4, 1.12)
+[sub_resource type="BoxMesh" id="BoxMesh_52"]
+size = Vector3(0.76, 0.5, 0.74)
+material = SubResource("StandardMaterial3D_15")
+[sub_resource type="BoxShape3D" id="BoxShape3D_23"]
+size = Vector3(0.76, 0.5, 0.74)
+[sub_resource type="BoxMesh" id="BoxMesh_53"]
+size = Vector3(1.65, 0.5, 0.65)
+material = SubResource("StandardMaterial3D_15")
+[sub_resource type="BoxShape3D" id="BoxShape3D_24"]
+size = Vector3(1.65, 0.5, 0.65)
+[sub_resource type="BoxMesh" id="BoxMesh_54"]
+size = Vector3(1.55, 0.5, 0.85)
+material = SubResource("StandardMaterial3D_15")
+[sub_resource type="BoxShape3D" id="BoxShape3D_25"]
+size = Vector3(1.55, 0.5, 0.85)
+[sub_resource type="BoxMesh" id="BoxMesh_55"]
+size = Vector3(0.95, 0.5, 0.92)
+material = SubResource("StandardMaterial3D_15")
+[sub_resource type="BoxShape3D" id="BoxShape3D_26"]
+size = Vector3(0.95, 0.5, 0.92)
+[sub_resource type="BoxMesh" id="BoxMesh_56"]
+size = Vector3(1.05, 0.5, 0.96)
+material = SubResource("StandardMaterial3D_15")
+[sub_resource type="BoxShape3D" id="BoxShape3D_27"]
+size = Vector3(1.05, 0.5, 0.96)
+[sub_resource type="BoxMesh" id="BoxMesh_57"]
+size = Vector3(2.4, 0.5, 0.98)
+material = SubResource("StandardMaterial3D_15")
+[sub_resource type="BoxShape3D" id="BoxShape3D_28"]
+size = Vector3(2.4, 0.5, 0.98)
+[sub_resource type="BoxMesh" id="BoxMesh_58"]
+size = Vector3(0.95, 0.5, 0.95)
+material = SubResource("StandardMaterial3D_15")
+[sub_resource type="BoxShape3D" id="BoxShape3D_29"]
+size = Vector3(0.95, 0.5, 0.95)
+[sub_resource type="BoxMesh" id="BoxMesh_59"]
+size = Vector3(1.16, 0.5, 1.16)
+material = SubResource("StandardMaterial3D_15")
+[sub_resource type="BoxShape3D" id="BoxShape3D_30"]
+size = Vector3(1.16, 0.5, 1.16)
+[sub_resource type="BoxMesh" id="BoxMesh_60"]
+size = Vector3(0.7, 0.5, 0.7)
+material = SubResource("StandardMaterial3D_15")
+[sub_resource type="BoxShape3D" id="BoxShape3D_31"]
+size = Vector3(0.7, 0.5, 0.7)
+[sub_resource type="BoxMesh" id="BoxMesh_61"]
+size = Vector3(0.7, 0.5, 0.7)
+material = SubResource("StandardMaterial3D_15")
+[sub_resource type="BoxShape3D" id="BoxShape3D_32"]
+size = Vector3(0.8, 1.4, 0.8)
+[sub_resource type="BoxMesh" id="BoxMesh_62"]
+size = Vector3(0.6, 0.5, 2.0)
+material = SubResource("StandardMaterial3D_15")
+[sub_resource type="BoxShape3D" id="BoxShape3D_33"]
+size = Vector3(0.6, 0.5, 2.0)
+[sub_resource type="BoxMesh" id="BoxMesh_63"]
+size = Vector3(0.6, 0.5, 2.0)
+material = SubResource("StandardMaterial3D_15")
+[sub_resource type="BoxMesh" id="BoxMesh_64"]
+size = Vector3(0.6, 0.5, 2.0)
+material = SubResource("StandardMaterial3D_15")
+[sub_resource type="BoxMesh" id="BoxMesh_65"]
+size = Vector3(0.6, 0.5, 2.0)
+material = SubResource("StandardMaterial3D_15")
+[sub_resource type="BoxMesh" id="BoxMesh_66"]
+size = Vector3(0.6, 0.5, 2.0)
+material = SubResource("StandardMaterial3D_15")
+[sub_resource type="BoxShape3D" id="BoxShape3D_34"]
+size = Vector3(0.8, 1.4, 2.0)
+[sub_resource type="BoxMesh" id="BoxMesh_67"]
+size = Vector3(0.6, 0.5, 2.0)
+material = SubResource("StandardMaterial3D_15")
+[sub_resource type="BoxMesh" id="BoxMesh_68"]
+size = Vector3(0.6, 0.5, 2.0)
+material = SubResource("StandardMaterial3D_15")
+[sub_resource type="BoxMesh" id="BoxMesh_69"]
+size = Vector3(0.6, 0.5, 2.0)
+material = SubResource("StandardMaterial3D_15")
+[sub_resource type="BoxMesh" id="BoxMesh_70"]
+size = Vector3(2.0, 0.5, 0.6)
+material = SubResource("StandardMaterial3D_15")
+[sub_resource type="BoxShape3D" id="BoxShape3D_35"]
+size = Vector3(2.0, 0.5, 0.6)
+[sub_resource type="BoxMesh" id="BoxMesh_71"]
+size = Vector3(2.0, 0.5, 0.6)
+material = SubResource("StandardMaterial3D_15")
+[sub_resource type="BoxMesh" id="BoxMesh_72"]
+size = Vector3(0.88, 0.5, 0.44)
+material = SubResource("StandardMaterial3D_15")
+[sub_resource type="BoxShape3D" id="BoxShape3D_36"]
+size = Vector3(0.88, 0.5, 0.44)
+[sub_resource type="BoxShape3D" id="BoxShape3D_37"]
+size = Vector3(2.2, 3.2, 1.0)
+[node name="GrandStudyRoom" type="Node3D"]
+script = ExtResource("1")
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+[node name="ReflectionProbe" type="ReflectionProbe" parent="GrandStudyRoom"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2.0, 0.0)
+interior = true
+update_mode = 0
+box_projection = true
+box_size = Vector3(10.0, 5.0, 13.0)
+[node name="Architecture" type="StaticBody3D" parent="GrandStudyRoom"]
+collision_layer = 1
+collision_mask = 0
+[node name="Floor" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, -0.25, 0.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/Floor"]
+mesh = SubResource("BoxMesh_1")
+metadata/pbr_slot = "wood_floor_parquet"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/Floor"]
+shape = SubResource("BoxShape3D_1")
+[node name="NorthCenter" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.7, -6.675)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/NorthCenter"]
+mesh = SubResource("BoxMesh_2")
+metadata/pbr_slot = "wall_wooden_planks"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/NorthCenter"]
+shape = SubResource("BoxShape3D_2")
+[node name="NorthLeftPier" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -4.25, 1.7, -6.675)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/NorthLeftPier"]
+mesh = SubResource("BoxMesh_3")
+metadata/pbr_slot = "wall_wooden_planks"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/NorthLeftPier"]
+shape = SubResource("BoxShape3D_3")
+[node name="NorthRightPier" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 4.25, 1.7, -6.675)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/NorthRightPier"]
+mesh = SubResource("BoxMesh_4")
+metadata/pbr_slot = "wall_wooden_planks"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/NorthRightPier"]
+shape = SubResource("BoxShape3D_3")
+[node name="NorthMidLeft" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -1.75, 1.7, -6.675)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/NorthMidLeft"]
+mesh = SubResource("BoxMesh_5")
+metadata/pbr_slot = "wall_wooden_planks"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/NorthMidLeft"]
+shape = SubResource("BoxShape3D_4")
+[node name="NorthMidRight" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 1.75, 1.7, -6.675)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/NorthMidRight"]
+mesh = SubResource("BoxMesh_6")
+metadata/pbr_slot = "wall_wooden_planks"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/NorthMidRight"]
+shape = SubResource("BoxShape3D_4")
+[node name="NorthAboveLeft" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -2.85, 2.8, -6.675)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/NorthAboveLeft"]
+mesh = SubResource("BoxMesh_7")
+metadata/pbr_slot = "wall_wooden_planks"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/NorthAboveLeft"]
+shape = SubResource("BoxShape3D_5")
+[node name="NorthAboveRight" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 2.85, 2.8, -6.675)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/NorthAboveRight"]
+mesh = SubResource("BoxMesh_8")
+metadata/pbr_slot = "wall_wooden_planks"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/NorthAboveRight"]
+shape = SubResource("BoxShape3D_5")
+[node name="SouthLeft" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -3.05, 1.7, 6.675)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/SouthLeft"]
+mesh = SubResource("BoxMesh_9")
+metadata/pbr_slot = "wall_wooden_planks"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/SouthLeft"]
+shape = SubResource("BoxShape3D_6")
+[node name="SouthRight" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 3.05, 1.7, 6.675)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/SouthRight"]
+mesh = SubResource("BoxMesh_10")
+metadata/pbr_slot = "wall_wooden_planks"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/SouthRight"]
+shape = SubResource("BoxShape3D_6")
+[node name="SouthAboveDoor" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 3.3, 6.675)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/SouthAboveDoor"]
+mesh = SubResource("BoxMesh_11")
+metadata/pbr_slot = "wall_wooden_planks"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/SouthAboveDoor"]
+shape = SubResource("BoxShape3D_7")
+[node name="WestWall" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -5.175, 1.7, 0.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/WestWall"]
+mesh = SubResource("BoxMesh_12")
+metadata/pbr_slot = "wall_wooden_planks"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/WestWall"]
+shape = SubResource("BoxShape3D_8")
+[node name="EastWall" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 5.175, 1.7, 0.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/EastWall"]
+mesh = SubResource("BoxMesh_13")
+metadata/pbr_slot = "wall_wooden_planks"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/EastWall"]
+shape = SubResource("BoxShape3D_8")
+[node name="CeilingLeft" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(0.9015306538998069, 0.4327152413296607, 0.0, -0.4327152413296607, 0.9015306538998069, 0.0, 0.0, 0.0, 1.0, -2.5, 4.6, 0.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/CeilingLeft"]
+mesh = SubResource("BoxMesh_14")
+metadata/pbr_slot = "plaster_vault_warm"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/CeilingLeft"]
+shape = SubResource("BoxShape3D_9")
+[node name="CeilingRight" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(0.9015306538998069, -0.4327152413296607, 0.0, 0.4327152413296607, 0.9015306538998069, 0.0, 0.0, 0.0, 1.0, 2.5, 4.6, 0.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/CeilingRight"]
+mesh = SubResource("BoxMesh_15")
+metadata/pbr_slot = "plaster_vault_warm"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/CeilingRight"]
+shape = SubResource("BoxShape3D_9")
+[node name="Beam_-6" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 3.275, -6.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/Beam_-6"]
+mesh = SubResource("BoxMesh_16")
+metadata/pbr_slot = "walnut_panel_dark"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/Beam_-6"]
+shape = SubResource("BoxShape3D_10")
+[node name="Beam_-4" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 3.275, -4.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/Beam_-4"]
+mesh = SubResource("BoxMesh_17")
+metadata/pbr_slot = "walnut_panel_dark"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/Beam_-4"]
+shape = SubResource("BoxShape3D_10")
+[node name="Beam_-2" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 3.275, -2.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/Beam_-2"]
+mesh = SubResource("BoxMesh_18")
+metadata/pbr_slot = "walnut_panel_dark"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/Beam_-2"]
+shape = SubResource("BoxShape3D_10")
+[node name="Beam_0" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 3.275, 0.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/Beam_0"]
+mesh = SubResource("BoxMesh_19")
+metadata/pbr_slot = "walnut_panel_dark"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/Beam_0"]
+shape = SubResource("BoxShape3D_10")
+[node name="Beam_2" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 3.275, 2.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/Beam_2"]
+mesh = SubResource("BoxMesh_20")
+metadata/pbr_slot = "walnut_panel_dark"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/Beam_2"]
+shape = SubResource("BoxShape3D_10")
+[node name="Beam_4" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 3.275, 4.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/Beam_4"]
+mesh = SubResource("BoxMesh_21")
+metadata/pbr_slot = "walnut_panel_dark"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/Beam_4"]
+shape = SubResource("BoxShape3D_10")
+[node name="Beam_6" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 3.275, 6.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/Beam_6"]
+mesh = SubResource("BoxMesh_22")
+metadata/pbr_slot = "walnut_panel_dark"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/Beam_6"]
+shape = SubResource("BoxShape3D_10")
+[node name="WainscotNorth" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.55, -6.47)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/WainscotNorth"]
+mesh = SubResource("BoxMesh_23")
+metadata/pbr_slot = "walnut_panel_dark"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/WainscotNorth"]
+shape = SubResource("BoxShape3D_11")
+[node name="WainscotSouthL" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -3.05, 0.55, 6.47)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/WainscotSouthL"]
+mesh = SubResource("BoxMesh_24")
+metadata/pbr_slot = "walnut_panel_dark"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/WainscotSouthL"]
+shape = SubResource("BoxShape3D_12")
+[node name="WainscotSouthR" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 3.05, 0.55, 6.47)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/WainscotSouthR"]
+mesh = SubResource("BoxMesh_25")
+metadata/pbr_slot = "walnut_panel_dark"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/WainscotSouthR"]
+shape = SubResource("BoxShape3D_12")
+[node name="WainscotWest" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -4.97, 0.55, 0.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/WainscotWest"]
+mesh = SubResource("BoxMesh_26")
+metadata/pbr_slot = "walnut_panel_dark"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/WainscotWest"]
+shape = SubResource("BoxShape3D_13")
+[node name="WainscotEast" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 4.97, 0.55, 0.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/WainscotEast"]
+mesh = SubResource("BoxMesh_27")
+metadata/pbr_slot = "walnut_panel_dark"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/WainscotEast"]
+shape = SubResource("BoxShape3D_13")
+[node name="FireLeft" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -1.0, 1.825, -6.05)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/FireLeft"]
+mesh = SubResource("BoxMesh_28")
+metadata/pbr_slot = "slate_stone_fireplace"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/FireLeft"]
+shape = SubResource("BoxShape3D_14")
+[node name="FireRight" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.825, -6.05)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/FireRight"]
+mesh = SubResource("BoxMesh_29")
+metadata/pbr_slot = "slate_stone_fireplace"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/FireRight"]
+shape = SubResource("BoxShape3D_14")
+[node name="FireLintel" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2.375, -6.05)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/FireLintel"]
+mesh = SubResource("BoxMesh_30")
+metadata/pbr_slot = "slate_stone_fireplace"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/FireLintel"]
+shape = SubResource("BoxShape3D_15")
+[node name="FireBack" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.55, -6.35)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/FireBack"]
+mesh = SubResource("BoxMesh_31")
+metadata/pbr_slot = "slate_stone_fireplace"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/FireBack"]
+shape = SubResource("BoxShape3D_16")
+[node name="Hearth" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.06, -5.55)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/Hearth"]
+mesh = SubResource("BoxMesh_32")
+metadata/pbr_slot = "slate_stone_fireplace"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/Hearth"]
+shape = SubResource("BoxShape3D_17")
+[node name="Mantle" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.35, -5.9)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/Mantle"]
+mesh = SubResource("BoxMesh_33")
+metadata/pbr_slot = "walnut_panel_dark"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/Mantle"]
+shape = SubResource("BoxShape3D_18")
+[node name="DoorL" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -0.55, 1.6, 6.42)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/DoorL"]
+mesh = SubResource("BoxMesh_34")
+metadata/pbr_slot = "walnut_panel_dark"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/DoorL"]
+shape = SubResource("BoxShape3D_19")
+[node name="DoorR" type="StaticBody3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.55, 1.6, 6.42)
+collision_layer = 1
+collision_mask = 0
+[node name="Mesh" type="MeshInstance3D" parent="GrandStudyRoom/Architecture/DoorR"]
+mesh = SubResource("BoxMesh_35")
+metadata/pbr_slot = "walnut_panel_dark"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/Architecture/DoorR"]
+shape = SubResource("BoxShape3D_19")
+[node name="PaintingFrame" type="MeshInstance3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2.48, -5.52)
+mesh = SubResource("BoxMesh_36")
+metadata/pbr_slot = "gilt_frame"
+[node name="PaintingCanvas" type="MeshInstance3D" parent="GrandStudyRoom/Architecture"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2.48, -5.47)
+mesh = SubResource("QuadMesh_1")
+metadata/pbr_slot = "parchment"
+[node name="Decor" type="Node3D" parent="GrandStudyRoom"]
+[node name="Rug" type="MeshInstance3D" parent="GrandStudyRoom/Decor"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.01, 0.0)
+mesh = SubResource("PlaneMesh_1")
+metadata/pbr_slot = "rug_persian"
+[node name="Window_-1" type="Node3D" parent="GrandStudyRoom/Decor"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -2.85, 0.0, -6.45)
+[node name="JambL" type="MeshInstance3D" parent="GrandStudyRoom/Decor/Window_-1"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -0.59, 2.2, 0.0)
+mesh = SubResource("BoxMesh_37")
+metadata/pbr_slot = "walnut_panel_dark"
+[node name="JambR" type="MeshInstance3D" parent="GrandStudyRoom/Decor/Window_-1"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.59, 2.2, 0.0)
+mesh = SubResource("BoxMesh_38")
+metadata/pbr_slot = "walnut_panel_dark"
+[node name="Sill" type="MeshInstance3D" parent="GrandStudyRoom/Decor/Window_-1"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.76, 0.0)
+mesh = SubResource("BoxMesh_39")
+metadata/pbr_slot = "walnut_panel_dark"
+[node name="Head" type="MeshInstance3D" parent="GrandStudyRoom/Decor/Window_-1"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 3.64, 0.0)
+mesh = SubResource("BoxMesh_40")
+metadata/pbr_slot = "walnut_panel_dark"
+[node name="MullionV" type="MeshInstance3D" parent="GrandStudyRoom/Decor/Window_-1"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2.2, 0.0)
+mesh = SubResource("BoxMesh_41")
+metadata/pbr_slot = "walnut_panel_dark"
+[node name="MullionH" type="MeshInstance3D" parent="GrandStudyRoom/Decor/Window_-1"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2.2, 0.0)
+mesh = SubResource("BoxMesh_42")
+metadata/pbr_slot = "walnut_panel_dark"
+[node name="Glass" type="MeshInstance3D" parent="GrandStudyRoom/Decor/Window_-1"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2.2, -0.05)
+mesh = SubResource("QuadMesh_2")
+metadata/pbr_slot = "glass_window"
+[node name="Backdrop" type="MeshInstance3D" parent="GrandStudyRoom/Decor/Window_-1"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2.0, -1.1)
+mesh = SubResource("QuadMesh_3")
+metadata/pbr_slot = "backdrop_sky"
+[node name="TreeBand" type="MeshInstance3D" parent="GrandStudyRoom/Decor/Window_-1"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.9, -1.05)
+mesh = SubResource("QuadMesh_4")
+metadata/pbr_slot = "backdrop_trees"
+[node name="Curtain_-1" type="MeshInstance3D" parent="GrandStudyRoom/Decor"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -3.72, 1.9, -6.35)
+mesh = SubResource("BoxMesh_43")
+metadata/pbr_slot = "curtain_taupe"
+[node name="Moonlight_-1" type="SpotLight3D" parent="GrandStudyRoom"]
+transform = Transform3D(-0.949233733416937, 0.0, 0.31457164421375233, 0.11616175032752114, 0.9293223071402296, 0.35052317642690595, -0.29233844616161975, 0.3692696162041513, -0.8821440831543613, -2.85, 1.8, -6.3)
+light_color = Color(0.29411764705882354, 0.4549019607843137, 0.7215686274509804, 1.0)
+light_energy = 0.9
+spot_range = 12.0
+spot_angle = 40.0
+spot_attenuation = 1.2
+shadow_enabled = true
+groups = ["daynight_window"]
+[node name="Window_1" type="Node3D" parent="GrandStudyRoom/Decor"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 2.85, 0.0, -6.45)
+[node name="JambL" type="MeshInstance3D" parent="GrandStudyRoom/Decor/Window_1"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -0.59, 2.2, 0.0)
+mesh = SubResource("BoxMesh_44")
+metadata/pbr_slot = "walnut_panel_dark"
+[node name="JambR" type="MeshInstance3D" parent="GrandStudyRoom/Decor/Window_1"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.59, 2.2, 0.0)
+mesh = SubResource("BoxMesh_45")
+metadata/pbr_slot = "walnut_panel_dark"
+[node name="Sill" type="MeshInstance3D" parent="GrandStudyRoom/Decor/Window_1"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.76, 0.0)
+mesh = SubResource("BoxMesh_46")
+metadata/pbr_slot = "walnut_panel_dark"
+[node name="Head" type="MeshInstance3D" parent="GrandStudyRoom/Decor/Window_1"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 3.64, 0.0)
+mesh = SubResource("BoxMesh_47")
+metadata/pbr_slot = "walnut_panel_dark"
+[node name="MullionV" type="MeshInstance3D" parent="GrandStudyRoom/Decor/Window_1"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2.2, 0.0)
+mesh = SubResource("BoxMesh_48")
+metadata/pbr_slot = "walnut_panel_dark"
+[node name="MullionH" type="MeshInstance3D" parent="GrandStudyRoom/Decor/Window_1"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2.2, 0.0)
+mesh = SubResource("BoxMesh_49")
+metadata/pbr_slot = "walnut_panel_dark"
+[node name="Glass" type="MeshInstance3D" parent="GrandStudyRoom/Decor/Window_1"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2.2, -0.05)
+mesh = SubResource("QuadMesh_5")
+metadata/pbr_slot = "glass_window"
+[node name="Backdrop" type="MeshInstance3D" parent="GrandStudyRoom/Decor/Window_1"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2.0, -1.1)
+mesh = SubResource("QuadMesh_6")
+metadata/pbr_slot = "backdrop_sky"
+[node name="TreeBand" type="MeshInstance3D" parent="GrandStudyRoom/Decor/Window_1"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.9, -1.05)
+mesh = SubResource("QuadMesh_7")
+metadata/pbr_slot = "backdrop_trees"
+[node name="Curtain_1" type="MeshInstance3D" parent="GrandStudyRoom/Decor"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 3.72, 1.9, -6.35)
+mesh = SubResource("BoxMesh_50")
+metadata/pbr_slot = "curtain_taupe"
+[node name="Moonlight_1" type="SpotLight3D" parent="GrandStudyRoom"]
+transform = Transform3D(-0.949233733416937, 0.0, -0.31457164421375233, -0.11616175032752114, 0.9293223071402296, 0.35052317642690595, 0.29233844616161975, 0.3692696162041513, -0.8821440831543613, 2.85, 1.8, -6.3)
+light_color = Color(0.29411764705882354, 0.4549019607843137, 0.7215686274509804, 1.0)
+light_energy = 0.9
+spot_range = 12.0
+spot_angle = 40.0
+spot_attenuation = 1.2
+shadow_enabled = true
+groups = ["daynight_window"]
+[node name="FireplaceFire" type="Node3D" parent="GrandStudyRoom"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.15, -6.05)
+script = ExtResource("2")
+[node name="FireplaceInteractable" type="Area3D" parent="GrandStudyRoom"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, -6.05)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("3")
+anchor_id = "fireplace"
+label = "Somineyi Ac/Kapat"
+interact_type = "fireplace"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/FireplaceInteractable"]
+shape = SubResource("BoxShape3D_20")
+[node name="ChandFront" type="Node3D" parent="GrandStudyRoom"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 3.85, -0.55)
+[node name="Chain" type="MeshInstance3D" parent="GrandStudyRoom/ChandFront"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.9, 0.0)
+mesh = SubResource("CylinderMesh_1")
+metadata/pbr_slot = "brass_antique"
+[node name="Ring" type="MeshInstance3D" parent="GrandStudyRoom/ChandFront"]
+mesh = SubResource("TorusMesh_1")
+metadata/pbr_slot = "brass_antique"
+[node name="Bulb0" type="MeshInstance3D" parent="GrandStudyRoom/ChandFront"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.5, 0.08, 0.0)
+mesh = SubResource("SphereMesh_1")
+metadata/pbr_slot = "candle_bulb"
+[node name="Bulb1" type="MeshInstance3D" parent="GrandStudyRoom/ChandFront"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.25000000000000006, 0.08, 0.4330127018922193)
+mesh = SubResource("SphereMesh_2")
+metadata/pbr_slot = "candle_bulb"
+[node name="Bulb2" type="MeshInstance3D" parent="GrandStudyRoom/ChandFront"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -0.2499999999999999, 0.08, 0.43301270189221935)
+mesh = SubResource("SphereMesh_3")
+metadata/pbr_slot = "candle_bulb"
+[node name="Bulb3" type="MeshInstance3D" parent="GrandStudyRoom/ChandFront"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -0.5, 0.08, 6.123233995736766e-17)
+mesh = SubResource("SphereMesh_4")
+metadata/pbr_slot = "candle_bulb"
+[node name="Bulb4" type="MeshInstance3D" parent="GrandStudyRoom/ChandFront"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -0.2500000000000002, 0.08, -0.4330127018922192)
+mesh = SubResource("SphereMesh_5")
+metadata/pbr_slot = "candle_bulb"
+[node name="Bulb5" type="MeshInstance3D" parent="GrandStudyRoom/ChandFront"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.25000000000000006, 0.08, -0.4330127018922193)
+mesh = SubResource("SphereMesh_6")
+metadata/pbr_slot = "candle_bulb"
+[node name="Light" type="OmniLight3D" parent="GrandStudyRoom/ChandFront"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0)
+light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
+light_energy = 3.0
+omni_range = 10.0
+omni_attenuation = 1.8
+shadow_enabled = true
+[node name="ChandBack" type="Node3D" parent="GrandStudyRoom"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 3.85, -4.3)
+[node name="Chain" type="MeshInstance3D" parent="GrandStudyRoom/ChandBack"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.9, 0.0)
+mesh = SubResource("CylinderMesh_2")
+metadata/pbr_slot = "brass_antique"
+[node name="Ring" type="MeshInstance3D" parent="GrandStudyRoom/ChandBack"]
+mesh = SubResource("TorusMesh_2")
+metadata/pbr_slot = "brass_antique"
+[node name="Bulb0" type="MeshInstance3D" parent="GrandStudyRoom/ChandBack"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.5, 0.08, 0.0)
+mesh = SubResource("SphereMesh_7")
+metadata/pbr_slot = "candle_bulb"
+[node name="Bulb1" type="MeshInstance3D" parent="GrandStudyRoom/ChandBack"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.25000000000000006, 0.08, 0.4330127018922193)
+mesh = SubResource("SphereMesh_8")
+metadata/pbr_slot = "candle_bulb"
+[node name="Bulb2" type="MeshInstance3D" parent="GrandStudyRoom/ChandBack"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -0.2499999999999999, 0.08, 0.43301270189221935)
+mesh = SubResource("SphereMesh_9")
+metadata/pbr_slot = "candle_bulb"
+[node name="Bulb3" type="MeshInstance3D" parent="GrandStudyRoom/ChandBack"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -0.5, 0.08, 6.123233995736766e-17)
+mesh = SubResource("SphereMesh_10")
+metadata/pbr_slot = "candle_bulb"
+[node name="Bulb4" type="MeshInstance3D" parent="GrandStudyRoom/ChandBack"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -0.2500000000000002, 0.08, -0.4330127018922192)
+mesh = SubResource("SphereMesh_11")
+metadata/pbr_slot = "candle_bulb"
+[node name="Bulb5" type="MeshInstance3D" parent="GrandStudyRoom/ChandBack"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.25000000000000006, 0.08, -0.4330127018922193)
+mesh = SubResource("SphereMesh_12")
+metadata/pbr_slot = "candle_bulb"
+[node name="Light" type="OmniLight3D" parent="GrandStudyRoom/ChandBack"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0)
+light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
+light_energy = 2.6
+omni_range = 9.0
+omni_attenuation = 1.8
+shadow_enabled = false
+[node name="Sconce_-4.8_-3.15" type="OmniLight3D" parent="GrandStudyRoom"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -4.8, 1.95, -3.15)
+light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
+light_energy = 1.8
+omni_range = 4.5
+omni_attenuation = 1.8
+shadow_enabled = false
+[node name="Sconce_-4.8_-0.55" type="OmniLight3D" parent="GrandStudyRoom"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -4.8, 1.95, -0.55)
+light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
+light_energy = 1.8
+omni_range = 4.5
+omni_attenuation = 1.8
+shadow_enabled = false
+[node name="Sconce_-4.8_2.05" type="OmniLight3D" parent="GrandStudyRoom"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -4.8, 1.95, 2.05)
+light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
+light_energy = 1.8
+omni_range = 4.5
+omni_attenuation = 1.8
+shadow_enabled = false
+[node name="Sconce_4.8_-3.15" type="OmniLight3D" parent="GrandStudyRoom"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 4.8, 1.95, -3.15)
+light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
+light_energy = 1.8
+omni_range = 4.5
+omni_attenuation = 1.8
+shadow_enabled = false
+[node name="Sconce_4.8_-0.55" type="OmniLight3D" parent="GrandStudyRoom"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 4.8, 1.95, -0.55)
+light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
+light_energy = 1.8
+omni_range = 4.5
+omni_attenuation = 1.8
+shadow_enabled = false
+[node name="Sconce_4.8_2.05" type="OmniLight3D" parent="GrandStudyRoom"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 4.8, 1.95, 2.05)
+light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
+light_energy = 1.8
+omni_range = 4.5
+omni_attenuation = 1.8
+shadow_enabled = false
+[node name="ConsoleLamp" type="OmniLight3D" parent="GrandStudyRoom"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 3.95, 1.35, -5.85)
+light_color = Color(1.0, 0.7098039215686275, 0.3843137254901961, 1.0)
+light_energy = 2.4
+omni_range = 5.5
+omni_attenuation = 1.8
+shadow_enabled = true
+[node name="FurnitureSlots" type="Node3D" parent="GrandStudyRoom"]
+[node name="executive_desk" type="Marker3D" parent="GrandStudyRoom/FurnitureSlots"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -2.05, 0.0, 0.45)
+metadata/slot = "desk"
+metadata/target_size = Vector3(2.35, 0.78, 1.12)
+metadata/target_height = 0.0
+[node name="Pedestal" type="MeshInstance3D" parent="GrandStudyRoom/FurnitureSlots/executive_desk"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+mesh = SubResource("BoxMesh_51")
+metadata/pbr_slot = "pedestal_bronze"
+[node name="PendingLabel" type="Label3D" parent="GrandStudyRoom/FurnitureSlots/executive_desk"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
+text = "Model Bekleniyor: desk"
+font_size = 48
+pixel_size = 0.004
+modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
+outline_size = 6
+outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
+horizontal_alignment = 1
+[node name="PedestalBody" type="StaticBody3D" parent="GrandStudyRoom/FurnitureSlots/executive_desk"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/FurnitureSlots/executive_desk/PedestalBody"]
+shape = SubResource("BoxShape3D_21")
+[node name="Interactable" type="Area3D" parent="GrandStudyRoom/FurnitureSlots/executive_desk"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.6, 0.0)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("3")
+anchor_id = "executive_desk"
+label = "Calisma Merkezi"
+interact_type = "desk"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/FurnitureSlots/executive_desk/Interactable"]
+shape = SubResource("BoxShape3D_22")
+[node name="desk_chair" type="Marker3D" parent="GrandStudyRoom/FurnitureSlots"]
+transform = Transform3D(-0.9510565162951535, 0.0, -0.3090169943749475, 0.0, 1.0, 0.0, 0.3090169943749475, 0.0, -0.9510565162951535, -2.05, 0.0, -0.58)
+metadata/slot = "office_chair"
+metadata/target_size = Vector3(0.76, 1.16, 0.74)
+metadata/target_height = 0.0
+[node name="Pedestal" type="MeshInstance3D" parent="GrandStudyRoom/FurnitureSlots/desk_chair"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+mesh = SubResource("BoxMesh_52")
+metadata/pbr_slot = "pedestal_bronze"
+[node name="PendingLabel" type="Label3D" parent="GrandStudyRoom/FurnitureSlots/desk_chair"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
+text = "Model Bekleniyor: office_chair"
+font_size = 48
+pixel_size = 0.004
+modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
+outline_size = 6
+outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
+horizontal_alignment = 1
+[node name="PedestalBody" type="StaticBody3D" parent="GrandStudyRoom/FurnitureSlots/desk_chair"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/FurnitureSlots/desk_chair/PedestalBody"]
+shape = SubResource("BoxShape3D_23")
+[node name="left_back_credenza" type="Marker3D" parent="GrandStudyRoom/FurnitureSlots"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -3.05, 0.0, -3.45)
+metadata/slot = "credenza"
+metadata/target_size = Vector3(1.65, 0.76, 0.65)
+metadata/target_height = 0.0
+[node name="Pedestal" type="MeshInstance3D" parent="GrandStudyRoom/FurnitureSlots/left_back_credenza"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+mesh = SubResource("BoxMesh_53")
+metadata/pbr_slot = "pedestal_bronze"
+[node name="PendingLabel" type="Label3D" parent="GrandStudyRoom/FurnitureSlots/left_back_credenza"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
+text = "Model Bekleniyor: credenza"
+font_size = 48
+pixel_size = 0.004
+modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
+outline_size = 6
+outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
+horizontal_alignment = 1
+[node name="PedestalBody" type="StaticBody3D" parent="GrandStudyRoom/FurnitureSlots/left_back_credenza"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/FurnitureSlots/left_back_credenza/PedestalBody"]
+shape = SubResource("BoxShape3D_24")
+[node name="hearth_coffee_table" type="Marker3D" parent="GrandStudyRoom/FurnitureSlots"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, -4.35)
+metadata/slot = "coffee_table"
+metadata/target_size = Vector3(1.55, 0.45, 0.85)
+metadata/target_height = 0.0
+[node name="Pedestal" type="MeshInstance3D" parent="GrandStudyRoom/FurnitureSlots/hearth_coffee_table"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+mesh = SubResource("BoxMesh_54")
+metadata/pbr_slot = "pedestal_bronze"
+[node name="PendingLabel" type="Label3D" parent="GrandStudyRoom/FurnitureSlots/hearth_coffee_table"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
+text = "Model Bekleniyor: coffee_table"
+font_size = 48
+pixel_size = 0.004
+modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
+outline_size = 6
+outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
+horizontal_alignment = 1
+[node name="PedestalBody" type="StaticBody3D" parent="GrandStudyRoom/FurnitureSlots/hearth_coffee_table"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/FurnitureSlots/hearth_coffee_table/PedestalBody"]
+shape = SubResource("BoxShape3D_25")
+[node name="armchair_left" type="Marker3D" parent="GrandStudyRoom/FurnitureSlots"]
+transform = Transform3D(0.7880107536067219, 0.0, -0.6156614753256583, 0.0, 1.0, 0.0, 0.6156614753256583, 0.0, 0.7880107536067219, -1.75, 0.0, -4.75)
+metadata/slot = "armchair"
+metadata/target_size = Vector3(0.95, 0.88, 0.92)
+metadata/target_height = 0.0
+[node name="Pedestal" type="MeshInstance3D" parent="GrandStudyRoom/FurnitureSlots/armchair_left"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+mesh = SubResource("BoxMesh_55")
+metadata/pbr_slot = "pedestal_bronze"
+[node name="PendingLabel" type="Label3D" parent="GrandStudyRoom/FurnitureSlots/armchair_left"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
+text = "Model Bekleniyor: armchair"
+font_size = 48
+pixel_size = 0.004
+modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
+outline_size = 6
+outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
+horizontal_alignment = 1
+[node name="PedestalBody" type="StaticBody3D" parent="GrandStudyRoom/FurnitureSlots/armchair_left"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/FurnitureSlots/armchair_left/PedestalBody"]
+shape = SubResource("BoxShape3D_26")
+[node name="armchair_right" type="Marker3D" parent="GrandStudyRoom/FurnitureSlots"]
+transform = Transform3D(-0.5735764363510462, 0.0, 0.8191520442889917, 0.0, 1.0, 0.0, -0.8191520442889917, 0.0, -0.5735764363510462, 1.65, 0.0, -3.85)
+metadata/slot = "armchair"
+metadata/target_size = Vector3(1.05, 0.88, 0.96)
+metadata/target_height = 0.0
+[node name="Pedestal" type="MeshInstance3D" parent="GrandStudyRoom/FurnitureSlots/armchair_right"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+mesh = SubResource("BoxMesh_56")
+metadata/pbr_slot = "pedestal_bronze"
+[node name="PendingLabel" type="Label3D" parent="GrandStudyRoom/FurnitureSlots/armchair_right"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
+text = "Model Bekleniyor: armchair"
+font_size = 48
+pixel_size = 0.004
+modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
+outline_size = 6
+outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
+horizontal_alignment = 1
+[node name="PedestalBody" type="StaticBody3D" parent="GrandStudyRoom/FurnitureSlots/armchair_right"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/FurnitureSlots/armchair_right/PedestalBody"]
+shape = SubResource("BoxShape3D_27")
+[node name="chesterfield_sofa" type="Marker3D" parent="GrandStudyRoom/FurnitureSlots"]
+transform = Transform3D(6.123233995736766e-17, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 6.123233995736766e-17, -3.45, 0.0, 1.2)
+metadata/slot = "sofa"
+metadata/target_size = Vector3(2.4, 0.8, 0.98)
+metadata/target_height = 0.0
+[node name="Pedestal" type="MeshInstance3D" parent="GrandStudyRoom/FurnitureSlots/chesterfield_sofa"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+mesh = SubResource("BoxMesh_57")
+metadata/pbr_slot = "pedestal_bronze"
+[node name="PendingLabel" type="Label3D" parent="GrandStudyRoom/FurnitureSlots/chesterfield_sofa"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
+text = "Model Bekleniyor: sofa"
+font_size = 48
+pixel_size = 0.004
+modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
+outline_size = 6
+outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
+horizontal_alignment = 1
+[node name="PedestalBody" type="StaticBody3D" parent="GrandStudyRoom/FurnitureSlots/chesterfield_sofa"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/FurnitureSlots/chesterfield_sofa/PedestalBody"]
+shape = SubResource("BoxShape3D_28")
+[node name="leather_ottoman" type="Marker3D" parent="GrandStudyRoom/FurnitureSlots"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 2.45, 0.0, 3.05)
+metadata/slot = "ottoman"
+metadata/target_size = Vector3(0.95, 0.43, 0.95)
+metadata/target_height = 0.0
+[node name="Pedestal" type="MeshInstance3D" parent="GrandStudyRoom/FurnitureSlots/leather_ottoman"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+mesh = SubResource("BoxMesh_58")
+metadata/pbr_slot = "pedestal_bronze"
+[node name="PendingLabel" type="Label3D" parent="GrandStudyRoom/FurnitureSlots/leather_ottoman"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
+text = "Model Bekleniyor: ottoman"
+font_size = 48
+pixel_size = 0.004
+modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
+outline_size = 6
+outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
+horizontal_alignment = 1
+[node name="PedestalBody" type="StaticBody3D" parent="GrandStudyRoom/FurnitureSlots/leather_ottoman"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/FurnitureSlots/leather_ottoman/PedestalBody"]
+shape = SubResource("BoxShape3D_29")
+[node name="round_coffee_table" type="Marker3D" parent="GrandStudyRoom/FurnitureSlots"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 1.35, 0.0, 1.55)
+metadata/slot = "round_table"
+metadata/target_size = Vector3(1.16, 0.46, 1.16)
+metadata/target_height = 0.0
+[node name="Pedestal" type="MeshInstance3D" parent="GrandStudyRoom/FurnitureSlots/round_coffee_table"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+mesh = SubResource("BoxMesh_59")
+metadata/pbr_slot = "pedestal_bronze"
+[node name="PendingLabel" type="Label3D" parent="GrandStudyRoom/FurnitureSlots/round_coffee_table"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
+text = "Model Bekleniyor: round_table"
+font_size = 48
+pixel_size = 0.004
+modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
+outline_size = 6
+outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
+horizontal_alignment = 1
+[node name="PedestalBody" type="StaticBody3D" parent="GrandStudyRoom/FurnitureSlots/round_coffee_table"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/FurnitureSlots/round_coffee_table/PedestalBody"]
+shape = SubResource("BoxShape3D_30")
+[node name="round_end_table" type="Marker3D" parent="GrandStudyRoom/FurnitureSlots"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 2.95, 0.0, -1.35)
+metadata/slot = "end_table"
+metadata/target_size = Vector3(0.7, 0.64, 0.7)
+metadata/target_height = 0.0
+[node name="Pedestal" type="MeshInstance3D" parent="GrandStudyRoom/FurnitureSlots/round_end_table"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+mesh = SubResource("BoxMesh_60")
+metadata/pbr_slot = "pedestal_bronze"
+[node name="PendingLabel" type="Label3D" parent="GrandStudyRoom/FurnitureSlots/round_end_table"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
+text = "Model Bekleniyor: end_table"
+font_size = 48
+pixel_size = 0.004
+modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
+outline_size = 6
+outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
+horizontal_alignment = 1
+[node name="PedestalBody" type="StaticBody3D" parent="GrandStudyRoom/FurnitureSlots/round_end_table"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/FurnitureSlots/round_end_table/PedestalBody"]
+shape = SubResource("BoxShape3D_31")
+[node name="vintage_globe" type="Marker3D" parent="GrandStudyRoom/FurnitureSlots"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 3.85, 0.0, -0.55)
+metadata/slot = "globe"
+metadata/target_size = Vector3(0.0, 0.0, 0.0)
+metadata/target_height = 0.86
+[node name="Pedestal" type="MeshInstance3D" parent="GrandStudyRoom/FurnitureSlots/vintage_globe"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+mesh = SubResource("BoxMesh_61")
+metadata/pbr_slot = "pedestal_bronze"
+[node name="PendingLabel" type="Label3D" parent="GrandStudyRoom/FurnitureSlots/vintage_globe"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
+text = "Model Bekleniyor: globe"
+font_size = 48
+pixel_size = 0.004
+modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
+outline_size = 6
+outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
+horizontal_alignment = 1
+[node name="PedestalBody" type="StaticBody3D" parent="GrandStudyRoom/FurnitureSlots/vintage_globe"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/FurnitureSlots/vintage_globe/PedestalBody"]
+shape = SubResource("BoxShape3D_31")
+[node name="Interactable" type="Area3D" parent="GrandStudyRoom/FurnitureSlots/vintage_globe"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.6, 0.0)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("3")
+anchor_id = "vintage_globe"
+label = "Sultan Indeksi"
+interact_type = "globe"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/FurnitureSlots/vintage_globe/Interactable"]
+shape = SubResource("BoxShape3D_32")
+[node name="bookshelf_w_-4" type="Marker3D" parent="GrandStudyRoom/FurnitureSlots"]
+transform = Transform3D(6.123233995736766e-17, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 6.123233995736766e-17, -4.55, 0.0, -4.45)
+metadata/slot = "bookshelf"
+metadata/target_size = Vector3(0.6, 2.2, 2.0)
+metadata/target_height = 0.0
+[node name="Pedestal" type="MeshInstance3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_w_-4"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+mesh = SubResource("BoxMesh_62")
+metadata/pbr_slot = "pedestal_bronze"
+[node name="PendingLabel" type="Label3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_w_-4"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
+text = "Model Bekleniyor: bookshelf"
+font_size = 48
+pixel_size = 0.004
+modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
+outline_size = 6
+outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
+horizontal_alignment = 1
+[node name="PedestalBody" type="StaticBody3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_w_-4"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_w_-4/PedestalBody"]
+shape = SubResource("BoxShape3D_33")
+[node name="bookshelf_e_-4" type="Marker3D" parent="GrandStudyRoom/FurnitureSlots"]
+transform = Transform3D(6.123233995736766e-17, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 6.123233995736766e-17, 4.55, 0.0, -4.45)
+metadata/slot = "bookshelf"
+metadata/target_size = Vector3(0.6, 2.2, 2.0)
+metadata/target_height = 0.0
+[node name="Pedestal" type="MeshInstance3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_e_-4"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+mesh = SubResource("BoxMesh_63")
+metadata/pbr_slot = "pedestal_bronze"
+[node name="PendingLabel" type="Label3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_e_-4"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
+text = "Model Bekleniyor: bookshelf"
+font_size = 48
+pixel_size = 0.004
+modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
+outline_size = 6
+outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
+horizontal_alignment = 1
+[node name="PedestalBody" type="StaticBody3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_e_-4"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_e_-4/PedestalBody"]
+shape = SubResource("BoxShape3D_33")
+[node name="bookshelf_w_-1" type="Marker3D" parent="GrandStudyRoom/FurnitureSlots"]
+transform = Transform3D(6.123233995736766e-17, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 6.123233995736766e-17, -4.55, 0.0, -1.85)
+metadata/slot = "bookshelf"
+metadata/target_size = Vector3(0.6, 2.2, 2.0)
+metadata/target_height = 0.0
+[node name="Pedestal" type="MeshInstance3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_w_-1"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+mesh = SubResource("BoxMesh_64")
+metadata/pbr_slot = "pedestal_bronze"
+[node name="PendingLabel" type="Label3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_w_-1"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
+text = "Model Bekleniyor: bookshelf"
+font_size = 48
+pixel_size = 0.004
+modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
+outline_size = 6
+outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
+horizontal_alignment = 1
+[node name="PedestalBody" type="StaticBody3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_w_-1"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_w_-1/PedestalBody"]
+shape = SubResource("BoxShape3D_33")
+[node name="bookshelf_e_-1" type="Marker3D" parent="GrandStudyRoom/FurnitureSlots"]
+transform = Transform3D(6.123233995736766e-17, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 6.123233995736766e-17, 4.55, 0.0, -1.85)
+metadata/slot = "bookshelf"
+metadata/target_size = Vector3(0.6, 2.2, 2.0)
+metadata/target_height = 0.0
+[node name="Pedestal" type="MeshInstance3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_e_-1"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+mesh = SubResource("BoxMesh_65")
+metadata/pbr_slot = "pedestal_bronze"
+[node name="PendingLabel" type="Label3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_e_-1"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
+text = "Model Bekleniyor: bookshelf"
+font_size = 48
+pixel_size = 0.004
+modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
+outline_size = 6
+outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
+horizontal_alignment = 1
+[node name="PedestalBody" type="StaticBody3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_e_-1"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_e_-1/PedestalBody"]
+shape = SubResource("BoxShape3D_33")
+[node name="display_niche_L2" type="Marker3D" parent="GrandStudyRoom/FurnitureSlots"]
+transform = Transform3D(6.123233995736766e-17, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 6.123233995736766e-17, -4.55, 0.0, 0.75)
+metadata/slot = "bookshelf"
+metadata/target_size = Vector3(0.6, 2.2, 2.0)
+metadata/target_height = 0.0
+[node name="Pedestal" type="MeshInstance3D" parent="GrandStudyRoom/FurnitureSlots/display_niche_L2"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+mesh = SubResource("BoxMesh_66")
+metadata/pbr_slot = "pedestal_bronze"
+[node name="PendingLabel" type="Label3D" parent="GrandStudyRoom/FurnitureSlots/display_niche_L2"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
+text = "Model Bekleniyor: bookshelf"
+font_size = 48
+pixel_size = 0.004
+modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
+outline_size = 6
+outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
+horizontal_alignment = 1
+[node name="PedestalBody" type="StaticBody3D" parent="GrandStudyRoom/FurnitureSlots/display_niche_L2"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/FurnitureSlots/display_niche_L2/PedestalBody"]
+shape = SubResource("BoxShape3D_33")
+[node name="Interactable" type="Area3D" parent="GrandStudyRoom/FurnitureSlots/display_niche_L2"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.6, 0.0)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("3")
+anchor_id = "study_niche_L2"
+label = "Loci Noktasi"
+interact_type = "loci"
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/FurnitureSlots/display_niche_L2/Interactable"]
+shape = SubResource("BoxShape3D_34")
+[node name="bookshelf_e_0" type="Marker3D" parent="GrandStudyRoom/FurnitureSlots"]
+transform = Transform3D(6.123233995736766e-17, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 6.123233995736766e-17, 4.55, 0.0, 0.75)
+metadata/slot = "bookshelf"
+metadata/target_size = Vector3(0.6, 2.2, 2.0)
+metadata/target_height = 0.0
+[node name="Pedestal" type="MeshInstance3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_e_0"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+mesh = SubResource("BoxMesh_67")
+metadata/pbr_slot = "pedestal_bronze"
+[node name="PendingLabel" type="Label3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_e_0"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
+text = "Model Bekleniyor: bookshelf"
+font_size = 48
+pixel_size = 0.004
+modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
+outline_size = 6
+outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
+horizontal_alignment = 1
+[node name="PedestalBody" type="StaticBody3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_e_0"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_e_0/PedestalBody"]
+shape = SubResource("BoxShape3D_33")
+[node name="bookshelf_w_3" type="Marker3D" parent="GrandStudyRoom/FurnitureSlots"]
+transform = Transform3D(6.123233995736766e-17, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 6.123233995736766e-17, -4.55, 0.0, 3.35)
+metadata/slot = "bookshelf"
+metadata/target_size = Vector3(0.6, 2.2, 2.0)
+metadata/target_height = 0.0
+[node name="Pedestal" type="MeshInstance3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_w_3"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+mesh = SubResource("BoxMesh_68")
+metadata/pbr_slot = "pedestal_bronze"
+[node name="PendingLabel" type="Label3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_w_3"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
+text = "Model Bekleniyor: bookshelf"
+font_size = 48
+pixel_size = 0.004
+modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
+outline_size = 6
+outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
+horizontal_alignment = 1
+[node name="PedestalBody" type="StaticBody3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_w_3"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_w_3/PedestalBody"]
+shape = SubResource("BoxShape3D_33")
+[node name="bookshelf_e_3" type="Marker3D" parent="GrandStudyRoom/FurnitureSlots"]
+transform = Transform3D(6.123233995736766e-17, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 6.123233995736766e-17, 4.55, 0.0, 3.35)
+metadata/slot = "bookshelf"
+metadata/target_size = Vector3(0.6, 2.2, 2.0)
+metadata/target_height = 0.0
+[node name="Pedestal" type="MeshInstance3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_e_3"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+mesh = SubResource("BoxMesh_69")
+metadata/pbr_slot = "pedestal_bronze"
+[node name="PendingLabel" type="Label3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_e_3"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
+text = "Model Bekleniyor: bookshelf"
+font_size = 48
+pixel_size = 0.004
+modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
+outline_size = 6
+outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
+horizontal_alignment = 1
+[node name="PedestalBody" type="StaticBody3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_e_3"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_e_3/PedestalBody"]
+shape = SubResource("BoxShape3D_33")
+[node name="bookshelf_s_l" type="Marker3D" parent="GrandStudyRoom/FurnitureSlots"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -3.05, 0.0, 6.05)
+metadata/slot = "bookshelf"
+metadata/target_size = Vector3(2.0, 2.2, 0.6)
+metadata/target_height = 0.0
+[node name="Pedestal" type="MeshInstance3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_s_l"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+mesh = SubResource("BoxMesh_70")
+metadata/pbr_slot = "pedestal_bronze"
+[node name="PendingLabel" type="Label3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_s_l"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
+text = "Model Bekleniyor: bookshelf"
+font_size = 48
+pixel_size = 0.004
+modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
+outline_size = 6
+outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
+horizontal_alignment = 1
+[node name="PedestalBody" type="StaticBody3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_s_l"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_s_l/PedestalBody"]
+shape = SubResource("BoxShape3D_35")
+[node name="bookshelf_s_r" type="Marker3D" parent="GrandStudyRoom/FurnitureSlots"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 3.05, 0.0, 6.05)
+metadata/slot = "bookshelf"
+metadata/target_size = Vector3(2.0, 2.2, 0.6)
+metadata/target_height = 0.0
+[node name="Pedestal" type="MeshInstance3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_s_r"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+mesh = SubResource("BoxMesh_71")
+metadata/pbr_slot = "pedestal_bronze"
+[node name="PendingLabel" type="Label3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_s_r"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
+text = "Model Bekleniyor: bookshelf"
+font_size = 48
+pixel_size = 0.004
+modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
+outline_size = 6
+outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
+horizontal_alignment = 1
+[node name="PedestalBody" type="StaticBody3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_s_r"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/FurnitureSlots/bookshelf_s_r/PedestalBody"]
+shape = SubResource("BoxShape3D_35")
+[node name="right_console" type="Marker3D" parent="GrandStudyRoom/FurnitureSlots"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 3.95, 0.0, -5.85)
+metadata/slot = "console"
+metadata/target_size = Vector3(0.88, 0.84, 0.44)
+metadata/target_height = 0.0
+[node name="Pedestal" type="MeshInstance3D" parent="GrandStudyRoom/FurnitureSlots/right_console"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+mesh = SubResource("BoxMesh_72")
+metadata/pbr_slot = "pedestal_bronze"
+[node name="PendingLabel" type="Label3D" parent="GrandStudyRoom/FurnitureSlots/right_console"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
+text = "Model Bekleniyor: console"
+font_size = 48
+pixel_size = 0.004
+modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
+outline_size = 6
+outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
+horizontal_alignment = 1
+[node name="PedestalBody" type="StaticBody3D" parent="GrandStudyRoom/FurnitureSlots/right_console"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
+collision_layer = 1
+collision_mask = 0
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/FurnitureSlots/right_console/PedestalBody"]
+shape = SubResource("BoxShape3D_36")
+[node name="SpawnPoint" type="Marker3D" parent="GrandStudyRoom"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.35, 0.0, 4.15)
+[node name="SouthDoorArea" type="Area3D" parent="GrandStudyRoom"]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.6, 6.42)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+monitorable = true
+script = ExtResource("3")
+anchor_id = "south_door"
+label = "Sultan Koridoru"
+interact_type = "door"
+collision_mask = 4
+[node name="Shape" type="CollisionShape3D" parent="GrandStudyRoom/SouthDoorArea"]
+shape = SubResource("BoxShape3D_37")
