@@ -7,6 +7,49 @@ class_name ModelLoader
 ## Her modele Layer 1 StaticBody3D + CollisionShape3D ekler.
 ## Model yoksa/bozuksa null doner (cagiran kaide/marker kullanir).
 
+const SHOW_PLACEHOLDER_LABELS: bool = false
+
+
+static func create_placeholder_label(slot: String) -> Label3D:
+	if not SHOW_PLACEHOLDER_LABELS:
+		return null
+	var label: Label3D = Label3D.new()
+	label.name = "PendingLabel"
+	label.text = "Model Bekleniyor: " + slot
+	label.scale = Vector3.ONE
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.pixel_size = 0.002
+	label.font_size = 24
+	label.fixed_size = false
+	label.no_depth_test = false
+	label.double_sided = false
+	return label
+
+
+static func placeholder_material(slot: String) -> StandardMaterial3D:
+	var lower_slot: String = slot.to_lower()
+	var material: StandardMaterial3D = StandardMaterial3D.new()
+	material.roughness = 0.72
+	material.metallic = 0.0
+	if lower_slot.contains("sofa") or lower_slot.contains("armchair") or lower_slot.contains("office_chair"):
+		material.albedo_color = Color(0.36, 0.23, 0.16)
+		material.roughness = 0.75
+	elif lower_slot.contains("pedestal") or lower_slot.contains("nisan_kutusu") or lower_slot.contains("nişan_kutusu"):
+		material.albedo_color = Color(0.32, 0.28, 0.24)
+		material.roughness = 0.58
+		material.metallic = 0.15
+	elif lower_slot.contains("globe") or lower_slot.contains("lamp") or lower_slot.contains("vase") or lower_slot.contains("clock"):
+		material.albedo_color = Color(0.55, 0.43, 0.22)
+		material.roughness = 0.45
+		material.metallic = 0.4
+	elif lower_slot.contains("desk") or lower_slot.contains("bookshelf") or lower_slot.contains("round_table") or lower_slot.contains("coffee_table") or lower_slot.contains("end_table") or lower_slot.contains("credenza") or lower_slot.contains("table") or lower_slot.contains("chair"):
+		material.albedo_color = Color(0.32, 0.22, 0.15)
+		material.roughness = 0.72
+	else:
+		material.albedo_color = Color(0.35, 0.32, 0.29)
+	return material
+
+
 static func load_model(path: String, target_size: Vector3, target_height: float, front_yaw_deg: float, slot: String = "") -> Node3D:
 	if path == "":
 		return null
@@ -113,8 +156,7 @@ static func _ensure_materials(node: Node, slot: String) -> void:
 		if mi.get_surface_override_material(0) != null:
 			has_mat = true
 		if not has_mat:
-			var fallback_slot := slot if slot != "" else "pedestal_bronze"
-			mi.material_override = MaterialLibrary.get_material(fallback_slot)
+			mi.material_override = placeholder_material(slot)
 	for c in node.get_children():
 		_ensure_materials(c, slot)
 

@@ -234,8 +234,8 @@ class Scene:
         return "\n".join(lines) + "\n"
 
 
-def environment_props():
-    return [
+def environment_props(corridor=False):
+    props = [
         ("background_mode", "1"),
         ("background_color", col("#0A0E18")),
         ("ambient_light_source", "2"),
@@ -251,19 +251,23 @@ def environment_props():
         ("ssil_enabled", "true"),
         ("sdfgi_enabled", "true"),
         ("glow_enabled", "true"),
-        ("glow_intensity", f(0.42)),
-        ("glow_bloom", f(0.08)),
-        ("glow_hdr_threshold", f(1.15)),
+        ("glow_intensity", f(0.30)),
+        ("glow_bloom", f(0.04)),
+        ("glow_hdr_threshold", f(1.35)),
         ("glow_blend_mode", "0"),
         ("adjustment_enabled", "true"),
         ("adjustment_contrast", f(1.07)),
         ("adjustment_saturation", f(1.08)),
         ("adjustment_brightness", f(1.0)),
     ]
+    if corridor:
+        props[3] = ("ambient_light_color", "Color(0.55, 0.48, 0.4, 1.0)")
+        props[4] = ("ambient_light_energy", f(0.48))
+    return props
 
 
-def add_environment(scene, parent=".", name="WorldEnvironment"):
-    env = scene.sub_resource("Environment", environment_props(), "Environment")
+def add_environment(scene, parent=".", name="WorldEnvironment", corridor=False):
+    env = scene.sub_resource("Environment", environment_props(corridor), "Environment")
     scene.node(name, "WorldEnvironment", parent, [("environment", 'SubResource("%s")' % env)])
 
 
@@ -370,7 +374,6 @@ def add_slot(scene, parent, name, pos, rot_y_deg, slot, size, height, anchor, la
     base = "%s/%s" % (parent, name)
     ped_size = (size[0] if size[0] > 0 else 0.7, ped_h, size[2] if size[2] > 0 else 0.7)
     add_box(scene, base, "Pedestal", ped_size, (0, ped_h / 2.0, 0), "pedestal_bronze")
-    add_label3d(scene, base, "PendingLabel", "Model Bekleniyor: " + slot, (0, 1.0, 0), font_size=48, pixel=0.004)
     # Kaide carpisma (Layer 1).
     shape = scene.box_shape(ped_size)
     scene.node("PedestalBody", "StaticBody3D", base, [
@@ -675,9 +678,9 @@ def build_study():
                    meta=[("pbr_slot", tscn_str("candle_bulb"))])
         add_omni(s, C, "Light", (0, 0, 0), "#FFA84E", energy, rng, shadow)
     # Aplikler + konsol lambasi.
-    for sx in (-4.80, 4.80):
+    for sx in (-4.45, 4.45):
         for z in (-3.15, -0.55, 2.05):
-            add_omni(s, "GrandStudyRoom", "Sconce_%s_%s" % (sx, z), (sx, 1.95, z), "#FFA84E", 1.8, 4.5, False)
+            add_omni(s, "GrandStudyRoom", "Sconce_%s_%s" % (sx, z), (sx, 1.95, z), "#FFA84E", 1.6, 10.0, False, 1.3)
     add_omni(s, "GrandStudyRoom", "ConsoleLamp", (3.95, 1.35, -5.85), "#FFB562", 2.4, 5.5, True)
     # Mobilya slotlari.
     s.node("FurnitureSlots", "Node3D", "GrandStudyRoom", [])
@@ -720,7 +723,7 @@ def build_corridor(sultans):
     setup_script = s.ext_resource("Script", "res://scripts/rooms/CorridorSetup.gd")
     inter_script = s.ext_resource("Script", "res://scripts/interactables/Interactable.gd")
     s.node("SultanCorridor", "Node3D", None, [("script", 'ExtResource("%s")' % setup_script)])
-    add_environment(s)
+    add_environment(s, corridor=True)
     add_probe(s, "SultanCorridor", (0, 2.5, -60), (6, 5, 80), name="ReflectionProbeA")
     add_probe(s, "SultanCorridor", (0, 2.5, -150), (6, 5, 80), name="ReflectionProbeB")
     s.node("SafetyFloor", "StaticBody3D", "SultanCorridor", [("collision_layer", "1"), ("collision_mask", "0")])
@@ -826,17 +829,69 @@ def build_corridor(sultans):
                             ("RightLamp", (right_x, 1.15, zc + 0.5))):
             sph = s.sub_resource("SphereMesh", [("radius", f(0.06)), ("height", f(0.12)), ("material", 'SubResource("%s")' % s.mat("pedestal_bronze"))], "SphereMesh")
             s.node(lname, "MeshInstance3D", N, [("transform", tr(lpos)), ("mesh", 'SubResource("%s")' % sph)])
-        add_omni(s, N, "NicheLight", (6.2 * sgn, 4.2, zc), "#FFA84E", 2.0, 8.0, False)
+        add_omni(s, N, "NicheLight", (8.2 * sgn, 2.0, zc), (1.0, 0.80, 0.56), 2.1, 7.2, False, 1.25)
     # Koridor isiklari.
     s.node("CorridorLights", "Node3D", "SultanCorridor", [])
     li = 0
     for z in range(0, 245, 20):
         add_omni(s, "SultanCorridor/CorridorLights", "CorridorLight_%d" % li, (0, 4.6, -float(z) - 10.0),
-                 "#FFA84E", 2.0, 8.0, li % 3 == 0)
+                 (1.0, 0.78, 0.52), 3.0, 13.5, li % 3 == 0, 1.25)
         li += 1
     s.node("SpawnPoint", "Marker3D", "SultanCorridor", [("transform", tr((0, 0.0, 2.5)))])
     add_door_area(s, "SultanCorridor", "NorthDoorArea", (0, 1.6, 4.8), "north_door", "Calisma Odasi", inter_script)
     return s
+
+
+def _placeholder_category(slot):
+    lower = slot.lower()
+    if any(term in lower for term in ("sofa", "armchair", "office_chair")):
+        return "upholstery", "#5C3B29", 0.75, 0.0
+    if any(term in lower for term in ("pedestal", "nisan_kutusu", "nişan_kutusu")):
+        return "stone", "#52473D", 0.58, 0.15
+    if any(term in lower for term in ("globe", "lamp", "vase", "clock")):
+        return "brass", "#8C6E38", 0.45, 0.4
+    if any(term in lower for term in ("desk", "bookshelf", "round_table", "coffee_table", "end_table", "credenza", "table", "chair")):
+        return "wood", "#523825", 0.72, 0.0
+    return "neutral", "#59524A", 0.72, 0.0
+
+
+def _finalize_placeholder_materials(scene):
+    materials = {}
+    for index, node in enumerate(scene.nodes):
+        name, node_type, parent, props, meta, instance = node
+        if name != "Pedestal" or node_type != "MeshInstance3D":
+            continue
+        marker = next((entry for entry in scene.nodes
+                       if entry[0] == parent.rsplit("/", 1)[-1]
+                       and entry[2] == parent.rsplit("/", 1)[0]), None)
+        if marker is None:
+            continue
+        slot_value = next((value for key, value in marker[4] if key == "slot"), '""')
+        slot = slot_value[1:-1] if len(slot_value) >= 2 else ""
+        category, color, roughness, metallic = _placeholder_category(slot)
+        if category not in materials:
+            material = scene.sub_resource("StandardMaterial3D", [
+                ("albedo_color", col(color)),
+                ("roughness", f(roughness)),
+                ("metallic", f(metallic)),
+            ], "StandardMaterial3D")
+            materials[category] = material
+        props.append(("material_override", 'SubResource("%s")' % materials[category]))
+        meta = [(key, value) for key, value in meta if key != "pbr_slot"]
+        scene.nodes[index] = (name, node_type, parent, props, meta, instance)
+    if scene.name == "GrandStudyRoom":
+        canvas_material = scene.sub_resource("StandardMaterial3D", [
+            ("albedo_color", "Color(0.18, 0.14, 0.11, 1.0)"),
+            ("roughness", f(0.88)),
+            ("metallic", f(0.0)),
+            ("emission_enabled", "false"),
+        ], "StandardMaterial3D")
+        for index, node in enumerate(scene.nodes):
+            name, node_type, parent, props, meta, instance = node
+            if name == "PaintingCanvas" and node_type == "MeshInstance3D":
+                props.append(("material_override", 'SubResource("%s")' % canvas_material))
+                meta = [(key, value) for key, value in meta if key != "pbr_slot"]
+                scene.nodes[index] = (name, node_type, parent, props, meta, instance)
 
 
 def main():
@@ -850,6 +905,9 @@ def main():
         "GrandStudyRoom.tscn": build_study(),
         "SultanCorridor.tscn": build_corridor(sultans),
     }
+    for scene in scenes.values():
+        if scene.name in ("GrandStudyRoom", "SultanCorridor"):
+            _finalize_placeholder_materials(scene)
     for fname, scene in scenes.items():
         path = os.path.join(SCENES, fname)
         with open(path, "w", encoding="utf-8") as fh:

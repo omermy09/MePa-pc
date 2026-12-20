@@ -104,9 +104,6 @@ func _setup_exhibit(niche: Node3D, loci_id: String, slot_node_name: String) -> v
 	var pedestal := marker.get_node_or_null("Pedestal")
 	if pedestal != null:
 		(pedestal as Node3D).visible = false
-	var label := marker.get_node_or_null("PendingLabel")
-	if label != null:
-		(label as Node3D).visible = false
 
 
 func _register_lamp(niche: Node3D, lamp_name: String, loci_id: String) -> void:

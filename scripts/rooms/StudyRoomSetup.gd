@@ -2,8 +2,8 @@ extends Node3D
 ## StudyRoomSetup (GrandStudyRoom kok)
 ##
 ## Mimari/Isik/carpisma .tscn icindedir (kalici). Bu script yalnizca
-## kullanici .glb modellerini slotlara yerlestirir; model yoksa kaide +
-## "Model Bekleniyor" etiketi gorunur kalir (Roblox obje YOK).
+## kullanici .glb modellerini slotlara yerlestirir; model yoksa sicak tonlu
+## kaide sessiz placeholder olarak kalir.
 
 @onready var slots_root: Node3D = $FurnitureSlots
 
@@ -37,6 +37,3 @@ func _populate(marker: Marker3D) -> void:
 	var pedestal := marker.get_node_or_null("Pedestal")
 	if pedestal != null:
 		(pedestal as Node3D).visible = false
-	var label := marker.get_node_or_null("PendingLabel")
-	if label != null:
-		(label as Node3D).visible = false

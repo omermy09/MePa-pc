@@ -1,4 +1,4 @@
-[gd_scene load_steps=153 format=3]
+[gd_scene load_steps=158 format=3]
 [ext_resource type="Script" path="res://scripts/rooms/StudyRoomSetup.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/vfx/FireplaceFire.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/interactables/Interactable.gd" id="3"]
@@ -18,9 +18,9 @@ ssao_power = 1.5
 ssil_enabled = true
 sdfgi_enabled = true
 glow_enabled = true
-glow_intensity = 0.42
-glow_bloom = 0.08
-glow_hdr_threshold = 1.15
+glow_intensity = 0.3
+glow_bloom = 0.04
+glow_hdr_threshold = 1.35
 glow_blend_mode = 0
 adjustment_enabled = true
 adjustment_contrast = 1.07
@@ -488,6 +488,27 @@ material = SubResource("StandardMaterial3D_15")
 size = Vector3(0.88, 0.5, 0.44)
 [sub_resource type="BoxShape3D" id="BoxShape3D_37"]
 size = Vector3(2.2, 3.2, 1.0)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_16"]
+albedo_color = Color(0.3215686274509804, 0.2196078431372549, 0.1450980392156863, 1.0)
+roughness = 0.72
+metallic = 0.0
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_17"]
+albedo_color = Color(0.3607843137254902, 0.23137254901960785, 0.1607843137254902, 1.0)
+roughness = 0.75
+metallic = 0.0
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_18"]
+albedo_color = Color(0.34901960784313724, 0.3215686274509804, 0.2901960784313726, 1.0)
+roughness = 0.72
+metallic = 0.0
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_19"]
+albedo_color = Color(0.5490196078431373, 0.43137254901960786, 0.2196078431372549, 1.0)
+roughness = 0.45
+metallic = 0.4
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_20"]
+albedo_color = Color(0.18, 0.14, 0.11, 1.0)
+roughness = 0.88
+metallic = 0.0
+emission_enabled = false
 [node name="GrandStudyRoom" type="Node3D"]
 script = ExtResource("1")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
@@ -823,7 +844,7 @@ metadata/pbr_slot = "gilt_frame"
 [node name="PaintingCanvas" type="MeshInstance3D" parent="Architecture"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2.48, -5.47)
 mesh = SubResource("QuadMesh_1")
-metadata/pbr_slot = "parchment"
+material_override = SubResource("StandardMaterial3D_20")
 [node name="Decor" type="Node3D" parent="."]
 [node name="Rug" type="MeshInstance3D" parent="Decor"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.01, 0.0)
@@ -1026,47 +1047,47 @@ light_energy = 2.6
 omni_range = 9.0
 omni_attenuation = 1.8
 shadow_enabled = false
-[node name="Sconce_-4.8_-3.15" type="OmniLight3D" parent="."]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -4.8, 1.95, -3.15)
+[node name="Sconce_-4.45_-3.15" type="OmniLight3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -4.45, 1.95, -3.15)
 light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 1.8
-omni_range = 4.5
-omni_attenuation = 1.8
+light_energy = 1.6
+omni_range = 10.0
+omni_attenuation = 1.3
 shadow_enabled = false
-[node name="Sconce_-4.8_-0.55" type="OmniLight3D" parent="."]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -4.8, 1.95, -0.55)
+[node name="Sconce_-4.45_-0.55" type="OmniLight3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -4.45, 1.95, -0.55)
 light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 1.8
-omni_range = 4.5
-omni_attenuation = 1.8
+light_energy = 1.6
+omni_range = 10.0
+omni_attenuation = 1.3
 shadow_enabled = false
-[node name="Sconce_-4.8_2.05" type="OmniLight3D" parent="."]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -4.8, 1.95, 2.05)
+[node name="Sconce_-4.45_2.05" type="OmniLight3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -4.45, 1.95, 2.05)
 light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 1.8
-omni_range = 4.5
-omni_attenuation = 1.8
+light_energy = 1.6
+omni_range = 10.0
+omni_attenuation = 1.3
 shadow_enabled = false
-[node name="Sconce_4.8_-3.15" type="OmniLight3D" parent="."]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 4.8, 1.95, -3.15)
+[node name="Sconce_4.45_-3.15" type="OmniLight3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 4.45, 1.95, -3.15)
 light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 1.8
-omni_range = 4.5
-omni_attenuation = 1.8
+light_energy = 1.6
+omni_range = 10.0
+omni_attenuation = 1.3
 shadow_enabled = false
-[node name="Sconce_4.8_-0.55" type="OmniLight3D" parent="."]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 4.8, 1.95, -0.55)
+[node name="Sconce_4.45_-0.55" type="OmniLight3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 4.45, 1.95, -0.55)
 light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 1.8
-omni_range = 4.5
-omni_attenuation = 1.8
+light_energy = 1.6
+omni_range = 10.0
+omni_attenuation = 1.3
 shadow_enabled = false
-[node name="Sconce_4.8_2.05" type="OmniLight3D" parent="."]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 4.8, 1.95, 2.05)
+[node name="Sconce_4.45_2.05" type="OmniLight3D" parent="."]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 4.45, 1.95, 2.05)
 light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 1.8
-omni_range = 4.5
-omni_attenuation = 1.8
+light_energy = 1.6
+omni_range = 10.0
+omni_attenuation = 1.3
 shadow_enabled = false
 [node name="ConsoleLamp" type="OmniLight3D" parent="."]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 3.95, 1.35, -5.85)
@@ -1084,16 +1105,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="FurnitureSlots/executive_desk"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 mesh = SubResource("BoxMesh_51")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="FurnitureSlots/executive_desk"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: desk"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_16")
 [node name="PedestalBody" type="StaticBody3D" parent="FurnitureSlots/executive_desk"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 collision_layer = 1
@@ -1120,16 +1132,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="FurnitureSlots/desk_chair"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 mesh = SubResource("BoxMesh_52")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="FurnitureSlots/desk_chair"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: office_chair"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_17")
 [node name="PedestalBody" type="StaticBody3D" parent="FurnitureSlots/desk_chair"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 collision_layer = 1
@@ -1144,16 +1147,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="FurnitureSlots/left_back_credenza"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 mesh = SubResource("BoxMesh_53")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="FurnitureSlots/left_back_credenza"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: credenza"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_16")
 [node name="PedestalBody" type="StaticBody3D" parent="FurnitureSlots/left_back_credenza"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 collision_layer = 1
@@ -1168,16 +1162,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="FurnitureSlots/hearth_coffee_table"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 mesh = SubResource("BoxMesh_54")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="FurnitureSlots/hearth_coffee_table"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: coffee_table"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_16")
 [node name="PedestalBody" type="StaticBody3D" parent="FurnitureSlots/hearth_coffee_table"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 collision_layer = 1
@@ -1192,16 +1177,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="FurnitureSlots/armchair_left"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 mesh = SubResource("BoxMesh_55")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="FurnitureSlots/armchair_left"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: armchair"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_17")
 [node name="PedestalBody" type="StaticBody3D" parent="FurnitureSlots/armchair_left"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 collision_layer = 1
@@ -1216,16 +1192,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="FurnitureSlots/armchair_right"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 mesh = SubResource("BoxMesh_56")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="FurnitureSlots/armchair_right"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: armchair"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_17")
 [node name="PedestalBody" type="StaticBody3D" parent="FurnitureSlots/armchair_right"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 collision_layer = 1
@@ -1240,16 +1207,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="FurnitureSlots/chesterfield_sofa"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 mesh = SubResource("BoxMesh_57")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="FurnitureSlots/chesterfield_sofa"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: sofa"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_17")
 [node name="PedestalBody" type="StaticBody3D" parent="FurnitureSlots/chesterfield_sofa"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 collision_layer = 1
@@ -1264,16 +1222,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="FurnitureSlots/leather_ottoman"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 mesh = SubResource("BoxMesh_58")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="FurnitureSlots/leather_ottoman"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: ottoman"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_18")
 [node name="PedestalBody" type="StaticBody3D" parent="FurnitureSlots/leather_ottoman"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 collision_layer = 1
@@ -1288,16 +1237,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="FurnitureSlots/round_coffee_table"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 mesh = SubResource("BoxMesh_59")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="FurnitureSlots/round_coffee_table"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: round_table"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_16")
 [node name="PedestalBody" type="StaticBody3D" parent="FurnitureSlots/round_coffee_table"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 collision_layer = 1
@@ -1312,16 +1252,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="FurnitureSlots/round_end_table"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 mesh = SubResource("BoxMesh_60")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="FurnitureSlots/round_end_table"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: end_table"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_16")
 [node name="PedestalBody" type="StaticBody3D" parent="FurnitureSlots/round_end_table"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 collision_layer = 1
@@ -1336,16 +1267,7 @@ metadata/target_height = 0.86
 [node name="Pedestal" type="MeshInstance3D" parent="FurnitureSlots/vintage_globe"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 mesh = SubResource("BoxMesh_61")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="FurnitureSlots/vintage_globe"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: globe"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_19")
 [node name="PedestalBody" type="StaticBody3D" parent="FurnitureSlots/vintage_globe"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 collision_layer = 1
@@ -1372,16 +1294,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="FurnitureSlots/bookshelf_w_-4"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 mesh = SubResource("BoxMesh_62")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="FurnitureSlots/bookshelf_w_-4"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: bookshelf"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_16")
 [node name="PedestalBody" type="StaticBody3D" parent="FurnitureSlots/bookshelf_w_-4"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 collision_layer = 1
@@ -1396,16 +1309,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="FurnitureSlots/bookshelf_e_-4"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 mesh = SubResource("BoxMesh_63")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="FurnitureSlots/bookshelf_e_-4"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: bookshelf"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_16")
 [node name="PedestalBody" type="StaticBody3D" parent="FurnitureSlots/bookshelf_e_-4"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 collision_layer = 1
@@ -1420,16 +1324,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="FurnitureSlots/bookshelf_w_-1"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 mesh = SubResource("BoxMesh_64")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="FurnitureSlots/bookshelf_w_-1"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: bookshelf"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_16")
 [node name="PedestalBody" type="StaticBody3D" parent="FurnitureSlots/bookshelf_w_-1"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 collision_layer = 1
@@ -1444,16 +1339,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="FurnitureSlots/bookshelf_e_-1"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 mesh = SubResource("BoxMesh_65")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="FurnitureSlots/bookshelf_e_-1"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: bookshelf"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_16")
 [node name="PedestalBody" type="StaticBody3D" parent="FurnitureSlots/bookshelf_e_-1"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 collision_layer = 1
@@ -1468,16 +1354,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="FurnitureSlots/display_niche_L2"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 mesh = SubResource("BoxMesh_66")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="FurnitureSlots/display_niche_L2"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: bookshelf"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_16")
 [node name="PedestalBody" type="StaticBody3D" parent="FurnitureSlots/display_niche_L2"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 collision_layer = 1
@@ -1504,16 +1381,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="FurnitureSlots/bookshelf_e_0"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 mesh = SubResource("BoxMesh_67")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="FurnitureSlots/bookshelf_e_0"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: bookshelf"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_16")
 [node name="PedestalBody" type="StaticBody3D" parent="FurnitureSlots/bookshelf_e_0"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 collision_layer = 1
@@ -1528,16 +1396,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="FurnitureSlots/bookshelf_w_3"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 mesh = SubResource("BoxMesh_68")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="FurnitureSlots/bookshelf_w_3"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: bookshelf"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_16")
 [node name="PedestalBody" type="StaticBody3D" parent="FurnitureSlots/bookshelf_w_3"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 collision_layer = 1
@@ -1552,16 +1411,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="FurnitureSlots/bookshelf_e_3"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 mesh = SubResource("BoxMesh_69")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="FurnitureSlots/bookshelf_e_3"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: bookshelf"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_16")
 [node name="PedestalBody" type="StaticBody3D" parent="FurnitureSlots/bookshelf_e_3"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 collision_layer = 1
@@ -1576,16 +1426,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="FurnitureSlots/bookshelf_s_l"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 mesh = SubResource("BoxMesh_70")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="FurnitureSlots/bookshelf_s_l"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: bookshelf"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_16")
 [node name="PedestalBody" type="StaticBody3D" parent="FurnitureSlots/bookshelf_s_l"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 collision_layer = 1
@@ -1600,16 +1441,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="FurnitureSlots/bookshelf_s_r"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 mesh = SubResource("BoxMesh_71")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="FurnitureSlots/bookshelf_s_r"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: bookshelf"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_16")
 [node name="PedestalBody" type="StaticBody3D" parent="FurnitureSlots/bookshelf_s_r"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 collision_layer = 1
@@ -1624,16 +1456,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="FurnitureSlots/right_console"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 mesh = SubResource("BoxMesh_72")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="FurnitureSlots/right_console"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: console"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_18")
 [node name="PedestalBody" type="StaticBody3D" parent="FurnitureSlots/right_console"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.25, 0.0)
 collision_layer = 1
