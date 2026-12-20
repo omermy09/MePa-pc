@@ -130,21 +130,23 @@ func _mesh(parent: Node, name: String, size: Vector3, pos: Vector3, mat: Materia
 	box.size = size
 	box.material = mat
 	mi.mesh = box
-	mi.set_meta("pbr_slot", _slot_of(mat))
+	var material_slot: String = _slot_of(mat)
+	if not material_slot.is_empty():
+		mi.set_meta("pbr_slot", material_slot)
 	mi.position = pos
 	mi.rotation = rot
 	parent.add_child(mi)
 	return mi
 
 
-func _omni(parent: Node, name: String, pos: Vector3, color: Color, energy: float, rng: float, shadow: bool) -> OmniLight3D:
+func _omni(parent: Node, name: String, pos: Vector3, color: Color, energy: float, rng: float, shadow: bool, attenuation: float = 1.8) -> OmniLight3D:
 	var l := OmniLight3D.new()
 	l.name = name
 	l.position = pos
 	l.light_color = color
 	l.light_energy = energy
 	l.omni_range = rng
-	l.omni_attenuation = 1.8
+	l.omni_attenuation = attenuation
 	l.shadow_enabled = shadow
 	parent.add_child(l)
 	return l
@@ -167,9 +169,9 @@ func _environment() -> Environment:
 	env.ssil_enabled = true
 	env.sdfgi_enabled = true
 	env.glow_enabled = true
-	env.glow_intensity = 0.42
-	env.glow_bloom = 0.08
-	env.glow_hdr_threshold = 1.15
+	env.glow_intensity = 0.30
+	env.glow_bloom = 0.04
+	env.glow_hdr_threshold = 1.35
 	env.glow_blend_mode = Environment.GLOW_BLEND_MODE_ADDITIVE
 	env.adjustment_enabled = true
 	env.adjustment_contrast = 1.07
@@ -188,8 +190,8 @@ func _slot(parent: Node, name: String, pos: Vector3, rot_y: float, slot: String,
 	marker.set_meta("target_height", height)
 	parent.add_child(marker)
 	var ped_h := 0.5
-	var ped := _mesh(marker, "Pedestal", Vector3(size.x, ped_h, size.z), Vector3(0, ped_h * 0.5, 0), _mat(Color("#4A4038"), 0.45, 0.6))
-	ped.set_meta("pbr_slot", "pedestal_bronze")
+	var ped_material: StandardMaterial3D = ModelLoader.placeholder_material(slot)
+	_mesh(marker, "Pedestal", Vector3(size.x, ped_h, size.z), Vector3(0, ped_h * 0.5, 0), ped_material)
 	var ped_body := StaticBody3D.new()
 	ped_body.name = "PedestalBody"
 	ped_body.collision_layer = 1
@@ -201,16 +203,14 @@ func _slot(parent: Node, name: String, pos: Vector3, rot_y: float, slot: String,
 	ped_cs.shape = ped_shape
 	ped_body.add_child(ped_cs)
 	marker.add_child(ped_body)
-	var lbl := Label3D.new()
-	lbl.name = "PendingLabel"
-	lbl.text = "Model Bekleniyor: " + slot
-	lbl.position = Vector3(0, 1.0, 0)
-	lbl.font_size = 48
-	lbl.pixel_size = 0.004
-	lbl.modulate = Color("#E8DCC8")
-	lbl.outline_size = 8
-	lbl.outline_modulate = Color("#000000")
-	marker.add_child(lbl)
+	if ModelLoader.SHOW_PLACEHOLDER_LABELS:
+		var lbl: Label3D = ModelLoader.create_placeholder_label(slot)
+		if lbl != null:
+			lbl.position = Vector3(0.0, 1.0, 0.0)
+			lbl.modulate = Color("#E8DCC8")
+			lbl.outline_size = 4
+			lbl.outline_modulate = Color("#000000")
+			marker.add_child(lbl)
 	if anchor != "":
 		var area := Area3D.new()
 		area.name = "Interactable"
@@ -325,7 +325,9 @@ func _build_study_room() -> void:
 	canvas.name = "PaintingCanvas"
 	var cq := QuadMesh.new()
 	cq.size = Vector2(1.02, 0.78)
-	cq.material = _mat(Color("#D8C9A8"), 0.85)
+	var canvas_material: StandardMaterial3D = _mat(Color(0.18, 0.14, 0.11), 0.88, 0.0)
+	canvas_material.emission_enabled = false
+	cq.material = canvas_material
 	canvas.mesh = cq
 	canvas.position = Vector3(0, 2.48, -5.47)
 	arch.add_child(canvas)
@@ -370,9 +372,9 @@ func _build_study_room() -> void:
 	# Avizeler + aplikler + masa lambasi.
 	_build_chandelier(root, "ChandFront", Vector3(0, 3.85, -0.55), 3.0, 10.0, true)
 	_build_chandelier(root, "ChandBack", Vector3(0, 3.85, -4.30), 2.6, 9.0, false)
-	for sx in [-4.80, 4.80]:
+	for sx in [-4.45, 4.45]:
 		for z in [-3.15, -0.55, 2.05]:
-			_omni(root, "Sconce", Vector3(sx, 1.95, z), Color("#FFA84E"), 1.8, 4.5, false)
+			_omni(root, "Sconce", Vector3(sx, 1.95, z), Color("#FFA84E"), 1.6, 10.0, false, 1.3)
 	_omni(root, "ConsoleLamp", Vector3(3.95, 1.35, -5.85), Color("#FFB562"), 2.4, 5.5, true)
 	# Mobilya slotlari.
 	var slots := Node3D.new()
@@ -541,7 +543,10 @@ func _build_corridor() -> void:
 	root.name = "SultanCorridor"
 	root.set_script(load("res://scripts/rooms/CorridorSetup.gd"))
 	var we := WorldEnvironment.new()
-	we.environment = _environment()
+	var corridor_environment: Environment = _environment()
+	corridor_environment.ambient_light_color = Color(0.55, 0.48, 0.40)
+	corridor_environment.ambient_light_energy = 0.48
+	we.environment = corridor_environment
 	root.add_child(we)
 	for pz in [-60.0, -150.0]:
 		var probe := ReflectionProbe.new()
@@ -606,7 +611,7 @@ func _build_corridor() -> void:
 	root.add_child(lights)
 	var li := 0
 	for z in range(0, 245, 20):
-		_omni(lights, "CorridorLight_%d" % li, Vector3(0, 4.6, -float(z) - 10.0), Color("#FFA84E"), 2.0, 8.0, li % 3 == 0)
+		_omni(lights, "CorridorLight_%d" % li, Vector3(0, 4.6, -float(z) - 10.0), Color(1.0, 0.78, 0.52), 3.0, 13.5, li % 3 == 0, 1.25)
 		li += 1
 	# Spawn + donus kapisi.
 	var spawn := Marker3D.new()
@@ -758,7 +763,7 @@ func _build_niche(root: Node, arch: Node, sultan: Dictionary) -> void:
 	_lamp(niche, "LeftLamp", Vector3(left_x, 1.15, zc + 0.5))
 	_lamp(niche, "RightLamp", Vector3(right_x, 1.15, zc + 0.5))
 	# Odacik isigi (gölgesiz yardimci).
-	_omni(niche, "NicheLight", Vector3(6.2 * sgn, 4.2, zc), Color("#FFA84E"), 2.0, 8.0, false)
+	_omni(niche, "NicheLight", Vector3(8.2 * sgn, 2.0, zc), Color(1.0, 0.80, 0.56), 2.1, 7.2, false, 1.25)
 
 
 func _lamp(parent: Node, name: String, pos: Vector3) -> void:

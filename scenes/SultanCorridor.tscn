@@ -1,12 +1,12 @@
-[gd_scene load_steps=561 format=3]
+[gd_scene load_steps=563 format=3]
 [ext_resource type="Script" path="res://scripts/rooms/CorridorSetup.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/interactables/Interactable.gd" id="2"]
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
 background_color = Color(0.0392156862745098, 0.054901960784313725, 0.09411764705882353, 1.0)
 ambient_light_source = 2
-ambient_light_color = Color(0.09411764705882353, 0.10980392156862745, 0.1568627450980392, 1.0)
-ambient_light_energy = 0.32
+ambient_light_color = Color(0.55, 0.48, 0.4, 1.0)
+ambient_light_energy = 0.48
 tonemap_mode = 3
 tonemap_exposure = 1.12
 tonemap_white = 5.5
@@ -17,9 +17,9 @@ ssao_power = 1.5
 ssil_enabled = true
 sdfgi_enabled = true
 glow_enabled = true
-glow_intensity = 0.42
-glow_bloom = 0.08
-glow_hdr_threshold = 1.15
+glow_intensity = 0.3
+glow_bloom = 0.04
+glow_hdr_threshold = 1.35
 glow_blend_mode = 0
 adjustment_enabled = true
 adjustment_contrast = 1.07
@@ -1816,6 +1816,14 @@ height = 0.12
 material = SubResource("StandardMaterial3D_9")
 [sub_resource type="BoxShape3D" id="BoxShape3D_21"]
 size = Vector3(2.2, 3.2, 1.0)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_14"]
+albedo_color = Color(0.34901960784313724, 0.3215686274509804, 0.2901960784313726, 1.0)
+roughness = 0.72
+metallic = 0.0
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_15"]
+albedo_color = Color(0.3215686274509804, 0.2784313725490196, 0.23921568627450981, 1.0)
+roughness = 0.58
+metallic = 0.15
 [node name="SultanCorridor" type="Node3D"]
 script = ExtResource("1")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
@@ -2732,16 +2740,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche01/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_96")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche01/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: kilic_kalkan_migfer"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche01/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -2768,16 +2767,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche01/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_97")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche01/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: nisan_kutusu"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_15")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche01/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -2806,11 +2796,11 @@ mesh = SubResource("SphereMesh_2")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 1.15, -2.9)
 mesh = SubResource("SphereMesh_3")
 [node name="NicheLight" type="OmniLight3D" parent="Niche01"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -6.2, 4.2, -3.4)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 2.0, -3.4)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_02" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.375, 2.5, -10.2)
@@ -2896,16 +2886,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche02/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_104")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche02/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: kilic_kalkan_migfer"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche02/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -2932,16 +2913,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche02/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_105")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche02/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: ferman_rahlesi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche02/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -2970,11 +2942,11 @@ mesh = SubResource("SphereMesh_5")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 1.15, -9.7)
 mesh = SubResource("SphereMesh_6")
 [node name="NicheLight" type="OmniLight3D" parent="Niche02"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.2, 4.2, -10.2)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 2.0, -10.2)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_03" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -9.375, 2.5, -17.0)
@@ -3060,16 +3032,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche03/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_112")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche03/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: kilic_kalkan_migfer"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche03/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -3096,16 +3059,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche03/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_113")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche03/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: hilafet_sancagi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche03/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -3134,11 +3088,11 @@ mesh = SubResource("SphereMesh_8")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 1.15, -16.5)
 mesh = SubResource("SphereMesh_9")
 [node name="NicheLight" type="OmniLight3D" parent="Niche03"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -6.2, 4.2, -17.0)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 2.0, -17.0)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_04" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.375, 2.5, -23.799999999999997)
@@ -3224,16 +3178,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche04/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_120")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche04/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: sahi_topu"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche04/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -3260,16 +3205,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche04/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_121")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche04/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: fetih_haritasi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche04/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -3298,11 +3234,11 @@ mesh = SubResource("SphereMesh_11")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 1.15, -23.299999999999997)
 mesh = SubResource("SphereMesh_12")
 [node name="NicheLight" type="OmniLight3D" parent="Niche04"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.2, 4.2, -23.799999999999997)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 2.0, -23.799999999999997)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_05" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -9.375, 2.5, -30.599999999999998)
@@ -3388,16 +3324,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche05/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_128")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche05/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: ferman_rahlesi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche05/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -3424,16 +3351,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche05/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_129")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche05/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: hat_levhasi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche05/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -3462,11 +3380,11 @@ mesh = SubResource("SphereMesh_14")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 1.15, -30.099999999999998)
 mesh = SubResource("SphereMesh_15")
 [node name="NicheLight" type="OmniLight3D" parent="Niche05"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -6.2, 4.2, -30.599999999999998)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 2.0, -30.599999999999998)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_06" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.375, 2.5, -37.4)
@@ -3552,16 +3470,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche06/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_136")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche06/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: hat_levhasi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche06/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -3588,16 +3497,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche06/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_137")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche06/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: ferman_rahlesi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche06/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -3626,11 +3526,11 @@ mesh = SubResource("SphereMesh_17")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 1.15, -36.9)
 mesh = SubResource("SphereMesh_18")
 [node name="NicheLight" type="OmniLight3D" parent="Niche06"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.2, 4.2, -37.4)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 2.0, -37.4)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_07" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -9.375, 2.5, -44.199999999999996)
@@ -3716,16 +3616,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche07/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_144")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche07/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: fetih_haritasi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche07/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -3752,16 +3643,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche07/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_145")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche07/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: sahi_topu"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche07/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -3790,11 +3672,11 @@ mesh = SubResource("SphereMesh_20")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 1.15, -43.699999999999996)
 mesh = SubResource("SphereMesh_21")
 [node name="NicheLight" type="OmniLight3D" parent="Niche07"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -6.2, 4.2, -44.199999999999996)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 2.0, -44.199999999999996)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_08" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.375, 2.5, -51.0)
@@ -3880,16 +3762,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche08/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_152")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche08/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: divit_takimi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche08/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -3916,16 +3789,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche08/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_153")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche08/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: hat_levhasi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche08/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -3954,11 +3818,11 @@ mesh = SubResource("SphereMesh_23")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 1.15, -50.5)
 mesh = SubResource("SphereMesh_24")
 [node name="NicheLight" type="OmniLight3D" parent="Niche08"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.2, 4.2, -51.0)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 2.0, -51.0)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_09" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -9.375, 2.5, -57.8)
@@ -4044,16 +3908,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche09/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_160")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche09/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: hilafet_sancagi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche09/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -4080,16 +3935,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche09/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_161")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche09/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: kilic_kalkan_migfer"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche09/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -4118,11 +3964,11 @@ mesh = SubResource("SphereMesh_26")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 1.15, -57.3)
 mesh = SubResource("SphereMesh_27")
 [node name="NicheLight" type="OmniLight3D" parent="Niche09"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -6.2, 4.2, -57.8)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 2.0, -57.8)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_10" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.375, 2.5, -64.6)
@@ -4208,16 +4054,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche10/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_168")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche10/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: kadirga_maketi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche10/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -4244,16 +4081,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche10/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_169")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche10/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: ferman_rahlesi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche10/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -4282,11 +4110,11 @@ mesh = SubResource("SphereMesh_29")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 1.15, -64.1)
 mesh = SubResource("SphereMesh_30")
 [node name="NicheLight" type="OmniLight3D" parent="Niche10"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.2, 4.2, -64.6)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 2.0, -64.6)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_11" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -9.375, 2.5, -71.4)
@@ -4372,16 +4200,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche11/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_176")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche11/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: kadirga_maketi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche11/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -4408,16 +4227,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche11/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_177")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche11/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: iznik_cini_panosu"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche11/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -4446,11 +4256,11 @@ mesh = SubResource("SphereMesh_32")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 1.15, -70.9)
 mesh = SubResource("SphereMesh_33")
 [node name="NicheLight" type="OmniLight3D" parent="Niche11"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -6.2, 4.2, -71.4)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 2.0, -71.4)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_12" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.375, 2.5, -78.2)
@@ -4536,16 +4346,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche12/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_184")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche12/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: iznik_cini_panosu"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche12/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -4572,16 +4373,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche12/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_185")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche12/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: hat_levhasi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche12/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -4610,11 +4402,11 @@ mesh = SubResource("SphereMesh_35")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 1.15, -77.7)
 mesh = SubResource("SphereMesh_36")
 [node name="NicheLight" type="OmniLight3D" parent="Niche12"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.2, 4.2, -78.2)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 2.0, -78.2)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_13" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -9.375, 2.5, -85.0)
@@ -4700,16 +4492,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche13/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_192")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche13/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: ferman_rahlesi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche13/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -4736,16 +4519,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche13/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_193")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche13/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: divit_takimi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche13/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -4774,11 +4548,11 @@ mesh = SubResource("SphereMesh_38")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 1.15, -84.5)
 mesh = SubResource("SphereMesh_39")
 [node name="NicheLight" type="OmniLight3D" parent="Niche13"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -6.2, 4.2, -85.0)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 2.0, -85.0)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_14" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.375, 2.5, -91.8)
@@ -4864,16 +4638,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche14/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_200")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche14/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: kulliye_kubbe_maketi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche14/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -4900,16 +4665,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche14/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_201")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche14/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: hat_levhasi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche14/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -4938,11 +4694,11 @@ mesh = SubResource("SphereMesh_41")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 1.15, -91.3)
 mesh = SubResource("SphereMesh_42")
 [node name="NicheLight" type="OmniLight3D" parent="Niche14"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.2, 4.2, -91.8)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 2.0, -91.8)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_15" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -9.375, 2.5, -98.60000000000001)
@@ -5028,16 +4784,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche15/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_208")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche15/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: ferman_rahlesi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche15/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -5064,16 +4811,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche15/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_209")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche15/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: nisan_kutusu"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_15")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche15/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -5102,11 +4840,11 @@ mesh = SubResource("SphereMesh_44")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 1.15, -98.10000000000001)
 mesh = SubResource("SphereMesh_45")
 [node name="NicheLight" type="OmniLight3D" parent="Niche15"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -6.2, 4.2, -98.60000000000001)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 2.0, -98.60000000000001)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_16" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.375, 2.5, -105.4)
@@ -5192,16 +4930,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche16/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_216")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche16/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: kilic_kalkan_migfer"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche16/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -5228,16 +4957,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche16/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_217")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche16/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: ferman_rahlesi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche16/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -5266,11 +4986,11 @@ mesh = SubResource("SphereMesh_47")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 1.15, -104.9)
 mesh = SubResource("SphereMesh_48")
 [node name="NicheLight" type="OmniLight3D" parent="Niche16"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.2, 4.2, -105.4)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 2.0, -105.4)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_17" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -9.375, 2.5, -112.2)
@@ -5356,16 +5076,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche17/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_224")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche17/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: kilic_kalkan_migfer"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche17/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -5392,16 +5103,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche17/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_225")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche17/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: sahi_topu"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche17/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -5430,11 +5132,11 @@ mesh = SubResource("SphereMesh_50")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 1.15, -111.7)
 mesh = SubResource("SphereMesh_51")
 [node name="NicheLight" type="OmniLight3D" parent="Niche17"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -6.2, 4.2, -112.2)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 2.0, -112.2)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_18" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.375, 2.5, -119.0)
@@ -5520,16 +5222,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche18/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_232")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche18/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: divit_takimi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche18/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -5556,16 +5249,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche18/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_233")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche18/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: ferman_rahlesi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche18/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -5594,11 +5278,11 @@ mesh = SubResource("SphereMesh_53")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 1.15, -118.5)
 mesh = SubResource("SphereMesh_54")
 [node name="NicheLight" type="OmniLight3D" parent="Niche18"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.2, 4.2, -119.0)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 2.0, -119.0)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_19" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -9.375, 2.5, -125.8)
@@ -5684,16 +5368,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche19/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_240")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche19/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: kadirga_maketi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche19/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -5720,16 +5395,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche19/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_241")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche19/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: kilic_kalkan_migfer"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche19/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -5758,11 +5424,11 @@ mesh = SubResource("SphereMesh_56")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 1.15, -125.3)
 mesh = SubResource("SphereMesh_57")
 [node name="NicheLight" type="OmniLight3D" parent="Niche19"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -6.2, 4.2, -125.8)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 2.0, -125.8)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_20" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.375, 2.5, -132.6)
@@ -5848,16 +5514,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche20/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_248")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche20/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: ferman_rahlesi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche20/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -5884,16 +5541,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche20/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_249")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche20/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: hilafet_sancagi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche20/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -5922,11 +5570,11 @@ mesh = SubResource("SphereMesh_59")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 1.15, -132.1)
 mesh = SubResource("SphereMesh_60")
 [node name="NicheLight" type="OmniLight3D" parent="Niche20"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.2, 4.2, -132.6)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 2.0, -132.6)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_21" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -9.375, 2.5, -139.4)
@@ -6012,16 +5660,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche21/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_256")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche21/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: ferman_rahlesi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche21/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -6048,16 +5687,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche21/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_257")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche21/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: divit_takimi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche21/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -6086,11 +5716,11 @@ mesh = SubResource("SphereMesh_62")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 1.15, -138.9)
 mesh = SubResource("SphereMesh_63")
 [node name="NicheLight" type="OmniLight3D" parent="Niche21"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -6.2, 4.2, -139.4)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 2.0, -139.4)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_22" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.375, 2.5, -146.2)
@@ -6176,16 +5806,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche22/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_264")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche22/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: sahi_topu"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche22/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -6212,16 +5833,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche22/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_265")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche22/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: fetih_haritasi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche22/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -6250,11 +5862,11 @@ mesh = SubResource("SphereMesh_65")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 1.15, -145.7)
 mesh = SubResource("SphereMesh_66")
 [node name="NicheLight" type="OmniLight3D" parent="Niche22"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.2, 4.2, -146.2)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 2.0, -146.2)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_23" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -9.375, 2.5, -153.0)
@@ -6340,16 +5952,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche23/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_272")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche23/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: iznik_cini_panosu"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche23/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -6376,16 +5979,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche23/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_273")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche23/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: kulliye_kubbe_maketi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche23/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -6414,11 +6008,11 @@ mesh = SubResource("SphereMesh_68")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 1.15, -152.5)
 mesh = SubResource("SphereMesh_69")
 [node name="NicheLight" type="OmniLight3D" parent="Niche23"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -6.2, 4.2, -153.0)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 2.0, -153.0)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_24" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.375, 2.5, -159.8)
@@ -6504,16 +6098,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche24/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_280")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche24/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: kulliye_kubbe_maketi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche24/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -6540,16 +6125,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche24/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_281")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche24/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: hat_levhasi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche24/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -6578,11 +6154,11 @@ mesh = SubResource("SphereMesh_71")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 1.15, -159.3)
 mesh = SubResource("SphereMesh_72")
 [node name="NicheLight" type="OmniLight3D" parent="Niche24"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.2, 4.2, -159.8)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 2.0, -159.8)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_25" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -9.375, 2.5, -166.6)
@@ -6668,16 +6244,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche25/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_288")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche25/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: sahi_topu"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche25/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -6704,16 +6271,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche25/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_289")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche25/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: kilic_kalkan_migfer"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche25/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -6742,11 +6300,11 @@ mesh = SubResource("SphereMesh_74")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 1.15, -166.1)
 mesh = SubResource("SphereMesh_75")
 [node name="NicheLight" type="OmniLight3D" parent="Niche25"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -6.2, 4.2, -166.6)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 2.0, -166.6)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_26" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.375, 2.5, -173.4)
@@ -6832,16 +6390,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche26/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_296")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche26/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: kulliye_kubbe_maketi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche26/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -6868,16 +6417,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche26/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_297")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche26/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: usturlap"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche26/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -6906,11 +6446,11 @@ mesh = SubResource("SphereMesh_77")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 1.15, -172.9)
 mesh = SubResource("SphereMesh_78")
 [node name="NicheLight" type="OmniLight3D" parent="Niche26"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.2, 4.2, -173.4)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 2.0, -173.4)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_27" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -9.375, 2.5, -180.2)
@@ -6996,16 +6536,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche27/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_304")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche27/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: usturlap"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche27/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -7032,16 +6563,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche27/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_305")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche27/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: dunya_kuresi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche27/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -7070,11 +6592,11 @@ mesh = SubResource("SphereMesh_80")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 1.15, -179.7)
 mesh = SubResource("SphereMesh_81")
 [node name="NicheLight" type="OmniLight3D" parent="Niche27"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -6.2, 4.2, -180.2)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 2.0, -180.2)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_28" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.375, 2.5, -187.0)
@@ -7160,16 +6682,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche28/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_312")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche28/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: matbaa_baski"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche28/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -7196,16 +6709,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche28/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_313")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche28/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: usturlap"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche28/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -7234,11 +6738,11 @@ mesh = SubResource("SphereMesh_83")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 1.15, -186.5)
 mesh = SubResource("SphereMesh_84")
 [node name="NicheLight" type="OmniLight3D" parent="Niche28"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.2, 4.2, -187.0)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 2.0, -187.0)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_29" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -9.375, 2.5, -193.8)
@@ -7324,16 +6828,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche29/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_320")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche29/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: ferman_rahlesi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche29/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -7360,16 +6855,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche29/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_321")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche29/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: nisan_kutusu"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_15")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche29/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -7398,11 +6884,11 @@ mesh = SubResource("SphereMesh_86")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 1.15, -193.3)
 mesh = SubResource("SphereMesh_87")
 [node name="NicheLight" type="OmniLight3D" parent="Niche29"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -6.2, 4.2, -193.8)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 2.0, -193.8)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_30" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.375, 2.5, -200.6)
@@ -7488,16 +6974,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche30/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_328")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche30/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: matbaa_baski"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche30/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -7524,16 +7001,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche30/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_329")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche30/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: nisan_kutusu"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_15")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche30/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -7562,11 +7030,11 @@ mesh = SubResource("SphereMesh_89")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 1.15, -200.1)
 mesh = SubResource("SphereMesh_90")
 [node name="NicheLight" type="OmniLight3D" parent="Niche30"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.2, 4.2, -200.6)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 2.0, -200.6)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_31" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -9.375, 2.5, -207.4)
@@ -7652,16 +7120,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche31/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_336")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche31/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: dunya_kuresi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche31/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -7688,16 +7147,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche31/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_337")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche31/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: iznik_cini_panosu"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche31/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -7726,11 +7176,11 @@ mesh = SubResource("SphereMesh_92")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 1.15, -206.9)
 mesh = SubResource("SphereMesh_93")
 [node name="NicheLight" type="OmniLight3D" parent="Niche31"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -6.2, 4.2, -207.4)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 2.0, -207.4)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_32" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.375, 2.5, -214.2)
@@ -7816,16 +7266,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche32/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_344")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche32/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: kadirga_maketi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche32/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -7852,16 +7293,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche32/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_345")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche32/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: dunya_kuresi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche32/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -7890,11 +7322,11 @@ mesh = SubResource("SphereMesh_95")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 1.15, -213.7)
 mesh = SubResource("SphereMesh_96")
 [node name="NicheLight" type="OmniLight3D" parent="Niche32"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.2, 4.2, -214.2)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 2.0, -214.2)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_33" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -9.375, 2.5, -221.0)
@@ -7980,16 +7412,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche33/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_352")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche33/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: ferman_rahlesi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche33/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -8016,16 +7439,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche33/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_353")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche33/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: hat_levhasi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche33/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -8054,11 +7468,11 @@ mesh = SubResource("SphereMesh_98")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 1.15, -220.5)
 mesh = SubResource("SphereMesh_99")
 [node name="NicheLight" type="OmniLight3D" parent="Niche33"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -6.2, 4.2, -221.0)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 2.0, -221.0)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_34" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.375, 2.5, -227.8)
@@ -8144,16 +7558,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche34/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_360")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche34/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: matbaa_baski"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche34/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -8180,16 +7585,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche34/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_361")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche34/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: ferman_rahlesi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche34/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -8218,11 +7614,11 @@ mesh = SubResource("SphereMesh_101")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 1.15, -227.3)
 mesh = SubResource("SphereMesh_102")
 [node name="NicheLight" type="OmniLight3D" parent="Niche34"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.2, 4.2, -227.8)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 2.0, -227.8)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_35" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -9.375, 2.5, -234.6)
@@ -8308,16 +7704,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche35/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_368")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche35/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: ferman_rahlesi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche35/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -8344,16 +7731,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche35/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_369")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche35/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: nisan_kutusu"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_15")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche35/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -8382,11 +7760,11 @@ mesh = SubResource("SphereMesh_104")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 1.15, -234.1)
 mesh = SubResource("SphereMesh_105")
 [node name="NicheLight" type="OmniLight3D" parent="Niche35"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -6.2, 4.2, -234.6)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, -8.2, 2.0, -234.6)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="NicheBack_36" type="StaticBody3D" parent="Walls"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 9.375, 2.5, -241.4)
@@ -8472,16 +7850,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche36/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_376")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche36/LeftSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: hilafet_sancagi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche36/LeftSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -8508,16 +7877,7 @@ metadata/target_height = 0.0
 [node name="Pedestal" type="MeshInstance3D" parent="Niche36/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 mesh = SubResource("BoxMesh_377")
-metadata/pbr_slot = "pedestal_bronze"
-[node name="PendingLabel" type="Label3D" parent="Niche36/RightSlot"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0)
-text = "Model Bekleniyor: ferman_rahlesi"
-font_size = 48
-pixel_size = 0.004
-modulate = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
-outline_size = 6
-outline_modulate = Color(0.0, 0.0, 0.0, 1.0)
-horizontal_alignment = 1
+material_override = SubResource("StandardMaterial3D_14")
 [node name="PedestalBody" type="StaticBody3D" parent="Niche36/RightSlot"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0)
 collision_layer = 1
@@ -8546,103 +7906,103 @@ mesh = SubResource("SphereMesh_107")
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 1.15, -240.9)
 mesh = SubResource("SphereMesh_108")
 [node name="NicheLight" type="OmniLight3D" parent="Niche36"]
-transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.2, 4.2, -241.4)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.2, 2.0, -241.4)
+light_color = Color(1.0, 0.8, 0.56, 1.0)
+light_energy = 2.1
+omni_range = 7.2
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="CorridorLights" type="Node3D" parent="."]
 [node name="CorridorLight_0" type="OmniLight3D" parent="CorridorLights"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 4.6, -10.0)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+light_color = Color(1.0, 0.78, 0.52, 1.0)
+light_energy = 3.0
+omni_range = 13.5
+omni_attenuation = 1.25
 shadow_enabled = true
 [node name="CorridorLight_1" type="OmniLight3D" parent="CorridorLights"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 4.6, -30.0)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+light_color = Color(1.0, 0.78, 0.52, 1.0)
+light_energy = 3.0
+omni_range = 13.5
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="CorridorLight_2" type="OmniLight3D" parent="CorridorLights"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 4.6, -50.0)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+light_color = Color(1.0, 0.78, 0.52, 1.0)
+light_energy = 3.0
+omni_range = 13.5
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="CorridorLight_3" type="OmniLight3D" parent="CorridorLights"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 4.6, -70.0)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+light_color = Color(1.0, 0.78, 0.52, 1.0)
+light_energy = 3.0
+omni_range = 13.5
+omni_attenuation = 1.25
 shadow_enabled = true
 [node name="CorridorLight_4" type="OmniLight3D" parent="CorridorLights"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 4.6, -90.0)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+light_color = Color(1.0, 0.78, 0.52, 1.0)
+light_energy = 3.0
+omni_range = 13.5
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="CorridorLight_5" type="OmniLight3D" parent="CorridorLights"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 4.6, -110.0)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+light_color = Color(1.0, 0.78, 0.52, 1.0)
+light_energy = 3.0
+omni_range = 13.5
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="CorridorLight_6" type="OmniLight3D" parent="CorridorLights"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 4.6, -130.0)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+light_color = Color(1.0, 0.78, 0.52, 1.0)
+light_energy = 3.0
+omni_range = 13.5
+omni_attenuation = 1.25
 shadow_enabled = true
 [node name="CorridorLight_7" type="OmniLight3D" parent="CorridorLights"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 4.6, -150.0)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+light_color = Color(1.0, 0.78, 0.52, 1.0)
+light_energy = 3.0
+omni_range = 13.5
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="CorridorLight_8" type="OmniLight3D" parent="CorridorLights"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 4.6, -170.0)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+light_color = Color(1.0, 0.78, 0.52, 1.0)
+light_energy = 3.0
+omni_range = 13.5
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="CorridorLight_9" type="OmniLight3D" parent="CorridorLights"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 4.6, -190.0)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+light_color = Color(1.0, 0.78, 0.52, 1.0)
+light_energy = 3.0
+omni_range = 13.5
+omni_attenuation = 1.25
 shadow_enabled = true
 [node name="CorridorLight_10" type="OmniLight3D" parent="CorridorLights"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 4.6, -210.0)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+light_color = Color(1.0, 0.78, 0.52, 1.0)
+light_energy = 3.0
+omni_range = 13.5
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="CorridorLight_11" type="OmniLight3D" parent="CorridorLights"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 4.6, -230.0)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+light_color = Color(1.0, 0.78, 0.52, 1.0)
+light_energy = 3.0
+omni_range = 13.5
+omni_attenuation = 1.25
 shadow_enabled = false
 [node name="CorridorLight_12" type="OmniLight3D" parent="CorridorLights"]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 4.6, -250.0)
-light_color = Color(1.0, 0.6588235294117647, 0.3058823529411765, 1.0)
-light_energy = 2.0
-omni_range = 8.0
-omni_attenuation = 1.8
+light_color = Color(1.0, 0.78, 0.52, 1.0)
+light_energy = 3.0
+omni_range = 13.5
+omni_attenuation = 1.25
 shadow_enabled = true
 [node name="SpawnPoint" type="Marker3D" parent="."]
 transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 2.5)
