@@ -14,3 +14,10 @@ Thumbs.db
 # Python tooling
 __pycache__/
 *.pyc
+
+# CC0 Poly Haven indirmeleri (buyuk ikili varliklar) - commit edilmez
+assets/library/models/
+assets/library/hdri/
+
+# Uretilmis (prosedurel) dokular - ModelLoader tarafindan yazilir, commit edilmez
+assets/library/textures_extra/

@@ -96,14 +96,10 @@ pause={
 3d_physics/layer_2="Etkilesim"
 3d_physics/layer_3="Oyuncu"
 
-[physics]
-
-common/physics_ticks_per_second=60
-
 [rendering]
 
 renderer/rendering_method="forward_plus"
 renderer/rendering_method.mobile="forward_plus"
 textures/vram_compression/import_etc2_astc=true
-anti_aliasing/quality/msaa_3d=1
 environment/defaults/default_clear_color=Color(0.039, 0.043, 0.063, 1)
+anti_aliasing/quality/msaa_3d=1

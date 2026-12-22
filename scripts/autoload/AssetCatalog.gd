@@ -14,6 +14,9 @@ var models: Dictionary = {}        # slot -> Array[String] (res:// yollar)
 var portraits: Dictionary = {}     # "01" -> res:// yolu
 var music_files: Array = []
 var sfx_files: Array = []
+var map_models: Dictionary = {}    # asset_map.json -> "models"  (slot -> yerlesim kaydi)
+var map_markers: Dictionary = {}   # asset_map.json -> "by_marker" (marker -> yerlesim kaydi)
+var map_book_rows: Dictionary = {} # asset_map.json -> "book_rows" (model -> raf seviyeleri)
 var _sultans: Array = []
 
 const SLOT_KEYWORDS: Dictionary = {
@@ -80,6 +83,147 @@ const SLOT_KEYWORDS: Dictionary = {
 func _ready() -> void:
 	_load_sultans()
 	scan_library()
+	_load_asset_map()
+
+
+## asset_map.json salt-okunur olarak yuklenir (elle yazilmis AAA baglari).
+## Kayit semasi: path / fit / height / yaw / rot / offset / pedestal / surface / parts.
+func _load_asset_map() -> void:
+	map_models.clear()
+	map_markers.clear()
+	if not FileAccess.file_exists(ASSET_MAP_PATH):
+		return
+	var f := FileAccess.open(ASSET_MAP_PATH, FileAccess.READ)
+	if f == null:
+		return
+	var parsed: Variant = JSON.parse_string(f.get_as_text())
+	f.close()
+	if not (parsed is Dictionary):
+		return
+	var d: Dictionary = parsed as Dictionary
+	if d.get("models") is Dictionary:
+		map_models = (d["models"] as Dictionary).duplicate(true)
+	if d.get("by_marker") is Dictionary:
+		map_markers = (d["by_marker"] as Dictionary).duplicate(true)
+	if d.get("book_rows") is Dictionary:
+		map_book_rows = (d["book_rows"] as Dictionary).duplicate(true)
+	# Diskte olmayan yollar elenir (kotu yol = bossa placeholder).
+	var n := _prune_paths(map_models)
+	var m := _prune_marker_paths(map_markers)
+	print("[AssetCatalog] asset_map: ", n, " slot modeli, ", m, " marker modeli, ",
+		map_book_rows.size(), " kitaplik raf tanimi.")
+
+
+func _prune_paths(tree: Dictionary) -> int:
+	var kept := 0
+	var drop: Array = []
+	for slot in tree.keys():
+		var rec: Variant = tree[slot]
+		if not (rec is Dictionary):
+			drop.append(slot)
+			continue
+		var r: Dictionary = rec as Dictionary
+		if r.has("path"):
+			var p := String(r["path"])
+			if p == "" or not _res_exists(p):
+				r.erase("path")
+		var parts: Variant = r.get("parts", null)
+		if parts is Array:
+			var keep: Array = []
+			for part in (parts as Array):
+				if part is Dictionary and (part as Dictionary).has("path") \
+						and _res_exists(String((part as Dictionary)["path"])):
+					keep.append(part)
+			if keep.size() > 0:
+				r["parts"] = keep
+				kept += keep.size()
+			else:
+				r.erase("parts")
+		if r.has("path"):
+			kept += 1
+		elif not r.has("parts") and not r.has("procedural"):
+			# Yalnizkaide kaydi anlamlidir; hicbir seyi olmayan slot elenir.
+			drop.append(slot)
+	for slot in drop:
+		tree.erase(slot)
+	return kept
+
+
+func _prune_marker_paths(tree: Dictionary) -> int:
+	var kept := 0
+	var drop: Array = []
+	for marker in tree.keys():
+		var rec: Variant = tree[marker]
+		if not (rec is Dictionary):
+			drop.append(marker)
+			continue
+		var r: Dictionary = rec as Dictionary
+		if r.has("path"):
+			var p := String(r["path"])
+			if p != "" and _res_exists(p):
+				kept += 1
+			else:
+				r.erase("path")
+				drop.append(marker)
+	for marker in drop:
+		tree.erase(marker)
+	return kept
+
+
+func _res_exists(path: String) -> bool:
+	if path == "" or not (path.ends_with(".glb") or path.ends_with(".gltf")):
+		return false
+	if ResourceLoader.exists(path):
+		return true
+	return FileAccess.file_exists(path)
+
+
+## Bir slot icin tam yerlesim planini dondurur: marker kaydi slot kaydini ezer.
+## Bos Dictionary = model yok (prosedurel / placeholder yolu kullanilir).
+func model_plan(slot: String, marker: String = "") -> Dictionary:
+	var base: Dictionary = {}
+	if map_models.has(slot):
+		base = (map_models[slot] as Dictionary).duplicate(true)
+	if marker != "" and map_markers.has(marker):
+		base = _merge_plan(base, map_markers[marker] as Dictionary)
+	if not base.has("path") and not base.has("parts"):
+		return {}
+	return base
+
+
+func _merge_plan(base: Dictionary, over: Dictionary) -> Dictionary:
+	var out := base.duplicate(true)
+	for k in over.keys():
+		var key := String(k)
+		var v: Variant = over[key]
+		if key == "parts" and v is Array and out.get("parts") is Array:
+			out["parts"] = (v as Array)
+		elif v is Dictionary and out.get(key) is Dictionary:
+			out[key] = _merge_plan(out[key] as Dictionary, v as Dictionary)
+		else:
+			out[key] = v
+	return out
+
+
+func has_model_plan(slot: String, marker: String = "") -> bool:
+	return model_plan(slot, marker).size() > 0
+
+
+## Kitaplik modeli icin raf/kitap tanimi (model klasor adina gore).
+## Doner bos Dictionary ise o modelin rafina kitap dizilmez.
+func book_row_cfg(model_path: String) -> Dictionary:
+	if model_path == "" or map_book_rows.is_empty():
+		return {}
+	var dir_name := model_path.get_base_dir().get_file().to_lower()
+	if map_book_rows.has(dir_name):
+		return map_book_rows[dir_name] as Dictionary
+	return {}
+
+
+func list_plan_slots() -> Array:
+	var keys: Array = map_models.keys()
+	keys.sort()
+	return keys
 
 
 func _load_sultans() -> void:

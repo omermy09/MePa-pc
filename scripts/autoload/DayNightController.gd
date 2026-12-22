@@ -15,6 +15,13 @@ const PRESET_NAMES: Dictionary = {
 
 var current_preset: String = "evening"
 
+## Gemini tur 4 (madde 10): her Environment'in kendi dolgu tabani (sahneye
+## ozgu; kordor odadan daha uzun ve daha karanlik bir gecit) burada
+## saklanir. Presetler mutlak enerji atamak yerine bu tabani carpar, boylece
+## kordorun nispi dolgusu korunur. Taban, Environment'in kendi meta'sinda
+## tutulur (scene degisince kendisiyle birlikte serbest kalir).
+const PRESET_BASE_ENERGY := 0.40
+
 
 func cycle_time() -> void:
 	var idx := PRESETS.find(current_preset)
@@ -47,27 +54,67 @@ func _find_environment() -> Environment:
 
 
 func _apply_to_environment(env: Environment, preset: String) -> void:
+	# Gece müzesi: serin ay gorulusu dolu bir dolgu, sicak uygulamali isiklar
+	# onun ustunde kalir. Ambient cok dusuk kalirsa oda okunmuyor (kabul testi).
+	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	match preset:
 		"evening":
-			env.ambient_light_color = Color("#181C28")
-			env.ambient_light_energy = 0.30
-			env.background_color = Color("#0A0E18")
-			env.tonemap_exposure = 1.12
+			# Gemini tur 2 (madde 2): mavi-gri dolgu koridor duvarlarini
+			# yikamisti; enerji dusurulur, renk notrlestirilir, exposure ile
+			# okunabilirlik geri alinir.
+			# Gemini tur 3 (madde 4): dolgu sicak-notr (0.38/0.34/0.31 @ 0.45),
+			# exposure 1.35 - serin yikama tamamen kesilir.
+			# Gemini tur 4 (madde 10): VARSAYILAN PRESET bu oldugu icin bu
+			# degerler BuildScenes._environment() degerlerini EZIYOR (eski
+			# turlerdeki environment ayarlari bu yuzden ekrana hic
+			# yansimamisti). Aksam paleti spec degerlerine cekildi:
+			# (0.36,0.31,0.28), dolgu 0.40 tabani, exposure 1.24.
+			env.ambient_light_color = Color(0.36, 0.31, 0.28)
+			_ambient_with_base(env, 0.40)
+			env.background_color = Color("#1A1A24")
+			env.tonemap_exposure = 1.24
 		"night":
-			env.ambient_light_color = Color("#0C1220")
-			env.ambient_light_energy = 0.22
-			env.background_color = Color("#05070D")
-			env.tonemap_exposure = 1.05
+			env.ambient_light_color = Color("#2E3852")
+			_ambient_with_base(env, 0.42)
+			env.background_color = Color("#080D18")
+			env.tonemap_exposure = 1.28
 		"morning":
-			env.ambient_light_color = Color("#2A3040")
-			env.ambient_light_energy = 0.32
-			env.background_color = Color("#1A2438")
-			env.tonemap_exposure = 1.05
+			env.ambient_light_color = Color("#6A7288")
+			_ambient_with_base(env, 1.05)
+			env.background_color = Color("#243450")
+			env.tonemap_exposure = 1.15
 		"day":
-			env.ambient_light_color = Color("#4A5468")
-			env.ambient_light_energy = 0.45
-			env.background_color = Color("#3A4A66")
-			env.tonemap_exposure = 1.10
+			env.ambient_light_color = Color("#8892A6")
+			_ambient_with_base(env, 1.60)
+			env.background_color = Color("#4A5A76")
+			env.tonemap_exposure = 1.05
+	# Tum presetlerde ortak son dokus: filmic beyaz noktasi dusuk, glow yavas,
+	# ayar katmani kizil/sari doygunlugunu kirpar (Gemini tur 1, madde 2).
+	# Gemini tur 4 (madde 10): glow esigi 2.2 -> 1.6, siddet 0.16 -> 0.18.
+	# NOT: Bu satirlar BuildScenes._environment() degerlerini EZER; eski
+	# turlarda environment'ta yapilan glow/exposure ayarlarinin ekrana
+	# yansimamasinin kok nedeni buydu. Iki taraf artik ayni degerlerde.
+	env.tonemap_white = 1.85
+	env.glow_enabled = true
+	env.glow_intensity = 0.18
+	env.glow_bloom = 0.02
+	env.glow_hdr_threshold = 1.6
+	env.adjustment_enabled = true
+	env.adjustment_contrast = 1.03
+	env.adjustment_saturation = 0.90
+	env.adjustment_brightness = 1.0
+
+
+## Sahneye ozgu dolgu seviyesini koru: environment'in ilk goruldugundeki
+## ambiyans enerjisi "taban" olarak saklanir, preset yalniz carpan olarak
+## uygulanir. Boylece kordor (taban 0.44) oda ile ayni preseti alirken de
+## kendine payini korur; presetler arasinda gidip gelme birikme yapmaz.
+func _ambient_with_base(env: Environment, preset: float) -> void:
+	const KEY := &"mepa_ambient_base"
+	if not env.has_meta(KEY):
+		env.set_meta(KEY, env.ambient_light_energy)
+	var base_e: float = float(env.get_meta(KEY))
+	env.ambient_light_energy = clampf(base_e * (preset / PRESET_BASE_ENERGY), 0.02, 3.0)
 
 
 func _apply_to_lights(preset: String) -> void:
@@ -76,8 +123,8 @@ func _apply_to_lights(preset: String) -> void:
 			var s := n as SpotLight3D
 			match preset:
 				"evening":
-					s.light_color = Color("#4B74B8")
-					s.light_energy = 0.90
+					s.light_color = Color("#6E96D8")
+					s.light_energy = 0.75
 				"night":
 					s.light_color = Color("#5B84C8")
 					s.light_energy = 1.10

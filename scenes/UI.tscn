@@ -26,16 +26,16 @@ offset_bottom = 3.0
 color = Color(0.9098039215686274, 0.8627450980392157, 0.7843137254901961, 1.0)
 mouse_filter = 2
 [node name="PromptLabel" type="Label" parent="HUD"]
-anchor_left = 0.5
+anchor_left = 1.0
 anchor_top = 1.0
-anchor_right = 0.5
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -220.0
-offset_top = -130.0
-offset_right = 220.0
-offset_bottom = -95.0
+offset_left = -420.0
+offset_top = -104.0
+offset_right = -24.0
+offset_bottom = -72.0
 text = ""
-horizontal_alignment = 1
+horizontal_alignment = 2
 mouse_filter = 2
 [node name="ToastLabel" type="Label" parent="HUD"]
 anchor_left = 0.5
@@ -58,7 +58,7 @@ offset_left = 16.0
 offset_top = -64.0
 offset_right = 560.0
 offset_bottom = -32.0
-text = "WASD Hareket - Shift Kos - E Etkilesim - Tab Indeks - Q Quiz - T Isik - M Ses - Esc Menu"
+text = "WASD Hareket · Shift Koş · E Etkileşim · Tab İndeks · Q Quiz · T Işık · M Ses · Esc Menü"
 mouse_filter = 2
 [node name="IndexPanel" type="PanelContainer" parent="."]
 anchor_left = 0.5
@@ -133,23 +133,23 @@ visible = false
 [node name="VBox" type="VBoxContainer" parent="SettingsPanel"]
 theme_override_constants/separation = 10
 [node name="TitleLabel" type="Label" parent="IndexPanel/VBox"]
-text = "Sultan Indeksi"
+text = "Sultan İndeksi"
 horizontal_alignment = 1
 [node name="SultanList" type="ItemList" parent="IndexPanel/VBox"]
 custom_minimum_size = Vector2(0.0, 420.0)
 [node name="CloseIndexButton" type="Button" parent="IndexPanel/VBox"]
 text = "Kapat"
 [node name="QuizTitle" type="Label" parent="QuizPanel/VBox"]
-text = "Hafiza Quiz"
+text = "Hafıza Quiz"
 horizontal_alignment = 1
 [node name="FilterOption" type="OptionButton" parent="QuizPanel/VBox"]
 item_count = 4
 selected = 0
-popup/item_0/text = "Tumu"
+popup/item_0/text = "Tümü"
 popup/item_0/id = 0
 popup/item_1/text = "Vakti Gelenler"
 popup/item_1/id = 1
-popup/item_2/text = "Doneme Gore"
+popup/item_2/text = "Döneme Göre"
 popup/item_2/id = 2
 popup/item_3/text = "Not Eklenenler"
 popup/item_3/id = 3
@@ -170,52 +170,54 @@ text = "Biliyorum"
 [node name="CloseQuizButton" type="Button" parent="QuizPanel/VBox"]
 text = "Kapat"
 [node name="DeskTitle" type="Label" parent="DeskPanel/VBox"]
-text = "Calisma Merkezi"
+text = "Çalışma Merkezi"
 horizontal_alignment = 1
 [node name="SummaryLabel" type="Label" parent="DeskPanel/VBox"]
 text = ""
 autowrap_mode = 2
 [node name="StartQuizButton" type="Button" parent="DeskPanel/VBox"]
-text = "Quiz Baslat"
+text = "Quiz Başlat"
 [node name="PomodoroLabel" type="Label" parent="DeskPanel/VBox"]
 text = "Pomodoro: 25:00"
 horizontal_alignment = 1
 [node name="PomodoroRow" type="HBoxContainer" parent="DeskPanel/VBox"]
 theme_override_constants/separation = 8
 [node name="PomoStartButton" type="Button" parent="DeskPanel/VBox/PomodoroRow"]
-text = "Baslat"
+text = "Başlat"
 [node name="PomoPauseButton" type="Button" parent="DeskPanel/VBox/PomodoroRow"]
 text = "Duraklat"
 [node name="PomoResetButton" type="Button" parent="DeskPanel/VBox/PomodoroRow"]
-text = "Sifirla"
+text = "Sıfırla"
 [node name="LightButton" type="Button" parent="DeskPanel/VBox"]
-text = "Isik: Aksam/Somine"
+text = "Işık: Akşam/Şömine"
 [node name="CloseDeskButton" type="Button" parent="DeskPanel/VBox"]
 text = "Kapat"
 [node name="LociTitle" type="Label" parent="LociPanel/VBox"]
-text = "Loci Noktasi"
+text = "Loci Noktası"
 horizontal_alignment = 1
 [node name="KeywordEdit" type="LineEdit" parent="LociPanel/VBox"]
 placeholder_text = "Anahtar kelime"
 text = ""
 [node name="NoteEdit" type="TextEdit" parent="LociPanel/VBox"]
-placeholder_text = "Kisisel not"
+placeholder_text = "Kişisel not"
 custom_minimum_size = Vector2(0.0, 100.0)
 [node name="StatusLabel" type="Label" parent="LociPanel/VBox"]
-text = "Durum: Bos"
+text = "Durum: Boş"
 [node name="SaveLociButton" type="Button" parent="LociPanel/VBox"]
 text = "Kaydet"
 [node name="CloseLociButton" type="Button" parent="LociPanel/VBox"]
 text = "Kapat"
 [node name="PauseTitle" type="Label" parent="PausePanel/VBox"]
-text = "Duraklatildi"
+text = "Duraklatıldı"
 horizontal_alignment = 1
 [node name="ResumeButton" type="Button" parent="PausePanel/VBox"]
 text = "Devam Et"
 [node name="SettingsButton" type="Button" parent="PausePanel/VBox"]
 text = "Ayarlar"
 [node name="QuitButton" type="Button" parent="PausePanel/VBox"]
-text = "Calisma Odasina Don"
+text = "Çalışma Odasına Dön"
+[node name="ExitGameButton" type="Button" parent="PausePanel/VBox"]
+text = "Oyundan Çık"
 [node name="SettingsTitle" type="Label" parent="SettingsPanel/VBox"]
 text = "Ayarlar"
 horizontal_alignment = 1
@@ -227,7 +229,7 @@ max_value = 0.006
 step = 0.0001
 value = 0.0022
 [node name="FovLabel" type="Label" parent="SettingsPanel/VBox"]
-text = "Gorus Acisi (FOV)"
+text = "Görüş Açısı (FOV)"
 [node name="FovSlider" type="HSlider" parent="SettingsPanel/VBox"]
 min_value = 40.0
 max_value = 90.0
@@ -241,7 +243,7 @@ max_value = 6.0
 step = 0.5
 value = 0.0
 [node name="MusicLabel" type="Label" parent="SettingsPanel/VBox"]
-text = "Muzik Sesi"
+text = "Müzik Sesi"
 [node name="MusicSlider" type="HSlider" parent="SettingsPanel/VBox"]
 min_value = -24.0
 max_value = 6.0
@@ -252,29 +254,29 @@ text = "Grafik Kalitesi"
 [node name="QualityOption" type="OptionButton" parent="SettingsPanel/VBox"]
 item_count = 2
 selected = 0
-popup/item_0/text = "Yuksek"
+popup/item_0/text = "Yüksek"
 popup/item_0/id = 0
 popup/item_1/text = "Orta"
 popup/item_1/id = 1
 [node name="TimeLabel" type="Label" parent="SettingsPanel/VBox"]
-text = "Zaman/Isik"
+text = "Zaman/Işık"
 [node name="TimeOption" type="OptionButton" parent="SettingsPanel/VBox"]
 item_count = 4
 selected = 0
-popup/item_0/text = "Aksam/Somine"
+popup/item_0/text = "Akşam/Şömine"
 popup/item_0/id = 0
 popup/item_1/text = "Gece"
 popup/item_1/id = 1
 popup/item_2/text = "Sabah"
 popup/item_2/id = 2
-popup/item_3/text = "Gunduz"
+popup/item_3/text = "Gündüz"
 popup/item_3/id = 3
 [node name="InvertCheck" type="CheckBox" parent="SettingsPanel/VBox"]
-text = "Duvar Normal Y Cevir"
+text = "Duvar Normali Y Çevir"
 button_pressed = false
 [node name="ResetButton" type="Button" parent="SettingsPanel/VBox"]
-text = "Kayitlari Sifirla"
+text = "Kayıtları Sıfırla"
 [node name="ExportButton" type="Button" parent="SettingsPanel/VBox"]
-text = "Kaydi Disa Aktar"
+text = "Kaydı Dışa Aktar"
 [node name="CloseSettingsButton" type="Button" parent="SettingsPanel/VBox"]
 text = "Kapat"

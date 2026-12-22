@@ -1,7 +1,186 @@
 {
-  "generated": "initial",
-  "note": "Bu dosya AssetCatalog tarafından res://assets/library/ tarandığında otomatik üretilir. Şu an kütüphane boştur; proje fallback ile çalışır.",
-  "models": {},
+  "generated": "AAA varlik baglantisi (Poly Haven CC0) - elle duzenlendi, AssetCatalog tarafindan yazilmaz",
+  "note": "models = slot -> yerlesim kaydi. path: res:// modeli. fit: marker-yerel AABB kutusu [genislik, yukseklik, derinlik] (model kendi durusunda). height: yuksekligten uniform olcek (fit'i ezer). yaw: on yon (derece). offset: marker'a gore konum. pedestal: niche|plinth|none. surface: modelin ic yuzeyine kendi PBR dokumuzu giydirme {match, slot}. parts: ayni slota eklenen ikincil gercek modeller.",
+  "models": {
+    "desk": {
+      "path": "res://assets/library/models/gallinera_table/gallinera_table_2k.gltf",
+      "fit": [1.34, 0.78, 0.83], "yaw": 0.0, "pedestal": "none",
+      "parts": [
+        {
+          "path": "res://assets/library/models/vintage_oil_lamp/vintage_oil_lamp_2k.gltf",
+          "height": 0.36, "yaw": 0.0, "offset": [-0.44, 0.78, -0.06]
+        },
+        {
+          "procedural": "books",
+          "fit": [0.34, 0.17, 0.26], "yaw": 18.0, "offset": [0.3, 0.78, 0.05]
+        }
+      ]
+    },
+    "office_chair": {
+      "path": "res://assets/library/models/gallinera_chair/gallinera_chair_2k.gltf",
+      "fit": [0.6, 1.05, 0.62], "yaw": 0.0, "pedestal": "none"
+    },
+    "bookshelf": {
+      "path": "res://assets/library/models/wooden_bookshelf_worn/wooden_bookshelf_worn_2k.gltf",
+      "fit": [2.0, 2.16, 0.6], "yaw": 0.0, "pedestal": "none",
+      "mat_tint": { "color": [0.34, 0.24, 0.16], "roughness": 0.60, "specular": 0.24, "normal_scale": 0.45 }
+    },
+    "armchair": {
+      "path": "res://assets/library/models/chinese_armchair/chinese_armchair_2k.gltf",
+      "fit": [0.86, 1.34, 0.8], "yaw": 0.0, "pedestal": "none"
+    },
+    "sofa": {
+      "path": "res://assets/library/models/painted_wooden_sofa/painted_wooden_sofa_2k.gltf",
+      "fit": [2.45, 1.24, 0.86], "yaw": 0.0, "pedestal": "none",
+      "mat_override": "leather_espresso"
+    },
+    "credenza": {
+      "path": "res://assets/library/models/painted_wooden_shelves/painted_wooden_shelves_2k.gltf",
+      "fit": [0.95, 1.5, 0.5], "yaw": 0.0, "pedestal": "none",
+      "mat_tint": { "color": [0.40, 0.28, 0.19], "roughness": 0.72, "specular": 0.18 }
+    },
+    "console": {
+      "path": "res://assets/library/models/chinese_console_table/chinese_console_table_2k.gltf",
+      "fit": [1.6, 0.72, 0.42], "yaw": 0.0, "pedestal": "none",
+      "parts": [
+        {
+          "path": "res://assets/library/models/brass_vase_01/brass_vase_01_2k.gltf",
+          "height": 0.34, "yaw": 0.0, "offset": [0.42, 0.61, 0.0]
+        }
+      ]
+    },
+    "coffee_table": {
+      "path": "res://assets/library/models/gothic_coffee_table/gothic_coffee_table_2k.gltf",
+      "fit": [1.4, 0.56, 1.4], "yaw": 0.0, "pedestal": "none",
+      "mat_override": "walnut_tabletop",
+      "parts": [
+        {
+          "procedural": "books",
+          "fit": [0.3, 0.15, 0.22], "yaw": -24.0, "offset": [0.18, 0.56, 0.1]
+        }
+      ]
+    },
+    "round_table": {
+      "path": "res://assets/library/models/round_wooden_table_01/round_wooden_table_01_2k.gltf",
+      "fit": [1.16, 0.82, 1.16], "yaw": 0.0, "pedestal": "none",
+      "mat_override": "walnut_tabletop"
+    },
+    "end_table": {
+      "path": "res://assets/library/models/side_table_tall_01/side_table_tall_01_2k.gltf",
+      "fit": [0.46, 0.9, 0.46], "yaw": 0.0, "pedestal": "none"
+    },
+    "chandelier": {
+      "path": "res://assets/library/models/Chandelier_02/Chandelier_02_2k.gltf",
+      "fit": [1.05, 1.32, 1.0], "yaw": 0.0, "pedestal": "none", "hang": true
+    },
+    "bust": {
+      "path": "res://assets/library/models/marble_bust_01/marble_bust_01_2k.gltf",
+      "height": 0.62, "yaw": 0.0, "pedestal": "plinth"
+    },
+    "frame": {
+      "path": "res://assets/library/models/ornate_mirror_01/ornate_mirror_01_2k.gltf",
+      "fit": [1.02, 1.56, 0.06], "yaw": 0.0, "pedestal": "none"
+    },
+    "wall_sconce": {
+      "path": "res://assets/library/models/wooden_candlestick/wooden_candlestick_1k.gltf",
+      "height": 0.26, "yaw": 0.0, "pedestal": "none"
+    },
+    "kilic_kalkan_migfer": {
+      "path": "res://assets/library/models/kite_shield/kite_shield_2k.gltf",
+      "_note": "Gemini tur 3 (madde 2): yaw 90 tur2 kaide donusuyle toplanip kalkani yan/dar profile ceviriyordu; -40 ile ziyaretciye donuk. Saber arkaya saklandi, alta koyu metal besik (cradle) eklendi.",
+      "height": 0.66, "yaw": -40.0, "pedestal": "niche",
+      "cradle": { "w": 0.36, "h": 0.08, "d": 0.18 },
+      "parts": [
+        {
+          "path": "res://assets/library/models/wooden_handle_saber/wooden_handle_saber_2k.gltf",
+          "height": 0.72, "yaw": 0.0, "rot": [0.0, 0.0, 14.0], "offset": [-0.06, 0.0, -0.13]
+        }
+      ]
+    },
+    "hat_levhasi": {
+      "path": "res://assets/library/models/standing_picture_frame_02/standing_picture_frame_02_2k.gltf",
+      "height": 0.58, "yaw": -90.0, "pedestal": "niche",
+      "surface": { "match": "artwork", "slot": "parchment" }
+    },
+    "iznik_cini_panosu": {
+      "path": "res://assets/library/models/standing_picture_frame_01/standing_picture_frame_01_2k.gltf",
+      "height": 0.56, "yaw": -90.0, "pedestal": "niche",
+      "surface": { "match": "artwork", "slot": "iznik_tile" }
+    },
+    "fetih_haritasi": {
+      "path": "res://assets/library/models/standing_picture_frame_01/standing_picture_frame_01_2k.gltf",
+      "height": 0.56, "yaw": -90.0, "pedestal": "niche",
+      "surface": { "match": "artwork", "slot": "parchment" }
+    },
+    "nisan_kutusu": {
+      "path": "res://assets/library/models/treasure_chest/treasure_chest_2k.gltf",
+      "height": 0.36, "yaw": 0.0, "pedestal": "niche"
+    },
+    "kadirga_maketi": {
+      "path": "res://assets/library/models/dutch_ship_medium/dutch_ship_medium_2k.gltf",
+      "height": 0.72, "yaw": 0.0, "pedestal": "niche"
+    },
+    "divit_takimi": {
+      "path": "res://assets/library/models/brass_vase_01/brass_vase_01_2k.gltf",
+      "height": 0.42, "yaw": 0.0, "pedestal": "niche"
+    },
+    "sahi_topu": {
+      "path": "res://assets/library/models/cannon_01/cannon_01_1k.gltf",
+      "height": 0.78, "yaw": -90.0, "pedestal": "none"
+    },
+    "usturlap": {
+      "path": "res://assets/library/models/seadogs_compass/seadogs_compass_2k.gltf",
+      "height": 0.26, "yaw": -90.0, "pedestal": "niche"
+    },
+    "dunya_kuresi": { "pedestal": "niche", "procedural": "globe" },
+    "hilafet_sancagi": { "pedestal": "niche", "procedural": "banner" },
+    "kulliye_kubbe_maketi": { "pedestal": "niche", "procedural": "dome_model" },
+    "matbaa_baski": { "pedestal": "niche", "procedural": "press" },
+    "ferman_rahlesi": {
+      "pedestal": "niche",
+      "procedural": "lectern",
+      "fit": [0.5, 0.9, 0.5],
+      "parts": [
+        {
+          "procedural": "books",
+          "fit": [0.3, 0.12, 0.22], "yaw": 8.0, "offset": [0.0, 0.82, -0.05]
+        }
+      ]
+    },
+    "ottoman": {
+      "path": "res://assets/library/models/Ottoman_01/Ottoman_01_2k.gltf",
+      "fit": [0.95, 0.43, 0.95], "yaw": 0.0, "pedestal": "none"
+    },
+    "globe": { "pedestal": "none", "procedural": "globe", "fit": [0.62, 0.92, 0.62] }
+  },
+  "book_rows": {
+    "_note": "Kitaplik modellerinin raf seviyeleri (model kendi durusu, fit ile olceklenmis). her seviyeye prosedurel kirik renkli sirtil kitap dizisi dizilir.",
+    "wooden_bookshelf_worn": {
+      "fit": [2.0, 2.16, 0.6],
+      "levels": [0.08, 0.38, 0.66, 0.96, 1.26, 1.66],
+      "inner": [1.27, 0.40], "book_h": [0.18, 0.27], "depth": 0.26
+    }
+  },
+  "by_marker": {
+    "display_niche_L2": {
+      "path": "res://assets/library/models/treasure_chest/treasure_chest_2k.gltf",
+      "height": 0.4, "yaw": 20.0, "pedestal": "plinth"
+    },
+    "executive_desk": { "offset": [0.0, 0.0, 0.0] },
+    "vintage_globe": { "pedestal": "none" },
+    "SalonAvize": {
+      "path": "res://assets/library/models/Chandelier_02/Chandelier_02_2k.gltf",
+      "fit": [1.05, 1.32, 1.0], "yaw": 0.0, "pedestal": "none"
+    },
+    "SalonAvizeBack": {
+      "path": "res://assets/library/models/Chandelier_02/Chandelier_02_2k.gltf",
+      "fit": [0.95, 1.2, 0.9], "yaw": 22.0, "pedestal": "none", "hang": true
+    },
+    "KoridorAvize": {
+      "path": "res://assets/library/models/Chandelier_02/Chandelier_02_2k.gltf",
+      "fit": [1.15, 1.45, 1.1], "yaw": 0.0, "pedestal": "none"
+    }
+  },
   "portraits": {},
   "music": [],
   "sfx": [],

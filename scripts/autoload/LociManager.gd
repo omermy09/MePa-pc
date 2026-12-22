@@ -21,12 +21,12 @@ func _ready() -> void:
 
 func _build_points() -> void:
 	points.clear()
-	points["study_niche_L2"] = _new_point("study_niche_L2", "Calisma Odasi - Sergi Nisi", "", 0)
+	points["study_niche_L2"] = _new_point("study_niche_L2", "Çalışma Odası - Sergi Nişi", "", 0)
 	for i in range(1, 37):
 		var code := "%02d" % i
 		points[code + "_portrait"] = _new_point(code + "_portrait", "Portre " + code, "", 0)
 		points[code + "_left"] = _new_point(code + "_left", "Sol Eser " + code, "", 0)
-		points[code + "_right"] = _new_point(code + "_right", "Sag Eser " + code, "", 0)
+		points[code + "_right"] = _new_point(code + "_right", "Sağ Eser " + code, "", 0)
 
 
 func _new_point(id: String, title: String, keyword: String, status: int) -> Dictionary:

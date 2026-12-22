@@ -10,6 +10,15 @@ extends Node
 const MANIFEST_PATH := "res://assets/library/textures/textures_manifest.json"
 const TEXTURES_BASE := "res://assets/library/textures/"
 
+## Slot -> doku kaynagi eslemesi. Bir slotun kendi dokusu sahnede kotu
+## okunuyorsa, kutuphanedeki baska bir dokuya yonlendirilir (dosya indirme
+## yok, mevcut varliklar yeniden kullanilir).
+const TEXTURE_ALIAS: Dictionary = {
+	# slate_floor -> sandstone_blocks_05: somine tasligi kirik cakamur gibi
+	# duruyordu; dogramtas blogu gibi durmasi icin.
+	"slate_stone_fireplace": "sandstone_kurulus",
+}
+
 ## wall_wooden_planks normal Y kanali ters cevrilecek mi? (Ayarlar menusu)
 var invert_normal_y: bool = false
 
@@ -149,12 +158,122 @@ func get_material(slot: String) -> StandardMaterial3D:
 	if _cache.has(slot):
 		return _cache[slot] as StandardMaterial3D
 	var mat: StandardMaterial3D
-	if _manifest.has(slot):
-		mat = _build_from_entry(slot, _manifest[slot])
+	# Somine tasligi "slate_floor" dokusuyla cakamur/kiriktas gibi okunuyordu
+	# (Gemini tur 1, madde 7). Ayni kutuphanedeki dogramtas blogu dokusuna
+	# eslenir; slot kurallari (renk/olcek) yine somine kuralindan gelir.
+	var tex_key: String = String(TEXTURE_ALIAS.get(slot, slot))
+	if _manifest.has(tex_key):
+		mat = _build_from_entry(slot, _manifest[tex_key])
 	else:
 		mat = _fallback_material(slot)
+	_tune_common(mat)
 	_cache[slot] = mat
 	return mat
+
+
+## Yuzey gurultusunu azaltan ortak ayarlar:
+## - anizotropik filtre (egik bakislarda titreme/parilti),
+## - dielektriklerde dusuk specular (isik noktalanmasi),
+## - normal harita siddeti tavani (kabarta/golga kasintisi).
+func _tune_common(mat: StandardMaterial3D) -> void:
+	if mat == null:
+		return
+	if mat.albedo_texture != null:
+		mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	if mat.metallic < 0.3:
+		mat.metallic_specular = minf(mat.metallic_specular, 0.28)
+	else:
+		mat.metallic_specular = minf(mat.metallic_specular, 0.60)
+	if mat.normal_enabled:
+		mat.normal_scale = clampf(mat.normal_scale, -0.6, 0.6)
+		if mat.normal_texture != null:
+			# Godot 4.2'de BaseMaterial3D.normal_texture_filter YOK (4.3
+			# ozelligi). Duz atama her malzeme icin "Godot 3.x SpatialMaterial
+			# remapped parameter not found" uyarisi uretiyordu (18 uyarı).
+			# Yumusak ornekleme asagidaki ortak texture_filter ile aliniyor.
+			pass
+
+
+## Duzlem yuzeylerde (PlaneMesh) dokuyu metreye gore kareler: tek malzemenin
+## 3 x 245 m yolluk ile 4.6 x 4.4 halida ayni anda dogru gorunmesi icin.
+const PLANE_TILE_METERS: Dictionary = {
+	"rug_persian": 2.4,
+	"corridor_carpet_runner": 3.2,
+}
+
+## Kutu/CSG yuzeylerde (duvar, taslik, somine govdesi) UV0 yuzeye gore uzar;
+## 2.6 x 2.5 m'lik taslikta doku 40 kat genisleyip "catlak/cizgi bulutu"
+## gibi gorunuyordu. Gorunur ana yuze gore UV1 olcegi verilerek doku
+## metrekare olcegi korunur (triplanar yerine: ayni gorunum ~10 kat ucuz).
+const BOX_TILE_METERS: Dictionary = {
+	# Gemini tur 2 (madde 3): olcek onerileri uv1_scale'in 0.5-0.85 kati
+	# yani "basina dusen metre" buyur (daha iri blok / daha az tekrarlama).
+	"wall_wooden_planks": 3.8,
+	"walnut_panel_dark": 3.4,
+	"walnut_tabletop": 1.8,
+	"slate_stone_fireplace": 4.2,
+	"plaster_vault_warm": 2.6,
+	"sandstone_kurulus": 4.4,
+	"marble_dark_bronze": 2.6,
+	"marble_cream_baroque": 2.2,
+	"iznik_tile": 1.2,
+	"emerald_plaster_late": 2.6,
+	"leather_espresso": 1.6,
+	"leather_cognac": 1.6,
+}
+
+## Gemini tur 4 (madde 4/6): dunya-uzayi triplanar kalan mimari yuzeyler.
+## Bunlarda mesh boyutuna gore UV1 olcegi URETILMEZ; tek sabit olcek kullanimi
+## yan yana bloklarin deseninin devam etmesini saglar (somine tasinda derz
+## gibi kesik desen + lambride moire koklu cozum).
+const WORLD_TRIPLANAR_SLOTS: Array[String] = [
+	"slate_stone_fireplace",
+	"sandstone_kurulus",
+	"walnut_panel_dark",
+	"wall_wooden_planks",
+]
+
+var _scaled_mat_cache: Dictionary = {}
+
+var _plane_mat_cache: Dictionary = {}
+
+
+func _tiled_plane_material(slot: String, size: Vector2) -> StandardMaterial3D:
+	var key := "%s|%.2f|%.2f" % [slot, size.x, size.y]
+	if _plane_mat_cache.has(key):
+		return _plane_mat_cache[key] as StandardMaterial3D
+	var base: StandardMaterial3D = get_material(slot)
+	if base == null:
+		return null
+	var m: StandardMaterial3D = base.duplicate() as StandardMaterial3D
+	if m == null:
+		return base
+	var per := float(PLANE_TILE_METERS[slot])
+	m.uv1_triplanar = false
+	m.uv1_world_triplanar = false
+	m.uv1_offset = Vector3(0, 0, 0)
+	if slot == "rug_persian":
+		# Gemini tur 2 (madde 4): halilar 3-4 bordur tekrariyla "serit serit"
+		# ve nis yollugu 4 kare halinin yamasi gibi duruyordu.
+		var longest := maxf(size.x, size.y)
+		var shortest := minf(size.x, size.y)
+		if shortest > 3.0:
+			# Buyuk oda halisi ve nis yollugu: desen tek parca haritalanir.
+			m.uv1_scale = Vector3(size.x / longest, size.y / longest, 1.0)
+		elif longest / maxf(shortest, 0.01) > 1.8:
+			# Yolluk: desen yalnızca uzun eksende tekrarlanir (kenar borduru
+			# iki yanda da eksiksiz kalir).
+			var rep := maxf(longest / 3.2, 1.0)
+			if size.x > size.y:
+				m.uv1_scale = Vector3(rep, 1.0, 1.0)
+			else:
+				m.uv1_scale = Vector3(1.0, rep, 1.0)
+		else:
+			m.uv1_scale = Vector3(maxf(size.x / per, 0.5), maxf(size.y / per, 0.5), 1.0)
+	else:
+		m.uv1_scale = Vector3(maxf(size.x / per, 0.5), maxf(size.y / per, 0.5), 1.0)
+	_plane_mat_cache[key] = m
+	return m
 
 
 func get_fallback_color(slot: String) -> Color:
@@ -167,6 +286,8 @@ func set_invert_normal_y(value: bool) -> void:
 	invert_normal_y = value
 	_normal_flip_cache.clear()
 	_cache.clear()
+	_scaled_mat_cache.clear()
+	_plane_mat_cache.clear()
 
 
 func refresh_current_scene() -> void:
@@ -185,7 +306,24 @@ func _apply_to_tree(node: Node) -> void:
 	if node is MeshInstance3D:
 		var mi := node as MeshInstance3D
 		if mi.has_meta("pbr_slot"):
-			mi.material_override = get_material(String(mi.get_meta("pbr_slot")))
+			var slot := String(mi.get_meta("pbr_slot"))
+			var mat: StandardMaterial3D = null
+			if PLANE_TILE_METERS.has(slot) and mi.mesh is PlaneMesh:
+				mat = _tiled_plane_material(slot, (mi.mesh as PlaneMesh).size)
+			if mat == null:
+				mat = get_material(slot)
+			# WORLD_TRIPLANAR_SLOTS: bu yuzeylerde doku DUNYA koordinatinda
+			# tekrarlar. Mesh boyutuna gore UV1 olcegi vermek (asagidaki
+			# _scaled_variant) yan yana iki blogun olceginin farkli olmasina
+			# -> somine tasinda/ahsapta "derz" gibi kesik desene yol aciyordu
+			# (Gemini tur 4, madde 4/6). Bu slotlarda olcek sabit kalir.
+			if mat != null and mat.albedo_texture != null and mi.mesh != null \
+					and BOX_TILE_METERS.has(slot) and not WORLD_TRIPLANAR_SLOTS.has(slot):
+				var bs: Vector3 = (mi.mesh as BoxMesh).size if mi.mesh is BoxMesh \
+					else mi.mesh.get_aabb().size
+				if bs.x > 0.01 or bs.y > 0.01 or bs.z > 0.01:
+					mat = _scaled_variant(slot, mat, _box_uv_scale(bs, float(BOX_TILE_METERS[slot])))
+			mi.material_override = mat
 	for child in node.get_children():
 		_apply_to_tree(child)
 
@@ -220,8 +358,48 @@ func _build_from_entry(slot: String, entry: Variant) -> StandardMaterial3D:
 			var tint: Color = _parse_color(e["albedo_color_tint"])
 			if tint.a > 0.0:
 				mat.albedo_color = tint
+	# Doku yuklendiyse koyu "fallback" renk dokuyu yutmasin: carpana yuksek
+	# tutulur. (Koyu ceviz dokusu x #3E2A1A kapilari tam siyaha ceviriyordu;
+	# odada hicbir yuzey okunmuyordu.) Not: eskiden carpana sicakti
+	# (0.88/0.83/0.76) ve ahşap dokularla üst üste binince oda kızıla boyanıyordu
+	# (Gemini tur 1, madde 2) — artık neredeyse notr, hafif sicak.
+	var tinted: bool = entry is Dictionary and (entry as Dictionary).has("albedo_color_tint")
+	if mat.albedo_texture != null and not tinted:
+		mat.albedo_color = Color(0.90, 0.88, 0.90)
 	_apply_slot_rules(mat, slot)
 	return mat
+
+
+## Kovu/govde seklindeki yuzeyler icin UV1 olcegi uretir: en ince eksene
+## bakan (yani gorunen) cift yuz temel alinir, boylece duvar/tahta/tas
+## dokusu metrekare basina ayni sıklıkta oturur.
+static func _box_uv_scale(size: Vector3, per: float) -> Vector2:
+	var m := maxf(per, 0.25)
+	var u := 1.0
+	var v := 1.0
+	if size.x <= size.y and size.x <= size.z:
+		u = size.z
+		v = size.y
+	elif size.y <= size.x and size.y <= size.z:
+		u = size.x
+		v = size.z
+	else:
+		u = size.x
+		v = size.y
+	return Vector2(clampf(u / m, 0.35, 48.0), clampf(v / m, 0.35, 48.0))
+
+
+## Ayni slotun olcekli varyanti (belli basli olcek sayisi kadar kopya).
+func _scaled_variant(slot: String, base: StandardMaterial3D, us: Vector2) -> StandardMaterial3D:
+	var key := "%s|%.2f|%.2f" % [slot, us.x, us.y]
+	if _scaled_mat_cache.has(key):
+		return _scaled_mat_cache[key] as StandardMaterial3D
+	var m: StandardMaterial3D = base.duplicate() as StandardMaterial3D
+	if m == null:
+		return base
+	m.uv1_scale = Vector3(us.x, us.y, 1.0)
+	_scaled_mat_cache[key] = m
+	return m
 
 
 func _fallback_material(slot: String) -> StandardMaterial3D:
@@ -256,8 +434,9 @@ func _fallback_material(slot: String) -> StandardMaterial3D:
 
 
 func _apply_slot_rules(mat: StandardMaterial3D, slot: String) -> void:
-	# Varsayilan: mimari yuzeylerde world triplanar (uzama onlenir).
-	var planar: bool = slot in ["rug_persian", "corridor_carpet_runner", "iznik_tile", "parchment", "glass_window", "backdrop_sky", "backdrop_trees"]
+	# Varsayilan: mimari yuzeylerde world triplanar (uzama onlenir). Kumaş/kağıt
+	# ve quad yuzeyler UV'yi oldugu gibi kullanir.
+	var planar: bool = slot in ["rug_persian", "corridor_carpet_runner", "parchment", "glass_window", "backdrop_sky", "backdrop_trees"]
 	if not planar:
 		mat.uv1_triplanar = true
 		mat.uv1_world_triplanar = true
@@ -265,67 +444,171 @@ func _apply_slot_rules(mat: StandardMaterial3D, slot: String) -> void:
 	match slot:
 		"wall_wooden_planks":
 			mat.normal_enabled = true
-			mat.normal_scale = 0.90
-			mat.roughness = 0.65
-			mat.uv1_scale = Vector3(0.62, 0.62, 0.62)
+			mat.normal_scale = 0.45
+			mat.roughness = 0.82
+			mat.metallic_specular = 0.14
+			# Oda kizil basmisti (Gemini tur 1, madde 2): doku kirmizisi notr
+			# carpana yedirilir. Gemini tur 2 (madde 3): koridordaki beyaz
+			# noktacikli gurultu icin roughness yukseltildi, specular tavlendi.
+			# Gemini tur 2 (madde 6): koridor duvari okunasin diye sicak ton
+			# denendi ama oda kirmizi kutuya dondu; notr-serin carpan geri.
+			# Gemini tur 3 (madde 1): tam-serin carpan duvari mavi-gri yikadi;
+			# sicak-notr denge (kizila degil krem tarafina 1 kademe).
+			if mat.albedo_texture != null:
+				mat.albedo_color = Color(0.89, 0.86, 0.83)
+			mat.uv1_scale = Vector3(0.45, 0.45, 0.45)
 		"walnut_panel_dark":
-			mat.roughness = 0.47
-			mat.uv1_scale = Vector3(0.58, 0.58, 0.58)
+			# Gemini tur 4 (madde 4): kiriş/lambri ahşabı vernikli gibi
+			# parlıyordu (roughness 0.58 + bantlanmamis specular) -> tavan
+			# kirişlerinde beyaz bantlar. Mat ahşap: roughness 0.80,
+			# specular 0.16, normal 0.50 (spec 0.76-0.84 / 0.14-0.18 / 0.45-0.55).
+			mat.normal_enabled = true
+			mat.normal_scale = 0.50
+			mat.roughness = 0.80
+			mat.metallic_specular = 0.16
+			# Kirmiti tavan kirişleri/ahşap panellerde kırmızı baskınlık
+			# istenmez: doku notr-serin çarpanla yumuşatılır (Gemini tur 1, madde 2).
+			if mat.albedo_texture != null:
+				mat.albedo_color = Color(0.86, 0.86, 0.92)
+			mat.uv1_scale = Vector3(0.52, 0.52, 0.52)
 		"walnut_tabletop":
-			mat.roughness = 0.33
+			# Gemini tur 2 (madde 5): yuvarlak sehpada devasa beyaz specular
+			# leke vardi; cila/parlaklik kirilir.
+			mat.roughness = 0.66
+			mat.metallic = 0.0
+			mat.metallic_specular = 0.08
 			mat.clearcoat_enabled = true
-			mat.clearcoat = 0.48
-			mat.clearcoat_roughness = 0.25
+			mat.clearcoat = 0.06
+			mat.clearcoat_roughness = 0.6
 		"wood_floor_parquet":
-			mat.albedo_color = Color(0.62, 0.50, 0.42)
-			mat.roughness = 0.41
+			# Koridor/oda zemani karelerde neredeyse siyah okunuyordu.
+			# Gemini tur 3 (madde 3): kenarlarda koyu baliksirti parke;
+			# roughness 0.48, specular 0.28.
+			mat.albedo_color = Color(0.78, 0.66, 0.54)
+			mat.roughness = 0.48
+			mat.metallic_specular = 0.28
 			mat.clearcoat_enabled = true
 			mat.clearcoat = 0.38
 			mat.clearcoat_roughness = 0.32
 			mat.uv1_scale = Vector3(0.66, 0.66, 0.66)
 		"plaster_vault_warm":
-			mat.roughness = 0.91
-			mat.uv1_scale = Vector3(0.45, 0.45, 0.45)
+			mat.roughness = 0.94
+			# Gemini tur 3 (madde 1): koridor tavan şeritleri ince beyaz
+			# çizgiler gibi parlıyordu; sıva specular'ı mat seviyeye indi.
+			mat.metallic_specular = 0.14
+			mat.normal_scale = 0.35
+			# Gemini tur 2 (madde 3): duz beyaz tavan/duvar "ofis koridoru"
+			# gibi okunuyordu; sicak siva tonu + daha gorunur doku olcegi.
+			if mat.albedo_texture != null:
+				mat.albedo_color = Color(0.88, 0.82, 0.70)
+			mat.uv1_scale = Vector3(0.62, 0.62, 0.62)
 		"slate_stone_fireplace":
+			# Gemini tur 2 (madde 2/3): somine tasi yan duvarlara kore cok
+			# acik/soguk kaliyordu; sicak-koyu tint + iri yuzey olcegi.
+			# Gemini tur 4 (madde 6): ocak tasinda derz/cizgi bulutu ve
+			# kosede parlama vardi -> normal harita yumsatilir (0.52),
+			# specular 0.16'ya indirilir, dunya-uzayi triplanar zaten varsayilan
+			# (planar listesi disinda) ve olcek buyutulur (daha az tekrar).
 			mat.normal_enabled = true
-			mat.normal_scale = 1.15
-			mat.roughness = 0.87
-			mat.uv1_scale = Vector3(0.5, 0.5, 0.5)
+			mat.normal_scale = 0.52
+			mat.roughness = 0.88
+			mat.metallic_specular = 0.16
+			if mat.albedo_texture != null:
+				mat.albedo_color = Color(0.76, 0.72, 0.67)
+			mat.uv1_scale = Vector3(0.24, 0.24, 0.24)
 		"leather_cognac", "leather_espresso":
-			mat.roughness = 0.54
+			# Gemini tur 3 (madde 1): sedir sunta gibi parliyordu; deri
+			# matlasir (roughness 0.80, dusuk specular).
+			mat.roughness = 0.80
+			mat.metallic_specular = 0.14
+			mat.clearcoat_enabled = false
 		"rug_persian":
 			mat.uv1_scale = Vector3(1, 1, 1)
-			mat.roughness = 0.92
+			mat.roughness = 0.96
+			# Gemini tur 3 (madde 3): normal 0.25, specular 0.08.
+			mat.normal_scale = 0.25
 			mat.metallic = 0.0
+			mat.metallic_specular = 0.08
 			mat.clearcoat_enabled = false
+			# Gemini tur 2 (madde 3): halida parlaklik haritasi "islak"
+			# hissi veriyordu; dusuk specular + roughness haritasi kaldirilir.
+			mat.roughness_texture = null
+			# Oda bastan basa kizildi (Gemini tur 1, madde 2): halinin kirmizisi
+			# bir kademe koyulastirilir, parke okunur kalir.
+			if mat.albedo_texture != null:
+				mat.albedo_color = Color(0.74, 0.68, 0.70)
 		"corridor_carpet_runner":
-			mat.roughness = 0.92
+			mat.roughness = 0.95
+			mat.normal_scale = 0.30
 			mat.metallic = 0.0
+			mat.metallic_specular = 0.10
+			# Gemini tur 2 (madde 3): yolluk soluk turuncuydu; koyu bordo/kiremit
+			# tint ile koridor halisi gibi okunur.
+			if mat.albedo_texture != null:
+				mat.albedo_color = Color(0.62, 0.40, 0.38)
 		"curtain_taupe":
-			mat.albedo_color = Color(0.55, 0.48, 0.42)
+			# Kumas: duz yesil boya gibi degil, hafif desenli ve ipek parlak
+			# kumaş okunsun (Gemini tur 2, madde 5). Doku geri getirilir,
+			# kirmizi damask koyu taupe ile soldurulur.
+			# Gemini tur 4 (madde 9): kumas "iplik demeti" gibi parliyordu;
+			# mat kumas: roughness 0.90, specular 0.09 (spec 0.88-0.94 / 0.08-0.10).
+			mat.albedo_color = Color("#4E443B")
 			mat.roughness = 0.90
+			mat.metallic = 0.0
+			mat.metallic_specular = 0.09
+		"book_leather":
+			# Gemini tur 4 (madde 11): prosedurel kitaplar tek renk "duz kutu"
+			# idi. Uretilen sirt atlasini giyen deri: triplanar kapali (atlas
+			# hucreleri UV0 ile secilir), mat deri, dusuk specular.
+			mat.uv1_triplanar = false
+			mat.uv1_world_triplanar = false
+			mat.uv1_scale = Vector3(1, 1, 1)
+			mat.roughness = 0.82
+			mat.metallic = 0.0
+			mat.metallic_specular = 0.16
 		"pillow_damask":
 			mat.normal_enabled = false
 			mat.roughness = 0.85
 			mat.metallic = 0.0
-		"brass_antique", "iron_blackened", "gilt_frame":
+		"brass_antique", "iron_blackened":
 			mat.metallic = 0.92
 			mat.roughness = 0.35
+		"gilt_frame":
+			# Gemini tur 4 (madde 7): altin cerceve pirinc gibi ayna
+			# (metallic 0.92) oldugu icin tablo spotunun altinda kucuk ama
+			# siddetli beyaz "hotspot" lekesi birakiyordu. Gercek altin varak
+			# ayna degildir: metallik 0.22, roughness 0.72, specular 0.20.
+			mat.metallic = 0.22
+			mat.roughness = 0.72
+			mat.metallic_specular = 0.20
+			mat.clearcoat_enabled = false
 		"sandstone_kurulus":
+			# Gemini tur 2 (madde 3): derzler cok kucuk/kontrastliydi; iri blok
+			# + yumusak normal + sicak-koyu tint (nis portreden rol calmasin).
 			mat.normal_enabled = true
-			mat.normal_scale = 1.05
-			mat.roughness = 0.86
-			mat.uv1_scale = Vector3(0.5, 0.5, 0.5)
+			mat.normal_scale = 0.62
+			mat.roughness = 0.89
+			mat.metallic_specular = 0.18
+			if mat.albedo_texture != null:
+				mat.albedo_color = Color(0.79, 0.75, 0.70)
+			mat.uv1_scale = Vector3(0.28, 0.28, 0.28)
 		"iznik_tile":
-			mat.roughness = 0.28
-			mat.uv1_scale = Vector3(1, 1, 1)
+			mat.roughness = 0.40
+			mat.metallic_specular = 0.20
+			mat.uv1_scale = Vector3(1.25, 1.25, 1.25)
 		"marble_cream_baroque":
-			mat.roughness = 0.33
+			# Koridor duvarlarinda kumlu specular parilti gürültüsü olusuyordu
+			# (Gemini tur 1, madde 7): duvar olarak kullanilan mermerlerde
+			# pürüzlülük yükseltilip specular bantlanir.
+			mat.roughness = 0.55
+			mat.metallic_specular = 0.18
 		"marble_dark_bronze":
-			mat.roughness = 0.30
+			mat.roughness = 0.52
+			mat.metallic_specular = 0.18
 		"emerald_plaster_late":
 			mat.albedo_color = Color(0.55, 0.78, 0.62)
-			mat.roughness = 0.88
+			mat.roughness = 0.90
+			mat.metallic_specular = 0.16
 		"book_page_cream":
 			mat.albedo_color = Color("#D8C9A8")
 			mat.roughness = 0.88

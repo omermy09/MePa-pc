@@ -129,6 +129,7 @@ func _wire_buttons() -> void:
 	($PausePanel/VBox/ResumeButton as Button).pressed.connect(close_all_panels)
 	($PausePanel/VBox/SettingsButton as Button).pressed.connect(open_settings)
 	($PausePanel/VBox/QuitButton as Button).pressed.connect(_quit_to_study)
+	($PausePanel/VBox/ExitGameButton as Button).pressed.connect(_exit_game)
 	sens_slider.value_changed.connect(_on_sens_changed)
 	fov_slider.value_changed.connect(_on_fov_changed)
 	master_slider.value_changed.connect(_on_master_changed)
@@ -381,6 +382,10 @@ func _save_loci() -> void:
 # ---------------------------------------------------------------------------
 
 func open_pause() -> void:
+	# Calisma Odasi'nda zaten oradayiz: "Calisma Odasina Don" dugmesi gizlenir.
+	# (Duraklatma paneli PROCESS_MODE_ALWAYS altinda oldugu icin dugmeler
+	# duraklatilmis agacta da tiklanabilir.)
+	($PausePanel/VBox/QuitButton as Button).visible = GameManager.current_scene_name != "GrandStudyRoom"
 	_show_panel(pause_panel)
 	get_tree().paused = true
 
@@ -399,6 +404,17 @@ func open_settings() -> void:
 func _quit_to_study() -> void:
 	close_all_panels()
 	GameManager.change_scene(GameManager.STUDY_SCENE, "SpawnPoint")
+
+
+## Esc menusundeki "Oyundan Cik": once duraklatmayi kaldir, fareyi serbest
+## birak, sonra uygulamadan cik. (Duraklatilmis agacta quit cagrilmasi
+## pencereyi kapatmiyordu; pause paneli PROCESS_MODE_ALWAYS olmali.)
+func _exit_game() -> void:
+	_open_panel = null
+	if is_inside_tree():
+		get_tree().paused = false
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	get_tree().quit()
 
 
 func _on_sens_changed(value: float) -> void:
